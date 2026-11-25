@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GL Bajaj Mathura PYP Archive | High-Value Study Resources by WHATIN</title>
 
+    <!-- 🔒 GL BAJAJ PYP ACCESS GUARD: Only logged in college users can access -->
+    <script>
+        (function() {
+            try {
+                var user = localStorage.getItem('whatin_gl_user');
+                if (!user) {
+                    window.location.replace('login.html?redirect=collegepyp');
+                }
+            } catch(e) {
+                window.location.replace('login.html?redirect=collegepyp');
+            }
+        })();
+    </script>
+
     <!-- SEO Meta Tags -->
     <meta name="description"
         content="The definitive GL Bajaj Mathura Previous Year Paper (PYP) archive. Access curated ST-1, ST-2, and PUT resources for CS, AI, and IT branches. Optimized for engineering success.">
@@ -781,13 +795,121 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3102790655622814"
      crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-3102790655622814">
-  <script type="module" crossorigin src="/assets/collegepyp-DcaJPGRT.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/script-B8465DUt.js">
-  <link rel="modulepreload" crossorigin href="/assets/admin-firebase-config-jejBgzOK.js">
+  <script type="module" crossorigin src="/assets/collegepyp-BbG0auqu.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/script-DKuQtaCG.js">
+  <link rel="modulepreload" crossorigin href="/assets/admin-firebase-config-whKQrvxe.js">
   <link rel="stylesheet" crossorigin href="/assets/main-bsquem6Q.css">
 </head>
 <body>
     <canvas id="bgCanvas"></canvas>
+
+    <!-- GL Bajaj PYP Authentication Lock Gate -->
+    <div id="pypLockGate" class="pyp-lock-overlay" style="display: none;">
+        <div class="pyp-lock-card">
+            <div class="lock-icon-circle">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2>GL Bajaj PYP Archive is Locked</h2>
+            <p>Yeh exclusive internal exam archive (ST-1, ST-2, PUT) access karne ke liye <strong>apni verified college email (@glbajajgroup.org)</strong> se login hona anivarya hai.</p>
+            <div class="lock-btn-group">
+                <a href="login.html?redirect=collegepyp" class="btn-unlock-login">
+                    <i class="fas fa-sign-in-alt"></i> Sign In with College Email
+                </a>
+                <a href="../index.html" class="btn-lock-home">
+                    <i class="fas fa-arrow-left"></i> Back to Ecosystem
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .pyp-lock-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .pyp-lock-card {
+            background: #141721;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 28px;
+            max-width: 480px;
+            width: 100%;
+            padding: 2.8rem 2.2rem;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 40px rgba(56, 189, 248, 0.2);
+        }
+        .lock-icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #38bdf8;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+        }
+        .pyp-lock-card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0 0 0.8rem;
+            font-family: 'Outfit', sans-serif;
+        }
+        .pyp-lock-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        .pyp-lock-card p strong {
+            color: #38bdf8;
+        }
+        .lock-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .btn-unlock-login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.9rem;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.25s;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+        }
+        .btn-unlock-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(56, 189, 248, 0.5);
+        }
+        .btn-lock-home {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            text-decoration: none;
+            padding: 0.5rem;
+            transition: color 0.2s;
+        }
+        .btn-lock-home:hover {
+            color: #fff;
+        }
+    </style>
 
     <header id="main-header">
         <div class="container header-content">
@@ -801,7 +923,7 @@
                     <li><a href="contributors.html">Contributors</a></li>
                     
                     <li><a href="https://chat.whatsapp.com/BegnxxKgYZa4IWMV35CPxO" target="_blank" style="color: #25D366; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;"><i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> WhatsApp</a></li>
-                    <li><a href="login.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a></li>
+                    <li><a href="login.html" class="admin-link"><i class="fas fa-user-circle"></i> Sign In</a></li>
                     <li><a href="../index.html#projects" class="cta-btn-header">Resources</a></li>
                 </ul>
             </nav>

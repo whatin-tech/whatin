@@ -5,22 +5,37 @@
 const ALLOWED_EMAIL_DOMAIN = '@glbajajgroup.org';
 // =============================================
 
-// Firebase Configuration — GL Bajaj Login System Project (Loaded strictly from .env)
+// Firebase Configuration — GL Bajaj Login System Project (Auth)
+const env = (typeof import.meta !== 'undefined' && import.meta.env) ? import.meta.env : {};
 const firebaseConfig = {
-    apiKey: import.meta.env.VITE_GLBAJAJ_FIREBASE_API_KEY,
-    authDomain: import.meta.env.VITE_GLBAJAJ_FIREBASE_AUTH_DOMAIN,
-    projectId: import.meta.env.VITE_GLBAJAJ_FIREBASE_PROJECT_ID,
-    storageBucket: import.meta.env.VITE_GLBAJAJ_FIREBASE_STORAGE_BUCKET,
-    messagingSenderId: import.meta.env.VITE_GLBAJAJ_FIREBASE_MESSAGING_SENDER_ID,
-    appId: import.meta.env.VITE_GLBAJAJ_FIREBASE_APP_ID,
-    measurementId: import.meta.env.VITE_GLBAJAJ_FIREBASE_MEASUREMENT_ID
+    apiKey: env.VITE_GLBAJAJ_FIREBASE_API_KEY || "AIzaSyDjlCzUZtfN02a6IyNTKQWlBvw2QCVTANs",
+    authDomain: env.VITE_GLBAJAJ_FIREBASE_AUTH_DOMAIN || "gl-bajaj-login-system.firebaseapp.com",
+    projectId: env.VITE_GLBAJAJ_FIREBASE_PROJECT_ID || "gl-bajaj-login-system",
+    storageBucket: env.VITE_GLBAJAJ_FIREBASE_STORAGE_BUCKET || "gl-bajaj-login-system.firebasestorage.app",
+    messagingSenderId: env.VITE_GLBAJAJ_FIREBASE_MESSAGING_SENDER_ID || "948242928018",
+    appId: env.VITE_GLBAJAJ_FIREBASE_APP_ID || "1:948242928018:web:31d4f8ad070fc2e5c1b14b",
+    measurementId: env.VITE_GLBAJAJ_FIREBASE_MEASUREMENT_ID || "G-DB2EKL3L87"
 };
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+// Firestore Project: whatin-98232 (Active Cloud Firestore for gl_users, resources & broadcasts)
+const firestoreConfig = {
+    apiKey: env.VITE_ADMIN_FIREBASE_API_KEY || "AIzaSyAI-_MmGMULmM0qsZK5SoQ4fOaSREbJStw",
+    authDomain: env.VITE_ADMIN_FIREBASE_AUTH_DOMAIN || "whatin-98232.firebaseapp.com",
+    projectId: env.VITE_ADMIN_FIREBASE_PROJECT_ID || "whatin-98232",
+    storageBucket: env.VITE_ADMIN_FIREBASE_STORAGE_BUCKET || "whatin-98232.firebasestorage.app",
+    messagingSenderId: env.VITE_ADMIN_FIREBASE_MESSAGING_SENDER_ID || "773750592727",
+    appId: env.VITE_ADMIN_FIREBASE_APP_ID || "1:773750592727:web:f87f02cc5edad550fccc92"
+};
+
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import {
     getAuth,
     setPersistence,
     browserLocalPersistence,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithPhoneNumber,
+    RecaptchaVerifier,
     sendSignInLinkToEmail,
     isSignInWithEmailLink,
     signInWithEmailLink,
@@ -38,6 +53,9 @@ import {
     getFirestore,
     collection,
     addDoc,
+    setDoc,
+    getDoc,
+    updateDoc,
     getDocs,
     deleteDoc,
     doc,
@@ -49,9 +67,14 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-analytics.js";
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const app = getApps().find(a => a.name === '[DEFAULT]') || initializeApp(firebaseConfig);
 const auth = getAuth(app);
+
+// Connect Firestore to whatin-98232 (active database for gl_users, resources & broadcasts)
+const firestoreApp = getApps().find(a => a.name === 'AdminApp') || 
+                     getApps().find(a => a.name === 'FirestoreApp') || 
+                     initializeApp(firestoreConfig, 'FirestoreApp');
+const db = getFirestore(firestoreApp);
 
 let analytics;
 try {
@@ -67,7 +90,6 @@ setPersistence(auth, browserLocalPersistence).catch((err) => {
 
 /**
  * Validates that an email ends with the allowed domain.
- * Used on both sign-in and finishSignUp pages BEFORE any Firebase call.
  * @param {string} email
  * @returns {boolean}
  */
@@ -95,6 +117,9 @@ export {
     isValidEmailSyntax,
     collection,
     addDoc,
+    setDoc,
+    getDoc,
+    updateDoc,
     getDocs,
     deleteDoc,
     doc,
@@ -103,6 +128,10 @@ export {
     orderBy,
     where,
     limit,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithPhoneNumber,
+    RecaptchaVerifier,
     sendSignInLinkToEmail,
     isSignInWithEmailLink,
     signInWithEmailLink,

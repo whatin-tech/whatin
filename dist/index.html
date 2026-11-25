@@ -123,9 +123,9 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3102790655622814"
      crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-3102790655622814">
-  <script type="module" crossorigin src="/assets/main-C51Wcr8j.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/script-B8465DUt.js">
-  <link rel="modulepreload" crossorigin href="/assets/animations-BeR1pb4y.js">
+  <script type="module" crossorigin src="/assets/main-De7JwboS.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/script-DKuQtaCG.js">
+  <link rel="modulepreload" crossorigin href="/assets/animations-CWxNlMZt.js">
   <link rel="stylesheet" crossorigin href="/assets/main-bsquem6Q.css">
   <link rel="stylesheet" crossorigin href="/assets/animations-CNxCzIFt.css">
 </head>
@@ -148,7 +148,7 @@
                     <li><a href="pages/contributors.html">Contributors</a></li>
                     
                     <li><a href="https://chat.whatsapp.com/BegnxxKgYZa4IWMV35CPxO" target="_blank" style="color: #25D366; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;"><i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> WhatsApp</a></li>
-                    <li><a href="pages/login.html" class="admin-link"><i class="fas fa-lock"></i> Admin</a></li>
+                    <li><a href="pages/login.html" class="admin-link"><i class="fas fa-user-circle"></i> Sign In</a></li>
                     <li><a href="index.html#projects" class="cta-btn-header">Resources</a></li>
                 </ul>
             </nav>
@@ -158,6 +158,31 @@
             </div>
         </div>
     </header>
+
+    <!-- Instant Navbar User Profile Hydration (Zero Flicker) -->
+    <script>
+      (function() {
+        try {
+          var raw = localStorage.getItem('whatin_gl_user');
+          if (raw) {
+            var u = JSON.parse(raw);
+            if (u && (u.name || u.email)) {
+              var displayName = (u.name || u.email.split('@')[0] || 'Student').replace(/[&<>'"]/g, '');
+              var signinEl = document.querySelector('nav a[href*="login.html"], nav a.admin-link');
+              if (signinEl) {
+                signinEl.className = 'student-logged-in-link';
+                signinEl.href = 'javascript:void(0)';
+                signinEl.style.display = 'inline-flex';
+                signinEl.style.alignItems = 'center';
+                signinEl.style.color = '#ffffff';
+                signinEl.style.padding = '0';
+                signinEl.innerHTML = '<span class="student-profile-pill" style="display: inline-flex; align-items: center; gap: 0.45rem; background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(99, 102, 241, 0.15)); border: 1px solid rgba(56, 189, 248, 0.4); padding: 0.35rem 0.85rem; border-radius: 50px; color: #ffffff; font-size: 0.84rem; font-weight: 600; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.15); cursor: pointer;"><i class="fas fa-user-graduate" style="color: #38bdf8;"></i><span id="navStudentDisplayName" class="nav-student-display-name" style="max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">' + displayName + '</span><i class="fas fa-chevron-down" style="font-size: 0.68rem; opacity: 0.7;"></i></span>';
+              }
+            }
+          }
+        } catch(e) {}
+      })();
+    </script>
 
     <main>
         
@@ -1307,6 +1332,22 @@ s0.parentNode.insertBefore(s1,s0);
       clicksRef.on('value', (snapshot) => {
         const el = document.getElementById('clickCount');
         if (el) el.innerText = snapshot.val() || 0;
+      });
+    </script>
+
+    <!-- 🔒 GL Bajaj PYP Gate: Only opens when logged in with college ID -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const glLinks = document.querySelectorAll('a[href*="collegepyp.html"]');
+        glLinks.forEach(link => {
+          link.addEventListener('click', (e) => {
+            const glUser = localStorage.getItem('whatin_gl_user');
+            if (!glUser) {
+              e.preventDefault();
+              window.location.href = 'pages/login.html?redirect=collegepyp';
+            }
+          });
+        });
       });
     </script>
 </body>

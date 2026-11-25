@@ -9,6 +9,11 @@ import {
     setPersistence,
     browserLocalPersistence,
     signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithPhoneNumber,
+    RecaptchaVerifier,
     onAuthStateChanged,
     signOut
 } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
@@ -19,6 +24,7 @@ import {
     getDocs,
     getDoc,
     setDoc,
+    updateDoc,
     deleteDoc,
     doc,
     onSnapshot,
@@ -61,8 +67,15 @@ setPersistence(auth, browserLocalPersistence).catch((err) => {
     // Non-blocking
 });
 
-// Super Admin definition
-const SUPER_ADMINS = ['dushyant@whatin.in', 'dushyantsaini.whatin@gmail.com', 'sainidushyant756@gmail.com'];
+// Super Admin & Reserved Admin definitions
+const SUPER_ADMINS = [
+    'chetan@whatin.in',
+    'dushyant@whatin.in',
+    'dushyantsaini@whatin.in',
+    'neeleshtiwari@whatin.in',
+    'sainidushyant756@gmail.com',
+    'dushyantsaini.whatin@gmail.com'
+];
 
 function isSuperAdmin(email) {
     if (!email) return false;
@@ -120,6 +133,7 @@ export {
     getDocs,
     getDoc,
     setDoc,
+    updateDoc,
     deleteDoc,
     doc,
     onSnapshot,
@@ -128,6 +142,11 @@ export {
     where,
     limit,
     signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithPhoneNumber,
+    RecaptchaVerifier,
     onAuthStateChanged,
     signOut,
     SUPER_ADMINS,

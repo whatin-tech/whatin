@@ -4,123 +4,1470 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | WHATIN Ecosystem</title>
+    <title>Sign In & Authentication Gateway | WHATIN</title>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+
     <style>
-        .login-section {
-            height: 100vh;
+        body {
+            min-height: 100vh;
+            background-color: #000000;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.08), transparent 60%);
+            color: #fff;
+            overflow-x: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.05), transparent 70%);
+            padding: 24px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
         }
 
-        .login-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 4rem;
-            border-radius: 30px;
+        #bgCanvas { display: none; }
+
+        .auth-wrapper {
             width: 100%;
-            max-width: 450px;
-            backdrop-filter: blur(20px);
+            max-width: 500px;
+            z-index: 5;
+            margin: auto;
+        }
+
+        .auth-card {
+            background: rgba(18, 18, 24, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 28px;
+            padding: 2.6rem 2.2rem;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 45px rgba(56, 189, 248, 0.08);
             text-align: center;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
         }
 
-        .login-card h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.7), transparent);
         }
 
-        .login-card p {
-            color: var(--text-secondary);
-            margin-bottom: 2.5rem;
+        .auth-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 5px;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s;
         }
 
+        .auth-logo:hover {
+            transform: scale(1.04);
+        }
+
+        /* College Requirement Header Box */
+        .college-req-banner {
+            margin: 1.15rem 0 1.35rem 0;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.12));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 14px;
+            padding: 0.95rem 1.1rem;
+            text-align: left;
+        }
+
+        .college-req-header {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #38bdf8;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+        }
+
+        .college-req-text {
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .college-req-text strong {
+            color: #ffffff;
+            background: rgba(56, 189, 248, 0.22);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* Main Role Tabs: College User vs Admin */
+        .auth-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 4px;
+            margin-bottom: 1.35rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.7rem 0.8rem;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.86rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.35);
+        }
+
+        .tab-btn.admin-tab.active {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.35);
+        }
+
+        /* Google Sign-In Button on top of College User */
+        .google-sign-in-btn {
+            width: 100%;
+            padding: 0.82rem 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.15rem;
+            font-family: inherit;
+        }
+
+        .google-sign-in-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 1.1rem 0 1.25rem;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-divider span {
+            padding: 0 0.85rem;
+        }
+
+        /* Sub-Mode Switcher: Sign In vs Create Account */
+        .sub-auth-switcher {
+            display: flex;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 3px;
+            margin-bottom: 1.3rem;
+        }
+
+        .sub-switch-btn {
+            flex: 1;
+            padding: 0.55rem;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .sub-switch-btn.active {
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #ffffff;
+        }
+
+        /* Form Controls */
         .form-group {
             text-align: left;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.15rem;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 0.5rem;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
         }
 
-        .login-btn {
+        .input-box {
+            position: relative;
+        }
+
+        .input-box i.input-icon {
+            position: absolute;
+            left: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.95rem;
+            pointer-events: none;
+            transition: color 0.2s;
+        }
+
+        .form-input {
             width: 100%;
-            margin-top: 1rem;
+            padding: 0.85rem 1rem 0.85rem 2.8rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-family: inherit;
+            transition: all 0.25s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #38bdf8;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .toggle-password:hover {
+            color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.92rem;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+            font-family: inherit;
+            margin-top: 1.2rem;
+        }
+
+        .submit-btn.admin-btn {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.35);
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .resend-row {
+            margin-top: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .resend-link {
+            color: #38bdf8;
+            background: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+            font-family: inherit;
+        }
+
+        .resend-link:disabled {
+            color: rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            cursor: not-allowed;
+        }
+
+        .switch-footer-link {
+            margin-top: 1.3rem;
+            display: block;
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+        }
+
+        .switch-footer-link strong {
+            color: #38bdf8;
+            cursor: pointer;
+        }
+
+        .switch-footer-link strong:hover {
+            text-decoration: underline;
+        }
+
+        .admin-note-list {
+            background: rgba(168, 85, 247, 0.08);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            text-align: left;
+            margin-bottom: 1.25rem;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.5;
+        }
+
+        .admin-note-list strong {
+            color: #c084fc;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .notice-banner {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            font-size: 0.85rem;
+            margin-bottom: 1.25rem;
+            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            line-height: 1.4;
+        }
+
+        .notice-banner.info {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
         }
 
         .back-home {
-            display: block;
-            margin-top: 2rem;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 1.6rem;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.2s;
         }
 
         .back-home:hover {
-            color: var(--accent-primary);
+            color: #ffffff;
+        }
+
+        .hidden { display: none !important; }
+
+        .spinner-mini {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Domain Error Modal */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeInModal 0.25s ease-out;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .domain-modal-card {
+            background: #141721;
+            border: 1.5px solid rgba(239, 68, 68, 0.45);
+            border-radius: 24px;
+            max-width: 440px;
+            width: 100%;
+            padding: 2.2rem 1.8rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(239, 68, 68, 0.25);
+            box-sizing: border-box;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: #ef4444;
+            color: #fca5a5;
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        .modal-icon-badge {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #ef4444;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.3);
+        }
+
+        .modal-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 0.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .modal-email-preview {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.25rem;
+            word-break: break-all;
+        }
+
+        .modal-email-preview strong {
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.15);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .modal-reason-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: left;
+            margin-bottom: 1rem;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .modal-reason-box strong.reason-label {
+            color: #fca5a5;
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-solution-box {
+            background: rgba(56, 189, 248, 0.08);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 12px;
+            padding: 0.95rem;
+            text-align: left;
+            margin-bottom: 1.5rem;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: #bae6fd;
+        }
+
+        .modal-solution-box strong {
+            color: #38bdf8;
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-action-btn {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
     </style>
-
-    <!-- Comprehensive SEO Tags -->
-    <meta name="description" content="WHATIN Ecosystem - Admin Login">
-    <meta name="robots" content="noindex, nofollow">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../images/favicon.png">
-    <link rel="apple-touch-icon" href="../images/favicon.png">
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3102790655622814"
-     crossorigin="anonymous"></script>
-    <meta name="google-adsense-account" content="ca-pub-3102790655622814">
 </head>
 
 <body>
-    <canvas id="bgCanvas"></canvas>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <!-- Branding -->
+            <div class="auth-logo" onclick="window.location.href='../index.html'">W H A T I N</div>
 
-    <div class="login-section">
-        <div class="login-card">
-            <div class="logo" onclick="window.location.href='../index.html'" style="cursor:pointer;">W H A T I N</div>
-            <h2>Admin Login</h2>
-            <p>Access the control center to manage resources.</p>
+            <!-- Prominent College Requirement Notice -->
+            <div class="college-req-banner" id="collegeReqBanner">
+                <div class="college-req-header">
+                    <i class="fas fa-graduation-cap"></i> OFFICIAL COLLEGE EMAIL REQUIRED
+                </div>
+                <p class="college-req-text">
+                    Access to GL Bajaj PYP archives and study resources is strictly restricted to official college email accounts (<strong>@glbajajgroup.org</strong>).
+                </p>
+            </div>
 
-            <form id="loginForm">
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" id="email" class="form-control" placeholder="admin@gmail.com" required>
+            <!-- Top Tab Switcher: College User vs Admin Login -->
+            <div class="auth-tabs" id="roleTabs">
+                <button type="button" class="tab-btn active" id="tabStudent">
+                    <i class="fas fa-user-graduate"></i> College User
+                </button>
+                <button type="button" class="tab-btn admin-tab" id="tabAdmin">
+                    <i class="fas fa-shield-alt"></i> Admin Login
+                </button>
+            </div>
+
+            <!-- Banner for Quick Notifications -->
+            <div id="noticeBanner" class="notice-banner hidden">
+                <i class="fas fa-info-circle" id="bannerIcon"></i>
+                <span id="bannerText"></span>
+            </div>
+
+            <!-- ==============================================
+                 SECTION 1: COLLEGE USER AUTH (SIGN IN & REGISTER)
+                 ============================================== -->
+            <div id="collegeUserContainer">
+                <!-- Google Sign In Button (Placed on top of College User) -->
+                <button type="button" id="btnGoogleSignIn" class="google-sign-in-btn">
+                    <svg width="18" height="18" viewBox="0 0 48 48">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+
+                <div class="auth-divider">
+                    <span>OR CONTINUE WITH COLLEGE CREDENTIALS</span>
                 </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+
+                <!-- Sub-Mode Switcher: Sign In vs Create Account -->
+                <div class="sub-auth-switcher">
+                    <button type="button" class="sub-switch-btn active" id="subTabLogin">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    <button type="button" class="sub-switch-btn" id="subTabRegister">
+                        <i class="fas fa-user-plus"></i> Create Account (OTP)
+                    </button>
                 </div>
-                <button type="submit" class="btn btn-primary login-btn">Sign In</button>
+
+                <!-- FORM 1A: COLLEGE USER SIGN IN (EMAIL + PASSWORD) -->
+                <form id="studentLoginForm">
+                    <div class="form-group">
+                        <label for="loginEmailInput"><i class="fas fa-envelope"></i> College Email Address</label>
+                        <div class="input-box">
+                            <input type="email" id="loginEmailInput" class="form-input" placeholder="user@glbajajgroup.org" required autocomplete="email">
+                            <i class="fas fa-at input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPasswordInput"><i class="fas fa-lock"></i> Password</label>
+                        <div class="input-box">
+                            <input type="password" id="loginPasswordInput" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                            <i class="fas fa-key input-icon"></i>
+                            <i class="fas fa-eye toggle-password" id="btnToggleLoginPassword"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnSubmitLogin" class="submit-btn">
+                        <span id="loginBtnIcon"><i class="fas fa-sign-in-alt"></i></span>
+                        <span id="loginBtnText">Sign In to College Portal</span>
+                    </button>
+
+                    <p class="switch-footer-link">
+                        Don't have an account? <strong id="linkGoToRegister">Create Account with OTP</strong>
+                    </p>
+                </form>
+
+                <!-- FORM 1B: COLLEGE USER CREATE ACCOUNT (EMAIL + PASSWORD + OTP VERIFY) -->
+                <form id="studentRegisterForm" class="hidden">
+                    <div id="registerFields">
+                        <div class="form-group">
+                            <label for="regNameInput"><i class="fas fa-user"></i> Full Name</label>
+                            <div class="input-box">
+                                <input type="text" id="regNameInput" class="form-input" placeholder="e.g. James Bond" required>
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regEmailInput"><i class="fas fa-envelope"></i> College Email Address</label>
+                            <div class="input-box">
+                                <input type="email" id="regEmailInput" class="form-input" placeholder="user@glbajajgroup.org" required autocomplete="email">
+                                <i class="fas fa-at input-icon"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPasswordInput"><i class="fas fa-lock"></i> Create Password (Min 6 Characters)</label>
+                            <div class="input-box">
+                                <input type="password" id="regPasswordInput" class="form-input" placeholder="••••••••" minlength="6" required autocomplete="new-password">
+                                <i class="fas fa-key input-icon"></i>
+                                <i class="fas fa-eye toggle-password" id="btnToggleRegPassword"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OTP Input (Revealed after OTP dispatch) -->
+                    <div class="form-group hidden" id="groupRegOtp">
+                        <label for="regOtpCode"><i class="fas fa-key"></i> Enter 6-Digit Email OTP</label>
+                        <div class="input-box">
+                            <input type="text" id="regOtpCode" class="form-input" placeholder="••••••" maxlength="6" style="letter-spacing: 8px; font-size: 1.4rem; font-weight: 700; text-align: center; padding-left: 1rem;" autocomplete="one-time-code">
+                        </div>
+                        <div class="resend-row">
+                            <span id="regCountdownText">OTP sent from otp@whatin.in</span>
+                            <button type="button" id="btnResendRegOtp" class="resend-link" disabled>Resend OTP</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnSubmitRegister" class="submit-btn">
+                        <span id="regBtnIcon"><i class="fas fa-paper-plane"></i></span>
+                        <span id="regBtnText">Send OTP & Create Account</span>
+                    </button>
+
+                    <p class="switch-footer-link">
+                        Already have an account? <strong id="linkGoToLogin">Sign In</strong>
+                    </p>
+                </form>
+            </div>
+
+            <!-- ==============================================
+                 SECTION 2: ADMIN LOGIN (STRICTLY FOR WHATIN ADMINS)
+                 ============================================== -->
+            <form id="adminAuthForm" class="hidden">
+                <div class="admin-note-list">
+                    <strong><i class="fas fa-shield-alt"></i> Restricted Management Gateway:</strong>
+                    Access is strictly reserved for authorized WHATIN administrators. All authentication attempts are monitored and recorded.
+                </div>
+
+                <div class="form-group">
+                    <label for="adminEmailInput"><i class="fas fa-envelope"></i> Admin Email Address</label>
+                    <div class="input-box">
+                        <input type="email" id="adminEmailInput" class="form-input" placeholder="name@whatin.in" required autocomplete="email">
+                        <i class="fas fa-at input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminPasswordInput"><i class="fas fa-lock"></i> Password</label>
+                    <div class="input-box">
+                        <input type="password" id="adminPasswordInput" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                        <i class="fas fa-key input-icon"></i>
+                        <i class="fas fa-eye toggle-password" id="btnToggleAdminPassword"></i>
+                    </div>
+                </div>
+
+                <button type="submit" id="btnSubmitAdmin" class="submit-btn admin-btn">
+                    <span id="adminBtnIcon"><i class="fas fa-shield-alt"></i></span>
+                    <span id="adminBtnText">Admin Sign In</span>
+                </button>
             </form>
 
             <a href="../index.html" class="back-home"><i class="fas fa-arrow-left"></i> Back to Ecosystem</a>
         </div>
     </div>
 
+    <!-- ==============================================================
+         DOMAIN ERROR POPUP MODAL (With Detailed Reason & Close Cross [✖])
+         ============================================================== -->
+    <div id="domainErrorModal" class="modal-backdrop hidden">
+        <div class="domain-modal-card">
+            <button type="button" class="modal-close-btn" id="btnCloseModal" title="Close Popup">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-icon-badge">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+
+            <h3 class="modal-title">Access Denied: Unauthorized Domain</h3>
+            <p class="modal-email-preview">
+                Attempted Email: <strong id="attemptedEmailText">user@gmail.com</strong>
+            </p>
+
+            <div class="modal-reason-box">
+                <strong class="reason-label"><i class="fas fa-info-circle"></i> Security Policy Notice</strong>
+                You attempted to sign in with an unauthorized email domain. Under institutional security policy, access to GL Bajaj academic resources is strictly restricted to verified college email addresses ending with <strong>@glbajajgroup.org</strong>.
+            </div>
+
+            <div class="modal-solution-box">
+                <strong><i class="fas fa-check-circle" style="color: #38bdf8;"></i> Recommended Action</strong>
+                Please enter your official college email address (e.g., <code>rollno@glbajajgroup.org</code>) or continue using your college Google account.
+            </div>
+
+            <button type="button" class="modal-action-btn" id="btnTryCollegeEmail">
+                <i class="fas fa-arrow-left"></i> Try Again with College Email
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
     <script type="module" src="../js/script.js"></script>
     <script type="module">
-        import { auth, signInWithEmailAndPassword } from '../js/admin-firebase-config.js';
+        import { 
+            auth as adminAuth, 
+            db as adminDb, 
+            signInWithEmailAndPassword as adminSignInWithEmail,
+            isSuperAdmin,
+            SUPER_ADMINS 
+        } from '../js/admin-firebase-config.js';
 
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
+        import {
+            auth as glAuth,
+            db as glDb,
+            doc,
+            getDoc,
+            setDoc,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithEmailAndPassword as glSignInWithEmail,
+            createUserWithEmailAndPassword as glCreateUserWithEmail,
+            signOut as glSignOut
+        } from '../js/firebase-config.js';
+
+        // The 4 Reserved Admin Emails
+        const RESERVED_ADMIN_EMAILS = [
+            'chetan@whatin.in',
+            'dushyant@whatin.in',
+            'dushyantsaini@whatin.in',
+            'neeleshtiwari@whatin.in',
+            'sainidushyant756@gmail.com'
+        ];
+
+        let activeTab = 'student'; // 'student' or 'admin'
+        let studentSubMode = 'login'; // 'login' or 'register'
+        let isRegOtpSent = false;
+        let regCountdownTimer = null;
+
+        // Elements
+        const tabStudent = document.getElementById('tabStudent');
+        const tabAdmin = document.getElementById('tabAdmin');
+        const collegeUserContainer = document.getElementById('collegeUserContainer');
+        const adminAuthForm = document.getElementById('adminAuthForm');
+        const btnGoogleSignIn = document.getElementById('btnGoogleSignIn');
+
+        // Sub Mode Elements
+        const subTabLogin = document.getElementById('subTabLogin');
+        const subTabRegister = document.getElementById('subTabRegister');
+        const studentLoginForm = document.getElementById('studentLoginForm');
+        const studentRegisterForm = document.getElementById('studentRegisterForm');
+        const linkGoToRegister = document.getElementById('linkGoToRegister');
+        const linkGoToLogin = document.getElementById('linkGoToLogin');
+
+        // Login Form Elements
+        const loginEmailInput = document.getElementById('loginEmailInput');
+        const loginPasswordInput = document.getElementById('loginPasswordInput');
+        const btnSubmitLogin = document.getElementById('btnSubmitLogin');
+        const loginBtnIcon = document.getElementById('loginBtnIcon');
+        const loginBtnText = document.getElementById('loginBtnText');
+        const btnToggleLoginPassword = document.getElementById('btnToggleLoginPassword');
+
+        // Register Form Elements
+        const regNameInput = document.getElementById('regNameInput');
+        const regEmailInput = document.getElementById('regEmailInput');
+        const regPasswordInput = document.getElementById('regPasswordInput');
+        const btnToggleRegPassword = document.getElementById('btnToggleRegPassword');
+        const registerFields = document.getElementById('registerFields');
+        const groupRegOtp = document.getElementById('groupRegOtp');
+        const regOtpCode = document.getElementById('regOtpCode');
+        const btnSubmitRegister = document.getElementById('btnSubmitRegister');
+        const regBtnIcon = document.getElementById('regBtnIcon');
+        const regBtnText = document.getElementById('regBtnText');
+        const btnResendRegOtp = document.getElementById('btnResendRegOtp');
+        const regCountdownText = document.getElementById('regCountdownText');
+
+        // Admin Elements
+        const adminEmailInput = document.getElementById('adminEmailInput');
+        const adminPasswordInput = document.getElementById('adminPasswordInput');
+        const btnSubmitAdmin = document.getElementById('btnSubmitAdmin');
+        const adminBtnIcon = document.getElementById('adminBtnIcon');
+        const adminBtnText = document.getElementById('adminBtnText');
+        const btnToggleAdminPassword = document.getElementById('btnToggleAdminPassword');
+
+        // Notification Banner
+        const collegeReqBanner = document.getElementById('collegeReqBanner');
+        const noticeBanner = document.getElementById('noticeBanner');
+        const bannerText = document.getElementById('bannerText');
+        const bannerIcon = document.getElementById('bannerIcon');
+
+        // Modals
+        const domainErrorModal = document.getElementById('domainErrorModal');
+        const btnCloseModal = document.getElementById('btnCloseModal');
+        const btnTryCollegeEmail = document.getElementById('btnTryCollegeEmail');
+        const attemptedEmailText = document.getElementById('attemptedEmailText');
+
+        // Redirect check
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('redirect') === 'collegepyp') {
+            showNotice('🔒 GL Bajaj PYP Locked: Please sign in with your college credentials to unlock papers.', 'info');
+        }
+
+        function showNotice(msg, type = 'error') {
+            bannerText.textContent = msg;
+            noticeBanner.className = type === 'error' ? 'notice-banner' : 'notice-banner info';
+            bannerIcon.className = type === 'error' ? 'fas fa-exclamation-triangle' : 'fas fa-info-circle';
+            noticeBanner.classList.remove('hidden');
+        }
+
+        function hideNotice() {
+            noticeBanner.classList.add('hidden');
+        }
+
+        function showDomainErrorModal(email) {
+            attemptedEmailText.textContent = email || 'your email';
+            domainErrorModal.classList.remove('hidden');
+        }
+
+        function hideDomainErrorModal() {
+            domainErrorModal.classList.add('hidden');
+        }
+
+        btnCloseModal.addEventListener('click', hideDomainErrorModal);
+        btnTryCollegeEmail.addEventListener('click', () => {
+            hideDomainErrorModal();
+            if (activeTab === 'student') {
+                if (studentSubMode === 'login') {
+                    loginEmailInput.value = '';
+                    loginEmailInput.focus();
+                } else {
+                    regEmailInput.value = '';
+                    regEmailInput.focus();
+                }
+            }
+        });
+
+        domainErrorModal.addEventListener('click', (e) => {
+            if (e.target === domainErrorModal) hideDomainErrorModal();
+        });
+
+        // Top Tab Switching: College User vs Admin
+        tabStudent.addEventListener('click', () => {
+            activeTab = 'student';
+            tabStudent.classList.add('active');
+            tabAdmin.classList.remove('active');
+            if (collegeReqBanner) collegeReqBanner.classList.remove('hidden');
+            collegeUserContainer.classList.remove('hidden');
+            adminAuthForm.classList.add('hidden');
+            hideNotice();
+        });
+
+        tabAdmin.addEventListener('click', () => {
+            activeTab = 'admin';
+            tabAdmin.classList.add('active');
+            tabStudent.classList.remove('active');
+            if (collegeReqBanner) collegeReqBanner.classList.add('hidden');
+            adminAuthForm.classList.remove('hidden');
+            collegeUserContainer.classList.add('hidden');
+            hideNotice();
+        });
+
+        // Sub-Mode Switching: Sign In vs Create Account
+        function switchToLogin() {
+            studentSubMode = 'login';
+            subTabLogin.classList.add('active');
+            subTabRegister.classList.remove('active');
+            studentLoginForm.classList.remove('hidden');
+            studentRegisterForm.classList.add('hidden');
+            hideNotice();
+        }
+
+        function switchToRegister() {
+            studentSubMode = 'register';
+            subTabRegister.classList.add('active');
+            subTabLogin.classList.remove('active');
+            studentRegisterForm.classList.remove('hidden');
+            studentLoginForm.classList.add('hidden');
+            hideNotice();
+        }
+
+        subTabLogin.addEventListener('click', switchToLogin);
+        subTabRegister.addEventListener('click', switchToRegister);
+        linkGoToRegister.addEventListener('click', switchToRegister);
+        linkGoToLogin.addEventListener('click', switchToLogin);
+
+        // Password Toggles
+        btnToggleLoginPassword.addEventListener('click', () => {
+            const isPassword = loginPasswordInput.type === 'password';
+            loginPasswordInput.type = isPassword ? 'text' : 'password';
+            btnToggleLoginPassword.className = isPassword ? 'fas fa-eye-slash toggle-password' : 'fas fa-eye toggle-password';
+        });
+
+        btnToggleRegPassword.addEventListener('click', () => {
+            const isPassword = regPasswordInput.type === 'password';
+            regPasswordInput.type = isPassword ? 'text' : 'password';
+            btnToggleRegPassword.className = isPassword ? 'fas fa-eye-slash toggle-password' : 'fas fa-eye toggle-password';
+        });
+
+        btnToggleAdminPassword.addEventListener('click', () => {
+            const isPassword = adminPasswordInput.type === 'password';
+            adminPasswordInput.type = isPassword ? 'text' : 'password';
+            btnToggleAdminPassword.className = isPassword ? 'fas fa-eye-slash toggle-password' : 'fas fa-eye toggle-password';
+        });
+
+        function startOtpCountdown(targetEl, seconds = 30, resendBtn) {
+            resendBtn.disabled = true;
+            let left = seconds;
+            targetEl.textContent = `Resend in ${left}s`;
+            clearInterval(regCountdownTimer);
+            regCountdownTimer = setInterval(() => {
+                left--;
+                if (left <= 0) {
+                    clearInterval(regCountdownTimer);
+                    targetEl.textContent = 'Did not receive code?';
+                    resendBtn.disabled = false;
+                } else {
+                    targetEl.textContent = `Resend in ${left}s`;
+                }
+            }, 1000);
+        }
+
+        // ==============================================
+        // 🌐 GOOGLE SIGN-IN
+        // ==============================================
+        btnGoogleSignIn.addEventListener('click', async () => {
+            hideNotice();
+            btnGoogleSignIn.disabled = true;
+            btnGoogleSignIn.style.opacity = '0.7';
 
             try {
-                const userCredential = await signInWithEmailAndPassword(auth, email, password);
-                alert("Login successful! Redirecting to admin panel...");
-                window.location.href = 'admin.html';
-            } catch (error) {
-                console.error("Admin Login Error:", error.code, error.message);
-                alert(`Login Failed: ${error.message} (${error.code})`);
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({
+                    prompt: 'select_account'
+                });
+
+                const result = await signInWithPopup(glAuth, provider);
+                const user = result.user;
+                const email = (user.email || '').trim().toLowerCase();
+                const uid = user.uid;
+                const name = user.displayName || email.split('@')[0] || 'Student';
+
+                // ⚡ INSTANT: Store verified user session immediately (0ms delay)
+                localStorage.setItem('whatin_gl_user', JSON.stringify({
+                    uid: uid,
+                    name: name,
+                    email: email,
+                    role: 'student',
+                    college: email.endsWith('@glbajajgroup.org') ? 'GL Bajaj' : 'Student'
+                }));
+
+                // ⚡ Background async sync to Firestore (non-blocking, won't slow down redirect)
+                try {
+                    setDoc(doc(glDb, 'gl_users', uid), {
+                        uid: uid,
+                        name: name,
+                        email: email,
+                        role: 'student',
+                        college: email.endsWith('@glbajajgroup.org') ? 'GL Bajaj' : 'Student',
+                        isBlocked: false,
+                        lastLogin: new Date()
+                    }, { merge: true }).catch(() => {});
+                } catch (_) {}
+
+                // 🚀 Instant redirect
+                const targetUrl = urlParams.get('redirect') === 'collegepyp' ? 'collegepyp.html' : '../index.html';
+                window.location.href = targetUrl;
+            } catch (err) {
+                console.error("Google Sign-In Error:", err);
+                if (err.code !== 'auth/popup-closed-by-user') {
+                    showNotice(err.message || 'Google sign-in failed. Please try again.');
+                }
+                btnGoogleSignIn.disabled = false;
+                btnGoogleSignIn.style.opacity = '1';
+            }
+        });
+
+        // ==============================================
+        // 🔑 FLOW 1: COLLEGE USER SIGN IN (EMAIL + PASSWORD)
+        // ==============================================
+        studentLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideNotice();
+
+            const email = loginEmailInput.value.trim().toLowerCase();
+            const password = loginPasswordInput.value;
+
+            if (!email || !password) {
+                showNotice('Please enter both your college email and password.');
+                return;
+            }
+
+            // STRICT COLLEGE DOMAIN CHECK
+            if (!email.endsWith('@glbajajgroup.org')) {
+                showDomainErrorModal(email);
+                return;
+            }
+
+            btnSubmitLogin.disabled = true;
+            loginBtnIcon.innerHTML = '<span class="spinner-mini"></span>';
+            loginBtnText.textContent = 'Signing in...';
+
+            try {
+                const userCred = await glSignInWithEmail(glAuth, email, password);
+                const user = userCred.user;
+                const uid = user.uid;
+
+                // Store verified student session immediately
+                let displayName = user.displayName || 'GL Bajaj Student';
+                localStorage.setItem('whatin_gl_user', JSON.stringify({
+                    uid: uid,
+                    name: displayName,
+                    email: email,
+                    role: 'student',
+                    college: 'GL Bajaj'
+                }));
+
+                // Check block status and update last login (with timeout)
+                try {
+                    const userDocRef = doc(glDb, 'gl_users', uid);
+                    const checkPromise = getDoc(userDocRef);
+                    const userSnap = await Promise.race([
+                        checkPromise,
+                        new Promise(res => setTimeout(() => res(null), 500))
+                    ]);
+
+                    if (userSnap && userSnap.exists && userSnap.exists()) {
+                        if (userSnap.data().isBlocked) {
+                            localStorage.removeItem('whatin_gl_user');
+                            await glSignOut(glAuth);
+                            throw new Error('🚫 Your account has been blocked by Administrator. Contact support.');
+                        }
+                        if (userSnap.data().name) {
+                            displayName = userSnap.data().name;
+                            localStorage.setItem('whatin_gl_user', JSON.stringify({
+                                uid: uid,
+                                name: displayName,
+                                email: email,
+                                role: 'student',
+                                college: 'GL Bajaj'
+                            }));
+                        }
+                    }
+
+                    // Async background update of lastLogin
+                    setDoc(userDocRef, { lastLogin: new Date() }, { merge: true }).catch(() => {});
+                } catch (dbErr) {
+                    if (dbErr.message && dbErr.message.includes('blocked by Administrator')) {
+                        throw dbErr;
+                    }
+                    console.warn("Firestore profile lookup skipped:", dbErr);
+                }
+
+                const targetUrl = urlParams.get('redirect') === 'collegepyp' ? 'collegepyp.html' : '../index.html';
+                showNotice('🎉 Login Successful! Redirecting to WHATIN...', 'info');
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 300);
+            } catch (err) {
+                console.error("Student Login Error:", err);
+                let msg = err.message || 'Sign in failed.';
+                if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+                    msg = 'Incorrect email or password. If you haven\'t created an account yet, click "Create Account (OTP)".';
+                }
+                showNotice(msg);
+                btnSubmitLogin.disabled = false;
+                loginBtnText.textContent = 'Sign In to College Portal';
+                loginBtnIcon.innerHTML = '<i class="fas fa-sign-in-alt"></i>';
+            }
+        });
+
+        // ==============================================
+        // 📝 FLOW 2: CREATE ACCOUNT (WITH OTP VERIFICATION)
+        // ==============================================
+        async function handleSendRegisterOtp() {
+            hideNotice();
+            const name = regNameInput.value.trim();
+            const email = regEmailInput.value.trim().toLowerCase();
+            const password = regPasswordInput.value;
+
+            if (!name) {
+                showNotice('Please enter your full name.');
+                regNameInput.focus();
+                return;
+            }
+
+            if (!email) {
+                showNotice('Please enter your college email address.');
+                regEmailInput.focus();
+                return;
+            }
+
+            // STRICT COLLEGE DOMAIN CHECK
+            if (!email.endsWith('@glbajajgroup.org')) {
+                showDomainErrorModal(email);
+                return;
+            }
+
+            if (!password || password.length < 6) {
+                showNotice('Password must be at least 6 characters long.');
+                regPasswordInput.focus();
+                return;
+            }
+
+            // Generate 6 digit code
+            const otp = String(Math.floor(100000 + Math.random() * 900000));
+
+            btnSubmitRegister.disabled = true;
+            regBtnIcon.innerHTML = '<span class="spinner-mini"></span>';
+            regBtnText.textContent = 'Sending OTP to college inbox...';
+
+            try {
+                // Store OTP in local session for instant verification
+                sessionStorage.setItem('whatin_pending_otp', JSON.stringify({
+                    email: email,
+                    otp: otp,
+                    expiresAt: Date.now() + 600000 // 10 minutes
+                }));
+
+                // Backup to Firestore without blocking OTP delivery
+                setDoc(doc(glDb, 'email_otps', email), {
+                    otp: otp,
+                    name: name,
+                    email: email,
+                    expiresAt: Date.now() + 600000,
+                    createdAt: new Date()
+                }).catch(dbErr => {
+                    console.warn("Firestore OTP backup skipped (Firestore not active in project):", dbErr);
+                });
+
+                // Send Email via Resend endpoint using verified domain whatin.in
+                let resData = null;
+                try {
+                    const res = await fetch('/api/send-email-otp', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, otp, name })
+                    });
+                    resData = await res.json();
+                    if (!res.ok || !resData.success) {
+                        throw new Error(resData.error || 'Failed to dispatch email.');
+                    }
+                } catch (fetchErr) {
+                    console.error("OTP send error:", fetchErr);
+                    const msg = fetchErr.message || '';
+                    if (msg.includes('JSON') || msg.includes('Failed to fetch') || msg.includes('NetworkError')) {
+                        throw new Error('Local server API unreachable. Please ensure "npm run dev" is running in terminal.');
+                    }
+                    throw fetchErr;
+                }
+
+                isRegOtpSent = true;
+                regNameInput.disabled = true;
+                regEmailInput.disabled = true;
+                regPasswordInput.disabled = true;
+                groupRegOtp.classList.remove('hidden');
+                regBtnText.textContent = 'Verify OTP & Activate Account';
+                regBtnIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                btnSubmitRegister.disabled = false;
+                startOtpCountdown(regCountdownText, 30, btnResendRegOtp);
+                showNotice(`Verification code sent to ${email} from otp@whatin.in. (Please check your Inbox and Spam/Junk folder)`, 'info');
+                regOtpCode.focus();
+            } catch (err) {
+                console.error('Email OTP Error:', err);
+                showNotice(`Failed to send OTP: ${err.message}`);
+                btnSubmitRegister.disabled = false;
+                regBtnText.textContent = 'Send OTP & Create Account';
+                regBtnIcon.innerHTML = '<i class="fas fa-paper-plane"></i>';
+            }
+        }
+
+        async function handleVerifyRegisterOtp() {
+            hideNotice();
+            const code = regOtpCode.value.trim();
+            const email = regEmailInput.value.trim().toLowerCase();
+            const name = regNameInput.value.trim();
+            const password = regPasswordInput.value;
+
+            if (!code || code.length !== 6) {
+                showNotice('Please enter the 6-digit OTP code sent to your email.');
+                regOtpCode.focus();
+                return;
+            }
+
+            btnSubmitRegister.disabled = true;
+            regBtnIcon.innerHTML = '<span class="spinner-mini"></span>';
+            regBtnText.textContent = 'Verifying OTP & Creating Account...';
+
+            try {
+                // Verify via local session or Firestore fallback
+                let isValid = false;
+                const localOtpStr = sessionStorage.getItem('whatin_pending_otp');
+                if (localOtpStr) {
+                    try {
+                        const localData = JSON.parse(localOtpStr);
+                        if (localData.email === email) {
+                            if (Date.now() > localData.expiresAt) {
+                                throw new Error('This OTP has expired. Please request a new code.');
+                            }
+                            if (localData.otp === code) {
+                                isValid = true;
+                            } else {
+                                throw new Error('Incorrect OTP code. Please check your email inbox.');
+                            }
+                        }
+                    } catch (parseErr) {
+                        if (parseErr.message.includes('Incorrect') || parseErr.message.includes('expired')) {
+                            throw parseErr;
+                        }
+                    }
+                }
+
+                if (!isValid) {
+                    // Try Firestore fallback if available
+                    try {
+                        const otpDocRef = doc(glDb, 'email_otps', email);
+                        const otpSnap = await getDoc(otpDocRef);
+                        if (otpSnap.exists()) {
+                            const data = otpSnap.data();
+                            if (Date.now() > data.expiresAt) {
+                                throw new Error('This OTP has expired. Please request a new code.');
+                            }
+                            if (data.otp === code) {
+                                isValid = true;
+                            } else {
+                                throw new Error('Incorrect OTP code. Please check your email inbox.');
+                            }
+                        }
+                    } catch (dbErr) {
+                        if (dbErr.message.includes('Incorrect') || dbErr.message.includes('expired')) {
+                            throw dbErr;
+                        }
+                    }
+                }
+
+                if (!isValid) {
+                    throw new Error('No valid OTP request found or code expired. Please request a new OTP.');
+                }
+
+                // Create account in Firebase Auth with Email & Password
+                let uid = null;
+                try {
+                    const userCred = await glCreateUserWithEmail(glAuth, email, password);
+                    uid = userCred.user.uid;
+                } catch (createErr) {
+                    if (createErr.code === 'auth/email-already-in-use') {
+                        // User already exists, sign in with this password
+                        const loginCred = await glSignInWithEmail(glAuth, email, password);
+                        uid = loginCred.user.uid;
+                    } else {
+                        throw createErr;
+                    }
+                }
+
+                // Store verified student session in localStorage IMMEDIATELY
+                localStorage.setItem('whatin_gl_user', JSON.stringify({
+                    uid: uid,
+                    name: name,
+                    email: email,
+                    role: 'student',
+                    college: 'GL Bajaj'
+                }));
+
+                // Save student profile in Firestore (Fail-safe with 400ms timeout so it never hangs)
+                try {
+                    const savePromise = setDoc(doc(glDb, 'gl_users', uid), {
+                        uid: uid,
+                        name: name,
+                        email: email,
+                        role: 'student',
+                        college: 'GL Bajaj',
+                        isBlocked: false,
+                        lastLogin: new Date(),
+                        createdAt: new Date()
+                    }, { merge: true }).catch(dbErr => console.warn("gl_users write warning:", dbErr));
+
+                    await Promise.race([
+                        savePromise,
+                        new Promise(resolve => setTimeout(resolve, 400))
+                    ]);
+                } catch (dbErr) {
+                    console.warn("Firestore profile creation skipped:", dbErr);
+                }
+
+                const targetUrl = urlParams.get('redirect') === 'collegepyp' ? 'collegepyp.html' : '../index.html';
+                showNotice('🎉 Account Created & Verified! Redirecting to WHATIN...', 'info');
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 300);
+            } catch (err) {
+                console.error("Student Registration Error:", err);
+                showNotice(err.message || 'Account registration failed.');
+                btnSubmitRegister.disabled = false;
+                regBtnText.textContent = 'Verify OTP & Activate Account';
+                regBtnIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+            }
+        }
+
+        studentRegisterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!isRegOtpSent) {
+                handleSendRegisterOtp();
+            } else {
+                handleVerifyRegisterOtp();
+            }
+        });
+
+        btnResendRegOtp.addEventListener('click', handleSendRegisterOtp);
+
+        // ==============================================
+        // 🛡️ ADMIN FLOW: STRICTLY FOR THE 4 WHATIN ADMINS
+        // ==============================================
+        adminAuthForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideNotice();
+
+            const email = adminEmailInput.value.trim().toLowerCase();
+            const password = adminPasswordInput.value;
+
+            if (!email || !password) {
+                showNotice('Please enter both admin email and password.');
+                return;
+            }
+
+            // STRICT ADMIN CHECK: Only the 4 approved admin emails
+            if (!RESERVED_ADMIN_EMAILS.includes(email)) {
+                showDomainErrorModal(email);
+                return;
+            }
+
+            btnSubmitAdmin.disabled = true;
+            adminBtnIcon.innerHTML = '<span class="spinner-mini"></span>';
+            adminBtnText.textContent = 'Authenticating Admin...';
+
+            try {
+                const cred = await adminSignInWithEmail(adminAuth, email, password);
+                
+                showNotice('🎉 Admin Authorized! Opening Control Hub...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 900);
+            } catch (err) {
+                console.error("Admin Login Error:", err);
+                let msg = err.message || 'Admin sign in failed.';
+                if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') {
+                    msg = 'Incorrect admin password. Please try again.';
+                }
+                showNotice(msg);
+                btnSubmitAdmin.disabled = false;
+                adminBtnText.textContent = 'Admin Sign In';
+                adminBtnIcon.innerHTML = '<i class="fas fa-shield-alt"></i>';
             }
         });
     </script>

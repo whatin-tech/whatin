@@ -38,6 +38,13 @@ service cloud.firestore {
     }
 
     // ============================================================
+    // 🎓 /gl_users/{uid} — Registered GL Bajaj College Students
+    // ============================================================
+    match /gl_users/{uid} {
+      allow read, write: if true;
+    }
+
+    // ============================================================
     // 🛡️ /admins/{document} — Admin accounts & sub-admin management
     // ============================================================
     match /admins/{document=**} {

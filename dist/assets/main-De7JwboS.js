@@ -1,0 +1,1 @@
+import{d as e,f as t,i as n,l as r,o as i,p as a,t as o,u as s,v as c}from"./script-DKuQtaCG.js";/* empty css                   */import{t as l}from"./animations-CWxNlMZt.js";var u=c((()=>{r(),window.firebaseDB={db:i,collection:n,onSnapshot:e,query:a,limit:s,orderBy:t},window.dispatchEvent(new Event(`firebaseReady`))}));o(),l(),u();

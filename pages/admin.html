@@ -266,6 +266,15 @@
                         <h3 id="btnAdminsTitle">Team Admin Hub</h3>
                         <p id="btnAdminsDesc">Create sub-admin accounts & manage team permissions.</p>
                     </div>
+
+                    <!-- GL Bajaj Student Control Card (Super Admin Only: sainidushyant756@gmail.com) -->
+                    <div id="btnGlStudents" class="rev-card choice-card" onclick="switchSection('glstudents')"
+                        style="display: none; cursor: pointer; background: rgba(56, 189, 248, 0.05); transition: 0.3s; padding: 3rem; border-radius: 30px; border: 1px solid rgba(56, 189, 248, 0.25);">
+                        <i class="fas fa-user-graduate"
+                            style="font-size: 3rem; color: #38bdf8; margin-bottom: 1.5rem;"></i>
+                        <h3>GL Bajaj Students</h3>
+                        <p>Live student roster, 1-click block/unblock, and global broadcasts.</p>
+                    </div>
                 </div>
             </div>
 
@@ -569,6 +578,67 @@
                 </div>
             </div> <!-- End of Admins Manager -->
 
+            <!-- GL Bajaj Students Manager Section (Super Admin Only: sainidushyant756@gmail.com) -->
+            <div id="glstudentsManager" style="display: none;">
+                <div class="admin-header">
+                    <h1 class="hero-title" style="text-align: left; font-size: 2.5rem; margin-bottom: 0;">
+                        <i class="fas fa-arrow-left" onclick="showChoice()" style="cursor: pointer; font-size: 1.5rem; margin-right: 1rem; opacity: 0.5;"></i>
+                        GL Bajaj <span class="gradient-text">Student Hub</span>
+                    </h1>
+                    <div class="stats-badge" style="background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.3); color: #38bdf8;">
+                        <span id="totalGlStudents">0</span> Students
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <!-- Left Column: Broadcast & Notification Composer -->
+                    <div class="upload-card">
+                        <h3 style="color: #38bdf8; margin-bottom: 0.5rem;">
+                            <i class="fas fa-bullhorn"></i> Broadcast Notice to Students
+                        </h3>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                            Post an announcement that will appear at the top of all GL Bajaj student portals.
+                        </p>
+                        <form id="broadcastForm" onsubmit="return false;">
+                            <div class="form-group">
+                                <label>Notice Title</label>
+                                <input type="text" id="broadcastTitle" class="form-control" placeholder="e.g. End Semester PYP Uploaded!" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Notice Message</label>
+                                <textarea id="broadcastMessage" class="form-control" rows="3" placeholder="Enter message details for students..." required style="resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" id="btnSendBroadcast" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #0284c7, #38bdf8); border: none;">
+                                <i class="fas fa-paper-plane"></i> Publish Broadcast
+                            </button>
+                        </form>
+
+                        <div style="margin-top: 2rem; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+                            <h4 style="font-size: 0.95rem; margin-bottom: 1rem; color: var(--text-secondary);">
+                                <i class="fas fa-history"></i> Active Broadcasts
+                            </h4>
+                            <div id="activeBroadcastsContainer">
+                                <p style="font-size: 0.82rem; color: var(--text-secondary);">Loading broadcasts...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Student Roster with 1-Click Block/Unblock & Message -->
+                    <div class="data-list-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.8rem;">
+                            <h3 style="margin: 0;">
+                                <i class="fas fa-user-graduate" style="color: #38bdf8; margin-right: 0.5rem;"></i>
+                                Registered Students
+                            </h3>
+                            <input type="text" id="studentSearchInput" placeholder="Search by name, email, phone..." class="form-control" style="max-width: 260px; padding: 0.5rem 0.85rem; font-size: 0.85rem;">
+                        </div>
+                        <div id="glStudentsContainer">
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Connecting to GL Bajaj database...</p>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End of GL Bajaj Students Manager -->
+
         </div> <!-- End of Container -->
     </main>
 
@@ -611,6 +681,7 @@
             const placement = document.getElementById('placementManager');
             const notes = document.getElementById('notesManager');
             const admins = document.getElementById('adminsManager');
+            const glstudents = document.getElementById('glstudentsManager');
 
             if (!choice || !aktu || !college) {
                 console.error("Admin elements not found!");
@@ -624,6 +695,7 @@
             if (placement) placement.style.display = 'none';
             if (notes) notes.style.display = 'none';
             if (admins) admins.style.display = 'none';
+            if (glstudents) glstudents.style.display = 'none';
 
             if (type === 'aktu') {
                 if (aktu) aktu.style.display = 'block';
@@ -639,6 +711,8 @@
                 if (notes) notes.style.display = 'block';
             } else if (type === 'admins') {
                 if (admins) admins.style.display = 'block';
+            } else if (type === 'glstudents') {
+                if (glstudents) glstudents.style.display = 'block';
             }
         }
 
@@ -651,6 +725,7 @@
             const placement = document.getElementById('placementManager'); if(placement) placement.style.display = 'none';
             const notes = document.getElementById('notesManager'); if(notes) notes.style.display = 'none';
             const admins = document.getElementById('adminsManager'); if(admins) admins.style.display = 'none';
+            const glstudents = document.getElementById('glstudentsManager'); if(glstudents) glstudents.style.display = 'none';
         }
 
         function updateSubjects() {
@@ -698,6 +773,7 @@
             doc,
             getDoc,
             setDoc,
+            updateDoc,
             onSnapshot,
             query,
             orderBy,
@@ -822,6 +898,12 @@
                 btnAdmins.style.display = canManageAdmins ? 'block' : 'none';
             }
 
+            // Only Super Admin (Dushyant Saini) gets the GL Bajaj Student Management Hub
+            const btnGlStudents = document.getElementById('btnGlStudents');
+            if (btnGlStudents) {
+                btnGlStudents.style.display = isUserSuperAdmin ? 'block' : 'none';
+            }
+
             const btnAdminsTitle = document.getElementById('btnAdminsTitle');
             const btnAdminsDesc = document.getElementById('btnAdminsDesc');
             if (btnAdminsTitle && btnAdminsDesc) {
@@ -861,6 +943,10 @@
             initResourceListeners();
             if (canManageAdmins) {
                 initAdminsListener();
+            }
+            if (isUserSuperAdmin) {
+                initGlStudentsListener();
+                initGlBroadcastsListener();
             }
         });
 
@@ -1334,6 +1420,227 @@
                 }
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fas fa-user-check"></i> ${isUserSuperAdmin ? 'Create Account' : 'Create Sub-Admin Account'}`;
+            };
+        }
+
+        // ==========================================================
+        // 🎓 GL BAJAJ STUDENT MANAGEMENT (Dushyant Saini - Super Admin)
+        // Connected to whatin-98232 active Firestore
+        // ==========================================================
+        let glStudentsList = [];
+        const glStudentsContainer = document.getElementById('glStudentsContainer');
+        const totalGlStudents = document.getElementById('totalGlStudents');
+        const studentSearchInput = document.getElementById('studentSearchInput');
+
+        function initGlStudentsListener() {
+            onSnapshot(collection(db, "gl_users"), (snap) => {
+                glStudentsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (totalGlStudents) totalGlStudents.innerText = glStudentsList.length;
+                renderGlStudents();
+            }, (err) => {
+                console.error("GL Students snapshot error:", err);
+                if (glStudentsContainer) {
+                    glStudentsContainer.innerHTML = `<p style="color: #f87171;">Failed to load students: ${err.message}</p>`;
+                }
+            });
+        }
+
+        function renderGlStudents() {
+            if (!glStudentsContainer) return;
+            const search = (studentSearchInput?.value || '').trim().toLowerCase();
+
+            const filtered = glStudentsList.filter(s => {
+                if (!search) return true;
+                const name = (s.name || '').toLowerCase();
+                const email = (s.email || '').toLowerCase();
+                const phone = (s.phone || '').toLowerCase();
+                return name.includes(search) || email.includes(search) || phone.includes(search);
+            });
+
+            if (filtered.length === 0) {
+                glStudentsContainer.innerHTML = `
+                    <div style="opacity: 0.5; text-align: center; padding: 2.5rem;">
+                        <i class="fas fa-user-graduate" style="font-size: 2.5rem; margin-bottom: 0.8rem; color: #38bdf8;"></i>
+                        <p style="margin: 0; color: #fff;">${search ? 'No students match your search.' : 'No students registered yet.'}</p>
+                    </div>`;
+                return;
+            }
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 0.85rem;">';
+            filtered.forEach(student => {
+                const isBlocked = !!student.isBlocked;
+                const identifier = student.email || student.phone || 'No identifier';
+                const methodBadge = student.loginMethod === 'phone' 
+                    ? '<span style="background: rgba(168, 85, 247, 0.2); color: #c084fc; padding: 2px 7px; border-radius: 4px; font-size: 0.7rem; font-weight: 700;"><i class="fas fa-mobile-alt"></i> Phone</span>'
+                    : '<span style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 2px 7px; border-radius: 4px; font-size: 0.7rem; font-weight: 700;"><i class="fas fa-envelope"></i> Email</span>';
+                
+                const statusBadge = isBlocked 
+                    ? '<span style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;"><i class="fas fa-ban"></i> BLOCKED</span>'
+                    : '<span style="background: rgba(74, 222, 128, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;"><i class="fas fa-check-circle"></i> ACTIVE</span>';
+
+                let joinedDate = 'Recent';
+                if (student.createdAt) {
+                    try {
+                        const d = student.createdAt.toDate ? student.createdAt.toDate() : new Date(student.createdAt);
+                        joinedDate = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+                    } catch (_) {}
+                }
+
+                const dmBadge = student.directMessage?.text 
+                    ? `<div style="margin-top: 0.4rem; font-size: 0.75rem; color: #a5b4fc; background: rgba(99, 102, 241, 0.15); padding: 4px 8px; border-radius: 6px; display: inline-block;">
+                        <i class="fas fa-comment-dots"></i> Sent: "${student.directMessage.text.slice(0, 35)}..."
+                       </div>` 
+                    : '';
+
+                html += `
+                    <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid ${isBlocked ? 'rgba(239, 68, 68, 0.3)' : 'rgba(255, 255, 255, 0.08)'}; border-radius: 14px; padding: 1.1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem;">
+                        <div style="min-width: 220px;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <strong style="font-size: 0.98rem; color: #fff;">${student.name || 'Unnamed Student'}</strong>
+                                ${methodBadge}
+                                ${statusBadge}
+                            </div>
+                            <div style="font-size: 0.82rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
+                                <span><i class="fas fa-id-badge"></i> ${identifier}</span>
+                                <span><i class="far fa-calendar-alt"></i> Joined: ${joinedDate}</span>
+                            </div>
+                            ${dmBadge}
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <button onclick="window.promptDirectMessage('${student.id}', '${(student.name || 'Student').replace(/'/g, "\\'")}')" 
+                                style="background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); color: #38bdf8; padding: 0.45rem 0.85rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                                <i class="fas fa-comment-alt"></i> Message
+                            </button>
+                            <button onclick="window.toggleBlockStudent('${student.id}', ${!isBlocked})" 
+                                style="background: ${isBlocked ? 'rgba(74, 222, 128, 0.15)' : 'rgba(239, 68, 68, 0.15)'}; border: 1px solid ${isBlocked ? 'rgba(74, 222, 128, 0.35)' : 'rgba(239, 68, 68, 0.35)'}; color: ${isBlocked ? '#4ade80' : '#f87171'}; padding: 0.45rem 0.85rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                                <i class="fas ${isBlocked ? 'fa-unlock' : 'fa-ban'}"></i> ${isBlocked ? 'Unblock' : 'Block'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            glStudentsContainer.innerHTML = html;
+        }
+
+        if (studentSearchInput) {
+            studentSearchInput.addEventListener('input', renderGlStudents);
+        }
+
+        // Global functions for student actions
+        window.toggleBlockStudent = async (studentId, willBlock) => {
+            const actionText = willBlock ? "BLOCK this student? They will not be able to log in or access notes." : "UNBLOCK this student?";
+            if (!confirm(`Are you sure you want to ${actionText}`)) return;
+
+            try {
+                await updateDoc(doc(db, "gl_users", studentId), {
+                    isBlocked: willBlock,
+                    blockedAt: willBlock ? new Date() : null,
+                    blockedBy: willBlock ? (currentAdminUser?.email || 'sainidushyant756@gmail.com') : null
+                });
+                alert(`Student successfully ${willBlock ? 'BLOCKED' : 'UNBLOCKED'}!`);
+            } catch (err) {
+                console.error("Block/Unblock error:", err);
+                alert(`Failed: ${err.message}`);
+            }
+        };
+
+        window.promptDirectMessage = async (studentId, studentName) => {
+            const message = prompt(`Send Direct Message to ${studentName}:\n(This message will pop up when they view the portal)`);
+            if (!message || !message.trim()) return;
+
+            try {
+                await updateDoc(doc(db, "gl_users", studentId), {
+                    directMessage: {
+                        text: message.trim(),
+                        sender: "Dushyant Saini (Founder)",
+                        sentAt: new Date(),
+                        read: false
+                    }
+                });
+                alert(`Message delivered to ${studentName}!`);
+            } catch (err) {
+                console.error("Send DM error:", err);
+                alert(`Failed to send message: ${err.message}`);
+            }
+        };
+
+        // Broadcast System
+        const broadcastForm = document.getElementById('broadcastForm');
+        const activeBroadcastsContainer = document.getElementById('activeBroadcastsContainer');
+
+        function initGlBroadcastsListener() {
+            onSnapshot(collection(db, "gl_broadcasts"), (snap) => {
+                const broadcasts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderBroadcasts(broadcasts);
+            }, (err) => {
+                console.error("Broadcasts listener error:", err);
+            });
+        }
+
+        function renderBroadcasts(broadcasts) {
+            if (!activeBroadcastsContainer) return;
+            if (broadcasts.length === 0) {
+                activeBroadcastsContainer.innerHTML = '<p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0;">No active broadcasts right now.</p>';
+                return;
+            }
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 0.65rem;">';
+            broadcasts.forEach(b => {
+                html += `
+                    <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 10px; padding: 0.75rem 0.9rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem;">
+                        <div>
+                            <strong style="color: #38bdf8; font-size: 0.88rem; display: block; margin-bottom: 2px;">${b.title || 'Announcement'}</strong>
+                            <p style="margin: 0; font-size: 0.82rem; color: rgba(255, 255, 255, 0.8); line-height: 1.4;">${b.text || ''}</p>
+                        </div>
+                        <button onclick="window.deleteBroadcast('${b.id}')" title="Delete Broadcast" 
+                            style="background: transparent; border: none; color: #f87171; cursor: pointer; padding: 4px; font-size: 0.85rem;">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            activeBroadcastsContainer.innerHTML = html;
+        }
+
+        window.deleteBroadcast = async (broadcastId) => {
+            if (!confirm("Are you sure you want to remove this broadcast?")) return;
+            try {
+                await deleteDoc(doc(db, "gl_broadcasts", broadcastId));
+            } catch (err) {
+                alert(`Failed to delete broadcast: ${err.message}`);
+            }
+        };
+
+        if (broadcastForm) {
+            broadcastForm.onsubmit = async (e) => {
+                e.preventDefault();
+                const title = document.getElementById('broadcastTitle').value.trim();
+                const text = document.getElementById('broadcastMessage').value.trim();
+                const btn = document.getElementById('btnSendBroadcast');
+
+                if (!title || !text) return alert("Title and message are required.");
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing...';
+
+                try {
+                    await addDoc(collection(db, "gl_broadcasts"), {
+                        title: title,
+                        text: text,
+                        sender: "Dushyant Saini (Founder)",
+                        createdAt: new Date(),
+                        active: true
+                    });
+                    broadcastForm.reset();
+                    alert("📢 Broadcast successfully published to all GL Bajaj students!");
+                } catch (err) {
+                    console.error("Broadcast publish error:", err);
+                    alert(`Failed: ${err.message}`);
+                }
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Publish Broadcast';
             };
         }
 

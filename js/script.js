@@ -1,3 +1,5 @@
+import './student-profile.js';
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // Mobile Menu Toggle
