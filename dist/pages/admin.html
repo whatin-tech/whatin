@@ -175,7 +175,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3102790655622814"
      crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-3102790655622814">
-  <script type="module" crossorigin src="/assets/admin-CsZX2DYW.js"></script>
+  <script type="module" crossorigin src="/assets/admin-PK_z4W-g.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/script-DKuQtaCG.js">
   <link rel="modulepreload" crossorigin href="/assets/admin-firebase-config-whKQrvxe.js">
   <link rel="stylesheet" crossorigin href="/assets/main-bsquem6Q.css">
@@ -709,10 +709,48 @@
                                 </div>
                             </div>
 
-                            <div class="form-group">
-                                <label>Cover Image URL (Optional)</label>
+                            <!-- Article Poster / Cover Image (Laptop Upload + URL Option) -->
+                            <div class="form-group" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.1rem;">
+                                <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                                    <span><i class="fas fa-image" style="color: #ec4899; margin-right: 0.4rem;"></i> Article Poster / Cover Image</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Upload from Laptop OR Paste URL</span>
+                                </label>
+
+                                <!-- Drag & Drop / File Selector Area -->
+                                <div id="blogDropZone" onclick="document.getElementById('blogCoverFileInput').click()"
+                                    style="border: 2px dashed rgba(236, 72, 153, 0.35); border-radius: 12px; padding: 1.4rem; text-align: center; cursor: pointer; background: rgba(236, 72, 153, 0.03); transition: all 0.25s ease;">
+                                    <input type="file" id="blogCoverFileInput" accept="image/png, image/jpeg, image/jpg, image/webp" style="display: none;">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 2.2rem; color: #ec4899; margin-bottom: 0.5rem; display: block;"></i>
+                                    <strong style="color: #ffffff; font-size: 0.95rem; display: block; margin-bottom: 0.2rem;">Click to Upload Poster from Laptop / PC</strong>
+                                    <span style="font-size: 0.78rem; color: var(--text-secondary);">Supports PNG, JPG, JPEG, WEBP (Auto-optimized for ultra-fast loading)</span>
+                                </div>
+
+                                <!-- Image Preview Box (Hidden by default) -->
+                                <div id="blogPosterPreviewBox" style="display: none; margin-top: 0.9rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 0.75rem; align-items: center; gap: 0.9rem;">
+                                    <img id="blogPosterPreviewImg" src="" alt="Poster Preview" style="width: 80px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15);">
+                                    <div style="flex-grow: 1; min-width: 0;">
+                                        <div style="display: flex; align-items: center; gap: 6px;">
+                                            <span id="posterSourceBadge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 4px;">Laptop Upload</span>
+                                            <span id="posterSizeInfo" style="font-size: 0.75rem; color: var(--text-secondary);">Optimized</span>
+                                        </div>
+                                        <p id="posterFileName" style="margin: 2px 0 0; font-size: 0.8rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">poster.jpg</p>
+                                    </div>
+                                    <button type="button" onclick="removeBlogPoster()" style="background: rgba(248, 113, 113, 0.15); border: 1px solid rgba(248, 113, 113, 0.3); color: #f87171; padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;">
+                                        <i class="fas fa-trash-alt"></i> Remove
+                                    </button>
+                                </div>
+
+                                <!-- OR Divider -->
+                                <div style="display: flex; align-items: center; gap: 0.75rem; margin: 0.85rem 0;">
+                                    <div style="flex-grow: 1; height: 1px; background: rgba(255,255,255,0.08);"></div>
+                                    <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">OR Paste Image URL</span>
+                                    <div style="flex-grow: 1; height: 1px; background: rgba(255,255,255,0.08);"></div>
+                                </div>
+
                                 <input type="url" id="blogCoverImageInput" class="form-control" placeholder="https://images.unsplash.com/... or /images/hero-1.png">
-                                <span style="font-size: 0.75rem; color: var(--text-secondary);">Leave blank to use default stylish theme banner.</span>
+                                <span style="font-size: 0.72rem; color: var(--text-secondary); display: block; margin-top: 0.35rem;">
+                                    Tip: You can either upload from your device or paste an image link. Leave both empty to use default stylish banner.
+                                </span>
                             </div>
 
                             <div class="form-group">

@@ -706,10 +706,48 @@
                                 </div>
                             </div>
 
-                            <div class="form-group">
-                                <label>Cover Image URL (Optional)</label>
+                            <!-- Article Poster / Cover Image (Laptop Upload + URL Option) -->
+                            <div class="form-group" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.1rem;">
+                                <label style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                                    <span><i class="fas fa-image" style="color: #ec4899; margin-right: 0.4rem;"></i> Article Poster / Cover Image</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-secondary);">Upload from Laptop OR Paste URL</span>
+                                </label>
+
+                                <!-- Drag & Drop / File Selector Area -->
+                                <div id="blogDropZone" onclick="document.getElementById('blogCoverFileInput').click()"
+                                    style="border: 2px dashed rgba(236, 72, 153, 0.35); border-radius: 12px; padding: 1.4rem; text-align: center; cursor: pointer; background: rgba(236, 72, 153, 0.03); transition: all 0.25s ease;">
+                                    <input type="file" id="blogCoverFileInput" accept="image/png, image/jpeg, image/jpg, image/webp" style="display: none;">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 2.2rem; color: #ec4899; margin-bottom: 0.5rem; display: block;"></i>
+                                    <strong style="color: #ffffff; font-size: 0.95rem; display: block; margin-bottom: 0.2rem;">Click to Upload Poster from Laptop / PC</strong>
+                                    <span style="font-size: 0.78rem; color: var(--text-secondary);">Supports PNG, JPG, JPEG, WEBP (Auto-optimized for ultra-fast loading)</span>
+                                </div>
+
+                                <!-- Image Preview Box (Hidden by default) -->
+                                <div id="blogPosterPreviewBox" style="display: none; margin-top: 0.9rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 0.75rem; align-items: center; gap: 0.9rem;">
+                                    <img id="blogPosterPreviewImg" src="" alt="Poster Preview" style="width: 80px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15);">
+                                    <div style="flex-grow: 1; min-width: 0;">
+                                        <div style="display: flex; align-items: center; gap: 6px;">
+                                            <span id="posterSourceBadge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 4px;">Laptop Upload</span>
+                                            <span id="posterSizeInfo" style="font-size: 0.75rem; color: var(--text-secondary);">Optimized</span>
+                                        </div>
+                                        <p id="posterFileName" style="margin: 2px 0 0; font-size: 0.8rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">poster.jpg</p>
+                                    </div>
+                                    <button type="button" onclick="removeBlogPoster()" style="background: rgba(248, 113, 113, 0.15); border: 1px solid rgba(248, 113, 113, 0.3); color: #f87171; padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600;">
+                                        <i class="fas fa-trash-alt"></i> Remove
+                                    </button>
+                                </div>
+
+                                <!-- OR Divider -->
+                                <div style="display: flex; align-items: center; gap: 0.75rem; margin: 0.85rem 0;">
+                                    <div style="flex-grow: 1; height: 1px; background: rgba(255,255,255,0.08);"></div>
+                                    <span style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">OR Paste Image URL</span>
+                                    <div style="flex-grow: 1; height: 1px; background: rgba(255,255,255,0.08);"></div>
+                                </div>
+
                                 <input type="url" id="blogCoverImageInput" class="form-control" placeholder="https://images.unsplash.com/... or /images/hero-1.png">
-                                <span style="font-size: 0.75rem; color: var(--text-secondary);">Leave blank to use default stylish theme banner.</span>
+                                <span style="font-size: 0.72rem; color: var(--text-secondary); display: block; margin-top: 0.35rem;">
+                                    Tip: You can either upload from your device or paste an image link. Leave both empty to use default stylish banner.
+                                </span>
                             </div>
 
                             <div class="form-group">
@@ -1779,10 +1817,152 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
         // 📰 BLOG STUDIO & SEO ARTICLE MANAGEMENT
         // ==========================================================
         let allBlogsList = [];
+        let uploadedPosterBase64 = null;
         const blogsContainer = document.getElementById('blogsContainer');
         const totalBlogsCount = document.getElementById('totalBlogsCount');
         const blogSearchInput = document.getElementById('blogSearchInput');
         const blogComposerForm = document.getElementById('blogComposerForm');
+        const blogCoverFileInput = document.getElementById('blogCoverFileInput');
+        const blogDropZone = document.getElementById('blogDropZone');
+        const blogCoverImageInput = document.getElementById('blogCoverImageInput');
+        const blogPosterPreviewBox = document.getElementById('blogPosterPreviewBox');
+        const blogPosterPreviewImg = document.getElementById('blogPosterPreviewImg');
+        const posterSourceBadge = document.getElementById('posterSourceBadge');
+        const posterFileName = document.getElementById('posterFileName');
+        const posterSizeInfo = document.getElementById('posterSizeInfo');
+
+        // Helper: Client-Side Image Compression using HTML5 Canvas (Max width 1200px, WebP quality 0.8)
+        function compressImageFile(file, maxWidth = 1200, maxHeight = 675, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                if (!file.type.startsWith('image/')) {
+                    return reject(new Error('Selected file is not an image.'));
+                }
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        if (height > maxHeight) {
+                            width = Math.round((width * maxHeight) / height);
+                            height = maxHeight;
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        let compressedDataUrl = canvas.toDataURL('image/webp', quality);
+                        if (!compressedDataUrl.startsWith('data:image/webp')) {
+                            compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+                        }
+                        resolve(compressedDataUrl);
+                    };
+                    img.onerror = () => reject(new Error('Failed to load image.'));
+                };
+                reader.onerror = () => reject(new Error('Failed to read file.'));
+            });
+        }
+
+        // File Selection from Laptop
+        if (blogCoverFileInput) {
+            blogCoverFileInput.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                try {
+                    posterFileName.innerText = 'Compressing...';
+                    const compressed = await compressImageFile(file);
+                    uploadedPosterBase64 = compressed;
+                    if (blogCoverImageInput) blogCoverImageInput.value = '';
+
+                    const kbSize = Math.round((compressed.length * 3 / 4) / 1024);
+                    blogPosterPreviewImg.src = compressed;
+                    posterSourceBadge.innerText = 'Laptop Upload';
+                    posterSourceBadge.style.background = 'rgba(56, 189, 248, 0.15)';
+                    posterSourceBadge.style.color = '#38bdf8';
+                    posterFileName.innerText = file.name;
+                    posterSizeInfo.innerText = `${kbSize} KB (Optimized)`;
+                    blogPosterPreviewBox.style.display = 'flex';
+                } catch (err) {
+                    alert(`Image upload error: ${err.message}`);
+                }
+            });
+        }
+
+        // Drag & Drop Support
+        if (blogDropZone) {
+            blogDropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                blogDropZone.style.borderColor = '#ec4899';
+                blogDropZone.style.background = 'rgba(236, 72, 153, 0.1)';
+            });
+            blogDropZone.addEventListener('dragleave', () => {
+                blogDropZone.style.borderColor = 'rgba(236, 72, 153, 0.35)';
+                blogDropZone.style.background = 'rgba(236, 72, 153, 0.03)';
+            });
+            blogDropZone.addEventListener('drop', async (e) => {
+                e.preventDefault();
+                blogDropZone.style.borderColor = 'rgba(236, 72, 153, 0.35)';
+                blogDropZone.style.background = 'rgba(236, 72, 153, 0.03)';
+                const file = e.dataTransfer.files[0];
+                if (file) {
+                    try {
+                        const compressed = await compressImageFile(file);
+                        uploadedPosterBase64 = compressed;
+                        if (blogCoverImageInput) blogCoverImageInput.value = '';
+
+                        const kbSize = Math.round((compressed.length * 3 / 4) / 1024);
+                        blogPosterPreviewImg.src = compressed;
+                        posterSourceBadge.innerText = 'Laptop Upload';
+                        posterSourceBadge.style.background = 'rgba(56, 189, 248, 0.15)';
+                        posterSourceBadge.style.color = '#38bdf8';
+                        posterFileName.innerText = file.name;
+                        posterSizeInfo.innerText = `${kbSize} KB (Optimized)`;
+                        blogPosterPreviewBox.style.display = 'flex';
+                    } catch (err) {
+                        alert(`Image drop error: ${err.message}`);
+                    }
+                }
+            });
+        }
+
+        // URL Input Listener (Preview online image)
+        if (blogCoverImageInput) {
+            blogCoverImageInput.addEventListener('input', () => {
+                const url = blogCoverImageInput.value.trim();
+                if (url) {
+                    uploadedPosterBase64 = null;
+                    if (blogCoverFileInput) blogCoverFileInput.value = '';
+                    blogPosterPreviewImg.src = url;
+                    posterSourceBadge.innerText = 'Online URL';
+                    posterSourceBadge.style.background = 'rgba(168, 85, 247, 0.15)';
+                    posterSourceBadge.style.color = '#c084fc';
+                    posterFileName.innerText = url.split('/').pop().split('?')[0] || 'Image URL';
+                    posterSizeInfo.innerText = 'External Link';
+                    blogPosterPreviewBox.style.display = 'flex';
+                } else if (!uploadedPosterBase64) {
+                    blogPosterPreviewBox.style.display = 'none';
+                }
+            });
+        }
+
+        window.removeBlogPoster = () => {
+            uploadedPosterBase64 = null;
+            if (blogCoverFileInput) blogCoverFileInput.value = '';
+            if (blogCoverImageInput) blogCoverImageInput.value = '';
+            if (blogPosterPreviewBox) blogPosterPreviewBox.style.display = 'none';
+            if (blogPosterPreviewImg) blogPosterPreviewImg.src = '';
+        };
 
         function initBlogsListener() {
             onSnapshot(collection(db, "blogs"), (snap) => {
@@ -1885,6 +2065,7 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
         window.resetBlogForm = () => {
             const form = document.getElementById('blogComposerForm');
             if (form) form.reset();
+            removeBlogPoster();
             document.getElementById('editingBlogId').value = '';
             document.getElementById('blogFormTitle').innerText = 'Write New Article';
             document.getElementById('publishBtnText').innerText = 'Publish Article to Website';
@@ -1899,10 +2080,37 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
             document.getElementById('blogTitleInput').value = blog.title || '';
             document.getElementById('blogCategorySelect').value = blog.category || 'AKTU Exam Guides';
             document.getElementById('blogReadTimeInput').value = blog.readTime || '5 min read';
-            document.getElementById('blogCoverImageInput').value = blog.coverImage || '';
             document.getElementById('blogSummaryInput').value = blog.summary || '';
             document.getElementById('blogTagsInput').value = Array.isArray(blog.tags) ? blog.tags.join(', ') : (blog.tags || '');
             document.getElementById('blogContentInput').value = blog.content || '';
+
+            // Handle Poster (Device base64 or URL)
+            if (blog.coverImage) {
+                if (blog.coverImage.startsWith('data:image')) {
+                    uploadedPosterBase64 = blog.coverImage;
+                    if (blogCoverImageInput) blogCoverImageInput.value = '';
+                    blogPosterPreviewImg.src = blog.coverImage;
+                    posterSourceBadge.innerText = 'Saved Upload';
+                    posterSourceBadge.style.background = 'rgba(56, 189, 248, 0.15)';
+                    posterSourceBadge.style.color = '#38bdf8';
+                    posterFileName.innerText = 'Uploaded Poster';
+                    const kbSize = Math.round((blog.coverImage.length * 3 / 4) / 1024);
+                    posterSizeInfo.innerText = `${kbSize} KB (Stored)`;
+                    blogPosterPreviewBox.style.display = 'flex';
+                } else {
+                    uploadedPosterBase64 = null;
+                    if (blogCoverImageInput) blogCoverImageInput.value = blog.coverImage;
+                    blogPosterPreviewImg.src = blog.coverImage;
+                    posterSourceBadge.innerText = 'Online URL';
+                    posterSourceBadge.style.background = 'rgba(168, 85, 247, 0.15)';
+                    posterSourceBadge.style.color = '#c084fc';
+                    posterFileName.innerText = blog.coverImage.split('/').pop().split('?')[0] || 'Image URL';
+                    posterSizeInfo.innerText = 'External Link';
+                    blogPosterPreviewBox.style.display = 'flex';
+                }
+            } else {
+                removeBlogPoster();
+            }
 
             document.getElementById('blogFormTitle').innerText = 'Edit Article';
             document.getElementById('publishBtnText').innerText = 'Update Article';
@@ -1933,7 +2141,7 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
                 const title = document.getElementById('blogTitleInput').value.trim();
                 const category = document.getElementById('blogCategorySelect').value;
                 const readTime = document.getElementById('blogReadTimeInput').value.trim() || '5 min read';
-                const coverImage = document.getElementById('blogCoverImageInput').value.trim() || '/images/hero-1.png';
+                const coverImage = uploadedPosterBase64 || document.getElementById('blogCoverImageInput').value.trim() || '/images/hero-1.png';
                 const summary = document.getElementById('blogSummaryInput').value.trim();
                 const tagsRaw = document.getElementById('blogTagsInput').value.trim();
                 const content = document.getElementById('blogContentInput').value.trim();
