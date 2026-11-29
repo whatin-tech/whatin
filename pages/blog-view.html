@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">WHATIN Engineering Blog</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" id="metaDescription" content="Read expert engineering articles, AKTU semester guides, and career roadmaps by WHATIN.">
+    <meta name="keywords" id="metaKeywords" content="AKTU, BTech, Engineering Notes, Placement Roadmap, WHATIN">
+    <meta name="author" id="metaAuthor" content="Dushyant Saini">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" id="ogTitle" content="WHATIN Engineering Blog">
+    <meta property="og:description" id="ogDescription" content="Read expert engineering articles and semester guides.">
+    <meta property="og:image" id="ogImage" content="https://whatin.in/images/whatin_3d_emblem.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: #090d16;
+            color: #f1f5f9;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            padding: 1rem 0;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            position: relative;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: "›";
+            margin-left: 0.5rem;
+            color: #ec4899;
+        }
+
+        .article-layout {
+            max-width: 860px;
+            margin: 8.5rem auto 5rem;
+            padding: 0 1.25rem;
+        }
+
+        .article-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .article-cat-badge {
+            display: inline-block;
+            background: rgba(236, 72, 153, 0.15);
+            border: 1px solid rgba(236, 72, 153, 0.4);
+            color: #f472b6;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+
+        .article-main-title {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .article-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .author-info-flex {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .author-avatar-img {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(236, 72, 153, 0.5);
+        }
+
+        .author-text h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #ffffff;
+        }
+
+        .author-text p {
+            margin: 0;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .reading-meta {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .featured-cover-container {
+            width: 100%;
+            max-height: 440px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            background: #1e293b;
+        }
+
+        .featured-cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Rich Article Content Styles */
+        .article-content {
+            font-size: 1.08rem;
+            color: #cbd5e1;
+            line-height: 1.85;
+            margin: 2.5rem 0;
+        }
+
+        .article-content h2 {
+            font-size: 1.85rem;
+            color: #ffffff;
+            margin: 2.8rem 0 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .article-content h3 {
+            font-size: 1.4rem;
+            color: #38bdf8;
+            margin: 2rem 0 1rem;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content ul, .article-content ol {
+            margin: 1.2rem 0 1.6rem 1.8rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.6rem;
+        }
+
+        .article-content strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .article-content blockquote {
+            background: rgba(236, 72, 153, 0.06);
+            border-left: 4px solid #ec4899;
+            padding: 1.2rem 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+            color: #f1f5f9;
+            font-style: italic;
+        }
+
+        .article-content code {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f472b6;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+
+        .article-content pre {
+            background: #0d131f;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 1.8rem 0;
+        }
+
+        .article-content pre code {
+            background: transparent;
+            padding: 0;
+            color: #e2e8f0;
+        }
+
+        /* Social Share Strip */
+        .share-bar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .share-btn-group {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background: rgba(37, 211, 102, 0.15);
+            color: #25d366;
+            border-color: rgba(37, 211, 102, 0.3);
+        }
+        .btn-whatsapp:hover { background: #25d366; color: #fff; }
+
+        .btn-linkedin {
+            background: rgba(10, 102, 194, 0.15);
+            color: #38bdf8;
+            border-color: rgba(10, 102, 194, 0.3);
+        }
+        .btn-linkedin:hover { background: #0a66c2; color: #fff; }
+
+        .btn-twitter {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .btn-twitter:hover { background: #fff; color: #000; }
+
+        .btn-copy {
+            background: rgba(236, 72, 153, 0.15);
+            color: #f472b6;
+            border-color: rgba(236, 72, 153, 0.3);
+        }
+        .btn-copy:hover { background: #ec4899; color: #fff; }
+
+        /* AdSense Slots */
+        .in-article-ad {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin: 2.5rem 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Author Card */
+        .author-box-bottom {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .author-bio-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ec4899;
+        }
+
+        .author-bio-details h3 {
+            margin: 0 0 0.3rem 0;
+            font-size: 1.25rem;
+        }
+
+        .author-bio-details p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+    </style>
+
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link rel="apple-touch-icon" href="../images/favicon.png">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3102790655622814"
+        crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-3102790655622814">
+</head>
+
+<body>
+    <canvas id="bgCanvas"></canvas>
+
+    <header id="main-header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'">WHATIN 💡</div>
+            <nav id="nav-menu">
+                <ul style="align-items: center; margin: 0;">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="../guidance.html">Guidance</a></li>
+                    <li><a href="blogs.html" style="color: #ec4899; font-weight: 700;">Blogs</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="contributors.html">Contributors</a></li>
+                    <li><a href="https://chat.whatsapp.com/BegnxxKgYZa4IWMV35CPxO" target="_blank"
+                            style="color: #25D366; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;">
+                            <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> WhatsApp
+                        </a></li>
+                    <li><a href="login.html" class="admin-link"><i class="fas fa-user-circle"></i> Sign In</a></li>
+                    <li><a href="../index.html#projects" class="cta-btn-header">Resources</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-layout">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb">
+            <ul class="breadcrumb">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li id="breadcrumbCategory">Articles</li>
+            </ul>
+        </nav>
+
+        <article>
+            <header class="article-header">
+                <span class="article-cat-badge" id="articleCategoryBadge">Loading...</span>
+                <h1 class="article-main-title" id="articleHeading">Loading article details...</h1>
+
+                <div class="article-meta-bar">
+                    <div class="author-info-flex">
+                        <img src="../images/dushyant_profile1.png" alt="Author" class="author-avatar-img" id="authorAvatar">
+                        <div class="author-text">
+                            <h4 id="authorName">Dushyant Saini</h4>
+                            <p id="authorRole">Founder & Lead Architect</p>
+                        </div>
+                    </div>
+                    <div class="reading-meta">
+                        <span><i class="far fa-calendar-alt" style="color: #ec4899;"></i> <span id="articleDate">Loading...</span></span>
+                        <span>•</span>
+                        <span><i class="far fa-clock" style="color: #a855f7;"></i> <span id="articleReadTime">5 min read</span></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Top AdSense Banner Ad Slot -->
+            <div class="in-article-ad">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3102790655622814"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <!-- Featured Cover Image -->
+            <div class="featured-cover-container" id="coverContainer">
+                <img src="" alt="Cover" class="featured-cover-img" id="articleCoverImg">
+            </div>
+
+            <!-- Article Body Content -->
+            <div class="article-content" id="articleBody">
+                <p>Loading full article content...</p>
+            </div>
+
+            <!-- Mid-Article AdSense Banner Ad Slot -->
+            <div class="in-article-ad">
+                <ins class="adsbygoogle"
+                     style="display:block; text-align:center;"
+                     data-ad-layout="in-article"
+                     data-ad-format="fluid"
+                     data-ad-client="ca-pub-3102790655622814"
+                     data-ad-slot="9876543210"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <!-- Social Share Bar -->
+            <div class="share-bar-container">
+                <span style="font-weight: 700; color: #fff; font-size: 0.95rem;">
+                    <i class="fas fa-share-alt" style="color: #ec4899; margin-right: 0.4rem;"></i> Share this guide:
+                </span>
+                <div class="share-btn-group">
+                    <a href="#" id="shareWhatsApp" target="_blank" class="share-btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="#" id="shareLinkedIn" target="_blank" class="share-btn btn-linkedin">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="#" id="shareTwitter" target="_blank" class="share-btn btn-twitter">
+                        <i class="fab fa-x-twitter"></i> X / Twitter
+                    </a>
+                    <button type="button" id="btnCopyLink" class="share-btn btn-copy">
+                        <i class="fas fa-link"></i> Copy Link
+                    </button>
+                </div>
+            </div>
+
+            <!-- Author Bio Section -->
+            <div class="author-box-bottom">
+                <img src="../images/dushyant_profile1.png" alt="Author Bio" class="author-bio-avatar" id="authorBioAvatar">
+                <div class="author-bio-details">
+                    <h3 id="authorBioName">Dushyant Saini</h3>
+                    <p id="authorBioDesc">
+                        Founder & Lead Architect of WHATIN. Dedicated to empowering B.Tech students with premier curated academic archives, previous year papers, and career roadmaps.
+                    </p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 3rem 0;">
+                <a href="blogs.html" class="btn btn-secondary" style="border-radius: 50px; padding: 0.75rem 2rem;">
+                    <i class="fas fa-arrow-left"></i> Back to All Articles
+                </a>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #060911; border-top: 1px solid rgba(255,255,255,0.06); padding: 3rem 0; margin-top: 5rem; text-align: center; color: var(--text-secondary); font-size: 0.88rem;">
+        <div class="container">
+            <p style="margin: 0 0 0.5rem 0;">Designed & Architected by <strong>Dushyant Saini</strong> | Co-Architected & Managed by <strong>Neelesh Tiwari</strong></p>
+            <p style="margin: 0; opacity: 0.6;">© 2026 WHATIN Tech Ecosystem. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="../js/script.js"></script>
+    <script type="module">
+        import { db, doc, getDoc, collection, getDocs, query, limit } from '../js/admin-firebase-config.js';
+
+        // Sample articles data fallback if doc not found
+        const fallbackDetails = {
+            'aktu-exam-guide-8-5-sgpa': {
+                title: 'How to Score 8.5+ SGPA in AKTU B.Tech Examinations: Step-by-Step Blueprint',
+                category: 'AKTU Exam Guides',
+                readTime: '6 min read',
+                coverImage: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80',
+                summary: 'AKTU semester evaluation demands a smart strategy rather than endless reading. Learn how heading structure, diagrams, Quantum coverage, and PYP analysis guarantee 85%+ score.',
+                createdAt: { seconds: Math.floor(Date.now() / 1000) - 86400 },
+                author: {
+                    name: 'Dushyant Saini',
+                    role: 'Founder & Lead Architect',
+                    avatar: '../images/dushyant_profile1.png'
+                },
+                content: `
+## Why Most Students Struggle with AKTU Evaluation
+
+In Dr. A.P.J. Abdul Kalam Technical University (AKTU), scoring above 8.5 SGPA is not solely about how many hours you study. It is primarily about **how effectively you present your answers** on the 32-page evaluation sheet.
+
+Evaluators check hundreds of answer sheets daily. If your paper is a continuous block of unbroken text, you will likely get average marks (6.5 to 7.2 SGPA). Here is the proven blueprint used by university toppers.
+
+---
+
+## 1. Master the AKTU 3-Tier Answer Structure
+
+Whenever answering a 7-mark or 10-mark question in Section B or C, structure your response into these exact 3 components:
+
+1. **Definitions & Keywords (First 3-4 lines):** Start directly with a crisp, bold definition. Highlight technical keywords.
+2. **Diagram or Flowchart (Center Stage):** Always draw a neat box diagram or architecture chart. Evaluators give 50% of the question marks simply for a correct diagram.
+3. **Point-wise Breakdown with Sub-headings:** Never write long paragraphs. Break explanation into numbered points with bold headers.
+
+> **Golden Rule:** If a question has an algorithm or derivation, write the step-by-step pseudo-code or equations inside a clear rectangular box.
+
+---
+
+## 2. Quantum Series vs Previous Year Question Papers (PYP)
+
+AKTU examination patterns repeat **60% to 70% of questions** over a 5-year rolling cycle.
+
+- **Last 3 Years PYPs:** Download all previous year question papers from the [WHATIN PYP Archive](/index.html#projects). Solve ST-1, ST-2, and university end-sem papers.
+- **Quantum Topic Priority:** Focus on topics that have appeared at least 3 times in the last 4 years.
+- **Unit 1 & Unit 2 Mastery:** Ensure 100% preparation of the first two units before jumping to complex late-semester modules.
+
+---
+
+## 3. Real-Time Time Management in the Exam Hall
+
+- **First 15 Minutes:** Scan Section A (short 2-mark questions). Write crisp 2-to-3 line answers without wasting extra pages.
+- **Next 100 Minutes:** Solve Section B & C questions with diagrams and neat handwriting.
+- **Final 15 Minutes:** Review question numbers, underline important terms with a pencil/black pen, and ensure every sheet has clear numbering.
+
+---
+
+## Conclusion
+
+With structured presentation, diagram-first answers, and targeted PYP practice, scoring 8.5+ SGPA in AKTU is completely achievable. Stay consistent, prepare your notes early from WHATIN, and ace your semester!
+`
+            },
+            'btech-cse-placement-roadmap-2026': {
+                title: 'Complete 4-Year B.Tech CSE Placement Roadmap (Tier-3 to Product-Based Company)',
+                category: 'Placement Roadmap',
+                readTime: '8 min read',
+                coverImage: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
+                summary: 'Step-by-step master plan covering Data Structures & Algorithms, System Design, Core Subjects (OS, DBMS, CN), and modern Full-Stack projects to secure 12+ LPA off-campus offers.',
+                createdAt: { seconds: Math.floor(Date.now() / 1000) - 172800 },
+                author: {
+                    name: 'WHATIN Team',
+                    role: 'Placement Cell',
+                    avatar: '../images/user_w_logo.png'
+                },
+                content: `
+## The Reality of Tech Placements in 2026
+
+Cracking high-paying product-based company roles (12 LPA to 35+ LPA) from Tier-2 and Tier-3 engineering colleges requires strategic execution from your 1st year itself.
+
+Companies do not judge you by your college name—they look for proven problem-solving ability (DSA), strong CS fundamentals, and practical project builds.
+
+---
+
+## Year-by-Year Roadmap
+
+### Year 1: Programming Foundation & Logic
+- Choose **C++ or Java** as your primary language for DSA.
+- Master syntax, pointers, object-oriented programming (OOPs), and basic recursion.
+- Build small CLI tools and solve 50+ basic problems on LeetCode/CodeChef.
+
+### Year 2: Data Structures, Algorithms & Web Basics
+- Master Arrays, Strings, Linked Lists, Stacks, Queues, Binary Trees, and Graphs.
+- Learn **HTML, CSS, JavaScript, and React**.
+- Maintain an active GitHub profile with real commit streaks.
+
+### Year 3: Core Subjects & Full-Stack Projects
+- Master Core CS: **Operating Systems, DBMS (SQL & ACID properties), Computer Networks**.
+- Build 2 high-impact full-stack web applications with authentication, database indexing, and cloud deployment.
+- Start solving Blind 75 and LeetCode Mediums daily.
+
+### Year 4: Mock Interviews & Off-Campus Applications
+- Revise Low-Level System Design (LLD) and OOP design patterns.
+- Cold outreach on LinkedIn, apply through referrals, and participate in hackathons.
+
+---
+
+## Key Takeaway
+
+Consistency beats cramming. Build things that real users use, practice DSA every morning, and refer to WHATIN placement resources to stay ahead of the competition!
+`
+            }
+        };
+
+        // Convert simple markdown into clean HTML
+        function renderMarkdown(md) {
+            if (!md) return '';
+            let html = md
+                // Escaping raw brackets
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                // Headings
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^# (.*$)/gim, '<h2>$1</h2>')
+                // Blockquotes
+                .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+                // Bold & Italic
+                .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+                // Unordered lists
+                .replace(/^\s*\-\s+(.*$)/gim, '<li>$1</li>')
+                // Code blocks
+                .replace(/```([\s\S]*?)```/gim, '<pre><code>$1</code></pre>')
+                // Inline code
+                .replace(/`([^`]+)`/gim, '<code>$1</code>')
+                // Links
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/gim, '<a href="$2" style="color: #ec4899; text-decoration: underline;" target="_blank">$1</a>')
+                // Horizontal Rule
+                .replace(/^---$/gim, '<hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 2rem 0;">')
+                // Paragraphs
+                .replace(/\n\s*\n/gim, '</p><p>');
+
+            return '<p>' + html + '</p>';
+        }
+
+        async function loadArticle() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const blogId = urlParams.get('id');
+
+            let blog = null;
+
+            if (blogId) {
+                try {
+                    const snap = await getDoc(doc(db, "blogs", blogId));
+                    if (snap.exists()) {
+                        blog = { id: snap.id, ...snap.data() };
+                    }
+                } catch (e) {
+                    console.warn("Firestore lookup failed:", e);
+                }
+
+                if (!blog && fallbackDetails[blogId]) {
+                    blog = fallbackDetails[blogId];
+                }
+            }
+
+            if (!blog) {
+                // Default to first fallback
+                blog = fallbackDetails['aktu-exam-guide-8-5-sgpa'];
+            }
+
+            // Populate Page
+            document.getElementById('pageTitle').innerText = `${blog.title} | WHATIN Engineering Blog`;
+            document.getElementById('metaDescription').setAttribute('content', blog.summary || blog.title);
+            document.getElementById('ogTitle').setAttribute('content', blog.title);
+            document.getElementById('ogDescription').setAttribute('content', blog.summary || '');
+
+            document.getElementById('breadcrumbCategory').innerText = blog.category || 'Article';
+            document.getElementById('articleCategoryBadge').innerText = blog.category || 'Engineering Guide';
+            document.getElementById('articleHeading').innerText = blog.title;
+
+            const authorName = blog.author?.name || 'Dushyant Saini';
+            const authorRole = blog.author?.role || 'Founder & Lead Architect';
+            const authorAvatar = blog.author?.avatar || '../images/dushyant_profile1.png';
+
+            document.getElementById('authorName').innerText = authorName;
+            document.getElementById('authorRole').innerText = authorRole;
+            document.getElementById('authorAvatar').src = authorAvatar;
+            document.getElementById('authorBioName').innerText = authorName;
+            document.getElementById('authorBioAvatar').src = authorAvatar;
+
+            const dateStr = blog.createdAt?.seconds 
+                ? new Date(blog.createdAt.seconds * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+                : 'Recent';
+            document.getElementById('articleDate').innerText = dateStr;
+            document.getElementById('articleReadTime').innerText = blog.readTime || '5 min read';
+
+            const coverImg = document.getElementById('articleCoverImg');
+            if (blog.coverImage) {
+                coverImg.src = blog.coverImage;
+                document.getElementById('coverContainer').style.display = 'block';
+            } else {
+                document.getElementById('coverContainer').style.display = 'none';
+            }
+
+            // Render Body
+            document.getElementById('articleBody').innerHTML = renderMarkdown(blog.content || blog.summary || '');
+
+            // Share URLs
+            const pageUrl = window.location.href;
+            const shareText = encodeURIComponent(`${blog.title} - Read on WHATIN: `);
+            document.getElementById('shareWhatsApp').href = `https://api.whatsapp.com/send?text=${shareText}${encodeURIComponent(pageUrl)}`;
+            document.getElementById('shareLinkedIn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
+            document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${shareText}&url=${encodeURIComponent(pageUrl)}`;
+            
+            document.getElementById('btnCopyLink').onclick = () => {
+                navigator.clipboard.writeText(pageUrl);
+                alert("🔗 Article link copied to clipboard!");
+            };
+        }
+
+        loadArticle();
+    </script>
+</body>
+
+</html>

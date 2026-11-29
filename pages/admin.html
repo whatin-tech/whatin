@@ -275,6 +275,15 @@
                         <h3>GL Bajaj Students</h3>
                         <p>Live student roster, 1-click block/unblock, and global broadcasts.</p>
                     </div>
+
+                    <!-- Blog Studio Control Card (AdSense Booster) -->
+                    <div id="btnBlogs" class="rev-card choice-card" onclick="switchSection('blogs')"
+                        style="cursor: pointer; background: rgba(236, 72, 153, 0.05); transition: 0.3s; padding: 3rem; border-radius: 30px; border: 1px solid rgba(236, 72, 153, 0.25);">
+                        <i class="fas fa-newspaper"
+                            style="font-size: 3rem; color: #ec4899; margin-bottom: 1.5rem;"></i>
+                        <h3>Blog Studio (AdSense Booster)</h3>
+                        <p>Write & publish high-SEO articles to drive Google traffic & boost AdSense approval.</p>
+                    </div>
                 </div>
             </div>
 
@@ -639,6 +648,120 @@
                 </div>
             </div> <!-- End of GL Bajaj Students Manager -->
 
+            <!-- Blog Studio Section (All Admins can write blogs; Super Admin has master edit/delete) -->
+            <div id="blogsManager" style="display: none;">
+                <div class="admin-header">
+                    <h1 class="hero-title" style="text-align: left; font-size: 2.5rem; margin-bottom: 0;">
+                        <i class="fas fa-arrow-left" onclick="showChoice()" style="cursor: pointer; font-size: 1.5rem; margin-right: 1rem; opacity: 0.5;"></i>
+                        Blog <span class="gradient-text">Studio & SEO</span>
+                    </h1>
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                        <a href="blogs.html" target="_blank" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.45rem 1rem; border-radius: 50px;">
+                            <i class="fas fa-external-link-alt"></i> View Live Blogs
+                        </a>
+                        <div class="stats-badge" style="background: rgba(236, 72, 153, 0.1); border-color: rgba(236, 72, 153, 0.3); color: #ec4899;">
+                            <span id="totalBlogsCount">0</span> Articles
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <!-- Left Column: Blog Writer / Editor Form -->
+                    <div class="upload-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                            <h3 style="color: #ec4899; margin: 0;">
+                                <i class="fas fa-feather-alt"></i> <span id="blogFormTitle">Write New Article</span>
+                            </h3>
+                            <button type="button" id="btnResetBlogForm" onclick="resetBlogForm()" style="display: none; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;">
+                                <i class="fas fa-times"></i> Cancel Edit
+                            </button>
+                        </div>
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+                            High-quality articles boost Google Search ranking and accelerate Google AdSense approval.
+                        </p>
+                        
+                        <form id="blogComposerForm" onsubmit="return false;">
+                            <input type="hidden" id="editingBlogId" value="">
+                            
+                            <div class="form-group">
+                                <label>Article Title *</label>
+                                <input type="text" id="blogTitleInput" class="form-control" placeholder="e.g. How to Score 8.5+ SGPA in AKTU B.Tech Examinations" required>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label>Category *</label>
+                                    <select id="blogCategorySelect" class="form-control" required>
+                                        <option value="AKTU Exam Guides">AKTU Exam Guides</option>
+                                        <option value="Placement Roadmap">Placement Roadmap</option>
+                                        <option value="Coding & Tech">Coding & Tech</option>
+                                        <option value="College Life & Tips">College Life & Tips</option>
+                                        <option value="GL Bajaj Updates">GL Bajaj Updates</option>
+                                        <option value="Career Guidance">Career Guidance</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Estimated Read Time</label>
+                                    <input type="text" id="blogReadTimeInput" class="form-control" placeholder="e.g. 5 min read" value="5 min read">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Cover Image URL (Optional)</label>
+                                <input type="url" id="blogCoverImageInput" class="form-control" placeholder="https://images.unsplash.com/... or /images/hero-1.png">
+                                <span style="font-size: 0.75rem; color: var(--text-secondary);">Leave blank to use default stylish theme banner.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Short Summary / Meta Description *</label>
+                                <textarea id="blogSummaryInput" class="form-control" rows="2" placeholder="1-2 sentences summarizing the article for Google search snippets..." required style="resize: vertical;"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Tags (Comma separated)</label>
+                                <input type="text" id="blogTagsInput" class="form-control" placeholder="aktu, exam tips, btech, cse, sgpa">
+                            </div>
+
+                            <div class="form-group">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                                    <label style="margin: 0;">Article Content (Markdown Supported) *</label>
+                                    <div style="display: flex; gap: 4px;">
+                                        <button type="button" onclick="insertBlogMarkdown('## ')" title="Heading 2" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;">H2</button>
+                                        <button type="button" onclick="insertBlogMarkdown('### ')" title="Heading 3" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;">H3</button>
+                                        <button type="button" onclick="insertBlogMarkdown('**', '**')" title="Bold" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-bold"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('- ')" title="List" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-list-ul"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('> ')" title="Quote" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-quote-right"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('```\n', '\n```')" title="Code" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-code"></i></button>
+                                    </div>
+                                </div>
+                                <textarea id="blogContentInput" class="form-control" rows="12" placeholder="Write your full article here... 
+
+Tip: Use ## for Headings, - for bullet points, **text** for bold, > for quotes.
+Google AdSense loves detailed, step-by-step guides with 800+ words!" required style="resize: vertical; font-family: monospace; font-size: 0.88rem; line-height: 1.6;"></textarea>
+                            </div>
+
+                            <button type="submit" id="btnPublishBlog" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #db2777, #ec4899); border: none; padding: 0.85rem; font-weight: 600;">
+                                <i class="fas fa-paper-plane"></i> <span id="publishBtnText">Publish Article to Website</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right Column: Live Published Blogs List -->
+                    <div class="data-list-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.8rem;">
+                            <h3 style="margin: 0;">
+                                <i class="fas fa-layer-group" style="color: #ec4899; margin-right: 0.5rem;"></i>
+                                Published Articles
+                            </h3>
+                            <input type="text" id="blogSearchInput" placeholder="Search articles..." class="form-control" style="max-width: 220px; padding: 0.45rem 0.8rem; font-size: 0.82rem;">
+                        </div>
+                        <div id="blogsContainer">
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">Loading articles from Firestore...</p>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End of Blog Studio -->
+
         </div> <!-- End of Container -->
     </main>
 
@@ -682,6 +805,7 @@
             const notes = document.getElementById('notesManager');
             const admins = document.getElementById('adminsManager');
             const glstudents = document.getElementById('glstudentsManager');
+            const blogs = document.getElementById('blogsManager');
 
             if (!choice || !aktu || !college) {
                 console.error("Admin elements not found!");
@@ -696,6 +820,7 @@
             if (notes) notes.style.display = 'none';
             if (admins) admins.style.display = 'none';
             if (glstudents) glstudents.style.display = 'none';
+            if (blogs) blogs.style.display = 'none';
 
             if (type === 'aktu') {
                 if (aktu) aktu.style.display = 'block';
@@ -713,6 +838,8 @@
                 if (admins) admins.style.display = 'block';
             } else if (type === 'glstudents') {
                 if (glstudents) glstudents.style.display = 'block';
+            } else if (type === 'blogs') {
+                if (blogs) blogs.style.display = 'block';
             }
         }
 
@@ -726,6 +853,7 @@
             const notes = document.getElementById('notesManager'); if(notes) notes.style.display = 'none';
             const admins = document.getElementById('adminsManager'); if(admins) admins.style.display = 'none';
             const glstudents = document.getElementById('glstudentsManager'); if(glstudents) glstudents.style.display = 'none';
+            const blogs = document.getElementById('blogsManager'); if(blogs) blogs.style.display = 'none';
         }
 
         function updateSubjects() {
@@ -1125,6 +1253,9 @@
                 if (totalNotes) totalNotes.innerText = isUserSuperAdmin ? allData.length : `${filtered.length} (Mine)`;
                 renderNotesList(filtered);
             }, (err) => console.error("Notes Listener Error:", err));
+
+            // Blogs
+            initBlogsListener();
         }
 
         // Admins Listener (Super Admin & CEO)
@@ -1641,6 +1772,221 @@
                 }
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-paper-plane"></i> Publish Broadcast';
+            };
+        }
+
+        // ==========================================================
+        // 📰 BLOG STUDIO & SEO ARTICLE MANAGEMENT
+        // ==========================================================
+        let allBlogsList = [];
+        const blogsContainer = document.getElementById('blogsContainer');
+        const totalBlogsCount = document.getElementById('totalBlogsCount');
+        const blogSearchInput = document.getElementById('blogSearchInput');
+        const blogComposerForm = document.getElementById('blogComposerForm');
+
+        function initBlogsListener() {
+            onSnapshot(collection(db, "blogs"), (snap) => {
+                allBlogsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                allBlogsList.sort((a, b) => {
+                    const timeA = a.createdAt?.seconds || 0;
+                    const timeB = b.createdAt?.seconds || 0;
+                    return timeB - timeA;
+                });
+                if (totalBlogsCount) totalBlogsCount.innerText = allBlogsList.length;
+                renderBlogsList();
+            }, (err) => {
+                console.error("Blogs snapshot error:", err);
+                if (blogsContainer) blogsContainer.innerHTML = `<p style="color: #f87171;">Failed to load articles: ${err.message}</p>`;
+            });
+        }
+
+        function renderBlogsList() {
+            if (!blogsContainer) return;
+            const search = (blogSearchInput?.value || '').trim().toLowerCase();
+
+            const filtered = allBlogsList.filter(b => {
+                if (!search) return true;
+                return (b.title || '').toLowerCase().includes(search) ||
+                       (b.category || '').toLowerCase().includes(search) ||
+                       (b.author?.name || '').toLowerCase().includes(search);
+            });
+
+            if (filtered.length === 0) {
+                blogsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem 1rem;">
+                        <i class="fas fa-newspaper" style="font-size: 2.5rem; color: #ec4899; opacity: 0.5; margin-bottom: 0.75rem;"></i>
+                        <p style="color: var(--text-secondary); margin: 0; font-size: 0.9rem;">
+                            ${search ? 'No articles match your search.' : 'No articles published yet. Write your first blog on the left!'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 0.85rem;">';
+            filtered.forEach(blog => {
+                const dateStr = blog.createdAt?.seconds ? new Date(blog.createdAt.seconds * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent';
+                const cover = blog.coverImage || '/images/hero-1.png';
+                
+                html += `
+                    <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 0.9rem; align-items: center; min-width: 240px; flex: 1;">
+                            <img src="${cover}" alt="${blog.title}" style="width: 58px; height: 58px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" onerror="this.src='/images/hero-1.png'">
+                            <div>
+                                <span style="background: rgba(236, 72, 153, 0.15); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.3); padding: 1px 8px; border-radius: 20px; font-size: 0.7rem; font-weight: 600;">
+                                    ${blog.category || 'General'}
+                                </span>
+                                <h4 style="margin: 4px 0 2px; font-size: 0.95rem; color: #fff; line-height: 1.3;">${blog.title}</h4>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); display: flex; gap: 10px; align-items: center;">
+                                    <span><i class="far fa-calendar-alt"></i> ${dateStr}</span>
+                                    <span><i class="far fa-clock"></i> ${blog.readTime || '5 min read'}</span>
+                                    <span><i class="fas fa-user-edit"></i> ${blog.author?.name || 'WHATIN Team'}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.45rem; align-items: center;">
+                            <a href="blog-view.html?id=${blog.id}" target="_blank" title="View Live Article" 
+                                style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+                                <i class="fas fa-external-link-alt"></i> View
+                            </a>
+                            <button onclick="window.editBlog('${blog.id}')" title="Edit Article" 
+                                style="background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.3); color: #facc15; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button onclick="window.deleteBlog('${blog.id}')" title="Delete Article" 
+                                style="background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.3); color: #f87171; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            blogsContainer.innerHTML = html;
+        }
+
+        if (blogSearchInput) {
+            blogSearchInput.addEventListener('input', renderBlogsList);
+        }
+
+        window.insertBlogMarkdown = (prefix, suffix = '') => {
+            const textarea = document.getElementById('blogContentInput');
+            if (!textarea) return;
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const selected = text.substring(start, end) || 'text';
+            textarea.value = text.substring(0, start) + prefix + selected + suffix + text.substring(end);
+            textarea.focus();
+            textarea.setSelectionRange(start + prefix.length, start + prefix.length + selected.length);
+        };
+
+        window.resetBlogForm = () => {
+            const form = document.getElementById('blogComposerForm');
+            if (form) form.reset();
+            document.getElementById('editingBlogId').value = '';
+            document.getElementById('blogFormTitle').innerText = 'Write New Article';
+            document.getElementById('publishBtnText').innerText = 'Publish Article to Website';
+            document.getElementById('btnResetBlogForm').style.display = 'none';
+        };
+
+        window.editBlog = (blogId) => {
+            const blog = allBlogsList.find(b => b.id === blogId);
+            if (!blog) return alert("Blog not found!");
+
+            document.getElementById('editingBlogId').value = blog.id;
+            document.getElementById('blogTitleInput').value = blog.title || '';
+            document.getElementById('blogCategorySelect').value = blog.category || 'AKTU Exam Guides';
+            document.getElementById('blogReadTimeInput').value = blog.readTime || '5 min read';
+            document.getElementById('blogCoverImageInput').value = blog.coverImage || '';
+            document.getElementById('blogSummaryInput').value = blog.summary || '';
+            document.getElementById('blogTagsInput').value = Array.isArray(blog.tags) ? blog.tags.join(', ') : (blog.tags || '');
+            document.getElementById('blogContentInput').value = blog.content || '';
+
+            document.getElementById('blogFormTitle').innerText = 'Edit Article';
+            document.getElementById('publishBtnText').innerText = 'Update Article';
+            document.getElementById('btnResetBlogForm').style.display = 'inline-block';
+            
+            // Scroll to form smoothly
+            document.getElementById('blogsManager').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.deleteBlog = async (blogId) => {
+            if (!confirm("Are you sure you want to permanently delete this article?")) return;
+            try {
+                await deleteDoc(doc(db, "blogs", blogId));
+                alert("Article successfully deleted!");
+                if (document.getElementById('editingBlogId').value === blogId) {
+                    resetBlogForm();
+                }
+            } catch (err) {
+                console.error("Delete blog error:", err);
+                alert(`Failed to delete: ${err.message}`);
+            }
+        };
+
+        if (blogComposerForm) {
+            blogComposerForm.onsubmit = async (e) => {
+                e.preventDefault();
+                const editingId = document.getElementById('editingBlogId').value;
+                const title = document.getElementById('blogTitleInput').value.trim();
+                const category = document.getElementById('blogCategorySelect').value;
+                const readTime = document.getElementById('blogReadTimeInput').value.trim() || '5 min read';
+                const coverImage = document.getElementById('blogCoverImageInput').value.trim() || '/images/hero-1.png';
+                const summary = document.getElementById('blogSummaryInput').value.trim();
+                const tagsRaw = document.getElementById('blogTagsInput').value.trim();
+                const content = document.getElementById('blogContentInput').value.trim();
+                const btn = document.getElementById('btnPublishBlog');
+
+                if (!title || !content || !summary) {
+                    return alert("Title, summary, and article content are required!");
+                }
+
+                const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim().toLowerCase()).filter(Boolean) : [];
+                const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving Article...';
+
+                try {
+                    const blogData = {
+                        title,
+                        slug,
+                        category,
+                        readTime,
+                        coverImage,
+                        summary,
+                        tags,
+                        content,
+                        author: {
+                            name: currentAdminProfile?.name || 'Dushyant Saini',
+                            email: currentAdminProfile?.email || 'dushyant@whatin.in',
+                            role: isUserSuperAdmin ? 'Founder & Lead Architect' : 'Editor',
+                            avatar: '/images/dushyant_profile1.png'
+                        },
+                        updatedAt: new Date(),
+                        published: true
+                    };
+
+                    if (editingId) {
+                        await updateDoc(doc(db, "blogs", editingId), blogData);
+                        alert("🎉 Article successfully updated!");
+                    } else {
+                        blogData.createdAt = new Date();
+                        blogData.views = 0;
+                        await addDoc(collection(db, "blogs"), blogData);
+                        alert("🎉 Article successfully published to WHATIN Blogs!");
+                    }
+
+                    resetBlogForm();
+                } catch (err) {
+                    console.error("Blog save error:", err);
+                    alert(`Failed to save article: ${err.message}`);
+                }
+
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fas fa-paper-plane"></i> <span id="publishBtnText">${editingId ? 'Update Article' : 'Publish Article to Website'}</span>`;
             };
         }
 

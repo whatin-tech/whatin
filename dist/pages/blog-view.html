@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">WHATIN Engineering Blog</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" id="metaDescription" content="Read expert engineering articles, AKTU semester guides, and career roadmaps by WHATIN.">
+    <meta name="keywords" id="metaKeywords" content="AKTU, BTech, Engineering Notes, Placement Roadmap, WHATIN">
+    <meta name="author" id="metaAuthor" content="Dushyant Saini">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" id="ogTitle" content="WHATIN Engineering Blog">
+    <meta property="og:description" id="ogDescription" content="Read expert engineering articles and semester guides.">
+    <meta property="og:image" id="ogImage" content="https://whatin.in/images/whatin_3d_emblem.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: #090d16;
+            color: #f1f5f9;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: #ffffff;
+            line-height: 1.35;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+            padding: 1rem 0;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            position: relative;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: "›";
+            margin-left: 0.5rem;
+            color: #ec4899;
+        }
+
+        .article-layout {
+            max-width: 860px;
+            margin: 8.5rem auto 5rem;
+            padding: 0 1.25rem;
+        }
+
+        .article-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .article-cat-badge {
+            display: inline-block;
+            background: rgba(236, 72, 153, 0.15);
+            border: 1px solid rgba(236, 72, 153, 0.4);
+            color: #f472b6;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+        }
+
+        .article-main-title {
+            font-size: clamp(2rem, 4.5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .article-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .author-info-flex {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .author-avatar-img {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(236, 72, 153, 0.5);
+        }
+
+        .author-text h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #ffffff;
+        }
+
+        .author-text p {
+            margin: 0;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .reading-meta {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .featured-cover-container {
+            width: 100%;
+            max-height: 440px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            background: #1e293b;
+        }
+
+        .featured-cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Rich Article Content Styles */
+        .article-content {
+            font-size: 1.08rem;
+            color: #cbd5e1;
+            line-height: 1.85;
+            margin: 2.5rem 0;
+        }
+
+        .article-content h2 {
+            font-size: 1.85rem;
+            color: #ffffff;
+            margin: 2.8rem 0 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .article-content h3 {
+            font-size: 1.4rem;
+            color: #38bdf8;
+            margin: 2rem 0 1rem;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .article-content ul, .article-content ol {
+            margin: 1.2rem 0 1.6rem 1.8rem;
+        }
+
+        .article-content li {
+            margin-bottom: 0.6rem;
+        }
+
+        .article-content strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .article-content blockquote {
+            background: rgba(236, 72, 153, 0.06);
+            border-left: 4px solid #ec4899;
+            padding: 1.2rem 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+            color: #f1f5f9;
+            font-style: italic;
+        }
+
+        .article-content code {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f472b6;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+
+        .article-content pre {
+            background: #0d131f;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 1.8rem 0;
+        }
+
+        .article-content pre code {
+            background: transparent;
+            padding: 0;
+            color: #e2e8f0;
+        }
+
+        /* Social Share Strip */
+        .share-bar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .share-btn-group {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background: rgba(37, 211, 102, 0.15);
+            color: #25d366;
+            border-color: rgba(37, 211, 102, 0.3);
+        }
+        .btn-whatsapp:hover { background: #25d366; color: #fff; }
+
+        .btn-linkedin {
+            background: rgba(10, 102, 194, 0.15);
+            color: #38bdf8;
+            border-color: rgba(10, 102, 194, 0.3);
+        }
+        .btn-linkedin:hover { background: #0a66c2; color: #fff; }
+
+        .btn-twitter {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .btn-twitter:hover { background: #fff; color: #000; }
+
+        .btn-copy {
+            background: rgba(236, 72, 153, 0.15);
+            color: #f472b6;
+            border-color: rgba(236, 72, 153, 0.3);
+        }
+        .btn-copy:hover { background: #ec4899; color: #fff; }
+
+        /* AdSense Slots */
+        .in-article-ad {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin: 2.5rem 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Author Card */
+        .author-box-bottom {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .author-bio-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ec4899;
+        }
+
+        .author-bio-details h3 {
+            margin: 0 0 0.3rem 0;
+            font-size: 1.25rem;
+        }
+
+        .author-bio-details p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+    </style>
+
+    <link rel="icon" type="image/png" href="/assets/favicon-D-oYOsiX.png">
+    <link rel="apple-touch-icon" href="/assets/favicon-D-oYOsiX.png">
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3102790655622814"
+        crossorigin="anonymous"></script>
+    <meta name="google-adsense-account" content="ca-pub-3102790655622814">
+  <script type="module" crossorigin src="/assets/blogview-juJNztpi.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/script-DKuQtaCG.js">
+  <link rel="modulepreload" crossorigin href="/assets/admin-firebase-config-whKQrvxe.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-bsquem6Q.css">
+</head>
+
+<body>
+    <canvas id="bgCanvas"></canvas>
+
+    <header id="main-header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'">WHATIN 💡</div>
+            <nav id="nav-menu">
+                <ul style="align-items: center; margin: 0;">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="../guidance.html">Guidance</a></li>
+                    <li><a href="blogs.html" style="color: #ec4899; font-weight: 700;">Blogs</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="contributors.html">Contributors</a></li>
+                    <li><a href="https://chat.whatsapp.com/BegnxxKgYZa4IWMV35CPxO" target="_blank"
+                            style="color: #25D366; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;">
+                            <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> WhatsApp
+                        </a></li>
+                    <li><a href="login.html" class="admin-link"><i class="fas fa-user-circle"></i> Sign In</a></li>
+                    <li><a href="../index.html#projects" class="cta-btn-header">Resources</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="article-layout">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb">
+            <ul class="breadcrumb">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="blogs.html">Blogs</a></li>
+                <li id="breadcrumbCategory">Articles</li>
+            </ul>
+        </nav>
+
+        <article>
+            <header class="article-header">
+                <span class="article-cat-badge" id="articleCategoryBadge">Loading...</span>
+                <h1 class="article-main-title" id="articleHeading">Loading article details...</h1>
+
+                <div class="article-meta-bar">
+                    <div class="author-info-flex">
+                        <img src="/assets/dushyant_profile1-Bcs6W8Um.png" alt="Author" class="author-avatar-img" id="authorAvatar">
+                        <div class="author-text">
+                            <h4 id="authorName">Dushyant Saini</h4>
+                            <p id="authorRole">Founder & Lead Architect</p>
+                        </div>
+                    </div>
+                    <div class="reading-meta">
+                        <span><i class="far fa-calendar-alt" style="color: #ec4899;"></i> <span id="articleDate">Loading...</span></span>
+                        <span>•</span>
+                        <span><i class="far fa-clock" style="color: #a855f7;"></i> <span id="articleReadTime">5 min read</span></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Top AdSense Banner Ad Slot -->
+            <div class="in-article-ad">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-3102790655622814"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <!-- Featured Cover Image -->
+            <div class="featured-cover-container" id="coverContainer">
+                <img src="" alt="Cover" class="featured-cover-img" id="articleCoverImg">
+            </div>
+
+            <!-- Article Body Content -->
+            <div class="article-content" id="articleBody">
+                <p>Loading full article content...</p>
+            </div>
+
+            <!-- Mid-Article AdSense Banner Ad Slot -->
+            <div class="in-article-ad">
+                <ins class="adsbygoogle"
+                     style="display:block; text-align:center;"
+                     data-ad-layout="in-article"
+                     data-ad-format="fluid"
+                     data-ad-client="ca-pub-3102790655622814"
+                     data-ad-slot="9876543210"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <!-- Social Share Bar -->
+            <div class="share-bar-container">
+                <span style="font-weight: 700; color: #fff; font-size: 0.95rem;">
+                    <i class="fas fa-share-alt" style="color: #ec4899; margin-right: 0.4rem;"></i> Share this guide:
+                </span>
+                <div class="share-btn-group">
+                    <a href="#" id="shareWhatsApp" target="_blank" class="share-btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a href="#" id="shareLinkedIn" target="_blank" class="share-btn btn-linkedin">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="#" id="shareTwitter" target="_blank" class="share-btn btn-twitter">
+                        <i class="fab fa-x-twitter"></i> X / Twitter
+                    </a>
+                    <button type="button" id="btnCopyLink" class="share-btn btn-copy">
+                        <i class="fas fa-link"></i> Copy Link
+                    </button>
+                </div>
+            </div>
+
+            <!-- Author Bio Section -->
+            <div class="author-box-bottom">
+                <img src="/assets/dushyant_profile1-Bcs6W8Um.png" alt="Author Bio" class="author-bio-avatar" id="authorBioAvatar">
+                <div class="author-bio-details">
+                    <h3 id="authorBioName">Dushyant Saini</h3>
+                    <p id="authorBioDesc">
+                        Founder & Lead Architect of WHATIN. Dedicated to empowering B.Tech students with premier curated academic archives, previous year papers, and career roadmaps.
+                    </p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 3rem 0;">
+                <a href="blogs.html" class="btn btn-secondary" style="border-radius: 50px; padding: 0.75rem 2rem;">
+                    <i class="fas fa-arrow-left"></i> Back to All Articles
+                </a>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #060911; border-top: 1px solid rgba(255,255,255,0.06); padding: 3rem 0; margin-top: 5rem; text-align: center; color: var(--text-secondary); font-size: 0.88rem;">
+        <div class="container">
+            <p style="margin: 0 0 0.5rem 0;">Designed & Architected by <strong>Dushyant Saini</strong> | Co-Architected & Managed by <strong>Neelesh Tiwari</strong></p>
+            <p style="margin: 0; opacity: 0.6;">© 2026 WHATIN Tech Ecosystem. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+</body>
+
+</html>

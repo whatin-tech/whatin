@@ -68,6 +68,8 @@ export default defineConfig({
         terms: 'pages/terms-conditions.html',
         topper: 'pages/topper.html',
         unitwise: 'pages/unitwise.html',
+        blogs: 'pages/blogs.html',
+        blogview: 'pages/blog-view.html',
       }
     }
   }
