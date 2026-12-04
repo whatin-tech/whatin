@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /pages/admin.html
+Disallow: /pages/login.html
+Disallow: /pages/signin.html
+Disallow: /pages/finishSignUp.html
+Disallow: /api/
+
+Sitemap: https://whatin.in/sitemap.xml

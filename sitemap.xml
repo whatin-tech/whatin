@@ -1,63 +1,231 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://whatin.in/index.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <loc>https://whatin.in/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://whatin.in/about.html</loc>
-    <lastmod>2026-03-02</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
     <loc>https://whatin.in/guidance.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://whatin.in/padhai.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <loc>https://whatin.in/pages/blogs.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/padhai.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://whatin.in/topper.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <loc>https://whatin.in/pages/topper.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://whatin.in/unitwise.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <loc>https://whatin.in/pages/notes.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/unitwise.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://whatin.in/collegepyp.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <loc>https://whatin.in/pages/bsapyp.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://whatin.in/scholarship.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <loc>https://whatin.in/pages/collegepyp.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/placement.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://whatin.in/contact.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <loc>https://whatin.in/pages/scholarship.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/jobs.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/hiring.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/quizz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/game.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/certificates.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/assistance.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/caste.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/domicile.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/income.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/about.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/team.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/contributors.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/pages/contact.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://whatin.in/privacy-policy.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <loc>https://whatin.in/pages/privacy-policy.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://whatin.in/terms-conditions.html</loc>
-    <lastmod>2026-03-02</lastmod>
+    <loc>https://whatin.in/pages/terms-conditions.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
-    <loc>https://whatin.in/disclaimer.html</loc>
-    <lastmod>2026-02-12</lastmod>
+    <loc>https://whatin.in/pages/disclaimer.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/PCLoKd8u4xno3EzS3tTq</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/UfKPMyODUr3dqyDqKzKZ</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/FIp2QDchdSBVgXxgm7ES</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/H3ja4h3i1TLvqHkPv4q5</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/5ckbaP1IXVe0gdc90cdI</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/Mw6U3vF53s0diZcRUhOZ</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/EYC0sd8biIV915doHKGb</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/UA8UONuOjt1SGPctB9Fx</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/Iv0zooPtExi1I3Q8158m</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/4m3I4CZnUijewBWLhIQQ</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://whatin.in/article/DicH4ajJ075UeV1hgsxS</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>

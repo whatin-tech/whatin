@@ -5,7 +5,7 @@ import{t as e,v as t}from"./script-DKuQtaCG.js";/* empty css              */impo
                         <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto;">Try clearing your search query or selecting another category.</p>
                     </div>
                 `;return}o.innerHTML=r.map(e=>{let t=e.createdAt?.seconds?new Date(e.createdAt.seconds*1e3).toLocaleDateString(`en-IN`,{day:`numeric`,month:`short`,year:`numeric`}):`Recent`,n=e.coverImage||`https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80`,r=e.author?.avatar||`../images/dushyant_profile1.png`,i=e.author?.name||`WHATIN Team`;return`
-                    <a href="blog-view.html?id=${e.id}" class="blog-card">
+                    <a href="/article/${encodeURIComponent(e.id)}" class="blog-card">
                         <div class="blog-cover-wrapper">
                             <img src="${n}" alt="${e.title}" class="blog-cover-img" onerror="this.src='https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80'">
                             <span class="blog-category-badge">${e.category||`Guide`}</span>

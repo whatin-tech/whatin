@@ -6,7 +6,8 @@ export default defineConfig({
       name: 'api-serverless-dev-middleware',
       configureServer(server) {
         server.middlewares.use(async (req, res, next) => {
-          if (req.url && req.url.startsWith('/api/send-email-otp')) {
+          const url = req.url || '';
+          if (url.startsWith('/api/send-email-otp')) {
             try {
               let bodyStr = '';
               req.on('data', chunk => { bodyStr += chunk; });
@@ -31,6 +32,30 @@ export default defineConfig({
             }
             return;
           }
+
+          if (url === '/sitemap.xml' || url.startsWith('/api/sitemap')) {
+            try {
+              const sitemapHandler = (await import('./api/sitemap.js')).default || require('./api/sitemap.js');
+              await sitemapHandler(req, res);
+            } catch (err) {
+              next(err);
+            }
+            return;
+          }
+
+          if (url.startsWith('/article/') || url.startsWith('/api/article')) {
+            try {
+              const qIdx = url.indexOf('?');
+              const params = new URLSearchParams(qIdx >= 0 ? url.slice(qIdx + 1) : '');
+              req.query = Object.fromEntries(params.entries());
+              const articleHandler = (await import('./api/article.js')).default || require('./api/article.js');
+              await articleHandler(req, res);
+            } catch (err) {
+              next(err);
+            }
+            return;
+          }
+
           next();
         });
       }

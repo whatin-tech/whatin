@@ -413,19 +413,6 @@
                 </div>
             </header>
 
-            <!-- Top AdSense Banner Ad Slot -->
-            <div class="in-article-ad">
-                <ins class="adsbygoogle"
-                     style="display:block"
-                     data-ad-client="ca-pub-3102790655622814"
-                     data-ad-slot="1234567890"
-                     data-ad-format="auto"
-                     data-full-width-responsive="true"></ins>
-                <script>
-                     (adsbygoogle = window.adsbygoogle || []).push({});
-                </script>
-            </div>
-
             <!-- Featured Cover Image -->
             <div class="featured-cover-container" id="coverContainer">
                 <img src="" alt="Cover" class="featured-cover-img" id="articleCoverImg">
@@ -434,19 +421,6 @@
             <!-- Article Body Content -->
             <div class="article-content" id="articleBody">
                 <p>Loading full article content...</p>
-            </div>
-
-            <!-- Mid-Article AdSense Banner Ad Slot -->
-            <div class="in-article-ad">
-                <ins class="adsbygoogle"
-                     style="display:block; text-align:center;"
-                     data-ad-layout="in-article"
-                     data-ad-format="fluid"
-                     data-ad-client="ca-pub-3102790655622814"
-                     data-ad-slot="9876543210"></ins>
-                <script>
-                     (adsbygoogle = window.adsbygoogle || []).push({});
-                </script>
             </div>
 
             <!-- Social Share Bar -->
@@ -611,37 +585,60 @@ Consistency beats cramming. Build things that real users use, practice DSA every
             }
         };
 
-        // Convert simple markdown into clean HTML
+        // Convert markdown and structured plain text into clean HTML
         function renderMarkdown(md) {
             if (!md) return '';
-            let html = md
-                // Escaping raw brackets
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                // Headings
-                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-                .replace(/^# (.*$)/gim, '<h2>$1</h2>')
-                // Blockquotes
-                .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
-                // Bold & Italic
-                .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
-                .replace(/\*(.*?)\*/gim, '<em>$1</em>')
-                // Unordered lists
-                .replace(/^\s*\-\s+(.*$)/gim, '<li>$1</li>')
-                // Code blocks
-                .replace(/```([\s\S]*?)```/gim, '<pre><code>$1</code></pre>')
-                // Inline code
-                .replace(/`([^`]+)`/gim, '<code>$1</code>')
-                // Links
-                .replace(/\[([^\]]+)\]\(([^)]+)\)/gim, '<a href="$2" style="color: #ec4899; text-decoration: underline;" target="_blank">$1</a>')
-                // Horizontal Rule
-                .replace(/^---$/gim, '<hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 2rem 0;">')
-                // Paragraphs
-                .replace(/\n\s*\n/gim, '</p><p>');
+            const escape = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const formatInline = (s) => s
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color: #ec4899; text-decoration: underline;" target="_blank" rel="noopener noreferrer">$1</a>');
 
-            return '<p>' + html + '</p>';
+            const text = String(md).replace(/\r\n/g, '\n');
+            const codeBlocks = [];
+            const withPlaceholders = text.replace(/```([\s\S]*?)```/g, (_, code) => {
+                const idx = codeBlocks.length;
+                codeBlocks.push('<pre><code>' + escape(code.trim()) + '</code></pre>');
+                return '\n__CODE_BLOCK_' + idx + '__\n';
+            });
+
+            const lines = withPlaceholders.split('\n');
+            const out = [];
+            let inUl = false;
+            let inOl = false;
+            const closeLists = () => {
+                if (inUl) { out.push('</ul>'); inUl = false; }
+                if (inOl) { out.push('</ol>'); inOl = false; }
+            };
+
+            for (const line of lines) {
+                const t = line.trim();
+                if (!t) { closeLists(); continue; }
+                const cm = t.match(/^__CODE_BLOCK_(\d+)__$/);
+                if (cm) { closeLists(); out.push(codeBlocks[Number(cm[1])]); continue; }
+                if (/^---+$/.test(t)) { closeLists(); out.push('<hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:2rem 0;">'); continue; }
+                if (t.startsWith('### ')) { closeLists(); out.push('<h3>' + formatInline(escape(t.slice(4).trim())) + '</h3>'); continue; }
+                if (t.startsWith('## ') || t.startsWith('# ')) { closeLists(); out.push('<h2>' + formatInline(escape(t.replace(/^#+\s*/, ''))) + '</h2>'); continue; }
+                if (t.startsWith('> ')) { closeLists(); out.push('<blockquote>' + formatInline(escape(t.slice(2).trim())) + '</blockquote>'); continue; }
+                if (/^(?:•|-|\*)\s+/.test(t)) {
+                    if (inOl) { out.push('</ol>'); inOl = false; }
+                    if (!inUl) { out.push('<ul>'); inUl = true; }
+                    out.push('<li>' + formatInline(escape(t.replace(/^(?:•|-|\*)\s+/, ''))) + '</li>');
+                    continue;
+                }
+                if (/^\d+\.\s+/.test(t)) {
+                    if (inUl) { out.push('</ul>'); inUl = false; }
+                    if (!inOl) { out.push('<ol>'); inOl = true; }
+                    out.push('<li>' + formatInline(escape(t.replace(/^\d+\.\s+/, ''))) + '</li>');
+                    continue;
+                }
+                closeLists();
+                const isPlainHeading = /^(Step\s+\d+:|Phase\s+\d+:|Conclusion|Introduction|Common Mistakes to Avoid|Useful Practice Platforms)/i.test(t) && t.length <= 90;
+                out.push(isPlainHeading ? '<h2>' + formatInline(escape(t)) + '</h2>' : '<p>' + formatInline(escape(t)) + '</p>');
+            }
+            closeLists();
+            return out.join('\n');
         }
 
         async function loadArticle() {
@@ -670,11 +667,15 @@ Consistency beats cramming. Build things that real users use, practice DSA every
                 blog = fallbackDetails['aktu-exam-guide-8-5-sgpa'];
             }
 
-            // Populate Page
+            // Populate Page & Canonical SEO
             document.getElementById('pageTitle').innerText = `${blog.title} | WHATIN Engineering Blog`;
             document.getElementById('metaDescription').setAttribute('content', blog.summary || blog.title);
             document.getElementById('ogTitle').setAttribute('content', blog.title);
             document.getElementById('ogDescription').setAttribute('content', blog.summary || '');
+            const canonicalEl = document.querySelector('link[rel="canonical"]') || document.createElement('link');
+            canonicalEl.rel = 'canonical';
+            canonicalEl.href = `https://whatin.in/article/${encodeURIComponent(blog.id || blogId || 'aktu-exam-guide-8-5-sgpa')}`;
+            if (!canonicalEl.parentNode) document.head.appendChild(canonicalEl);
 
             document.getElementById('breadcrumbCategory').innerText = blog.category || 'Article';
             document.getElementById('articleCategoryBadge').innerText = blog.category || 'Engineering Guide';
