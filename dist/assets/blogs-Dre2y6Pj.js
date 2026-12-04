@@ -4,24 +4,24 @@ import{t as e,v as t}from"./script-DKuQtaCG.js";/* empty css              */impo
                         <h3 style="color: #fff; margin-bottom: 0.5rem;">No matching articles found</h3>
                         <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto;">Try clearing your search query or selecting another category.</p>
                     </div>
-                `;return}o.innerHTML=r.map(e=>{let t=e.createdAt?.seconds?new Date(e.createdAt.seconds*1e3).toLocaleDateString(`en-IN`,{day:`numeric`,month:`short`,year:`numeric`}):`Recent`,n=e.coverImage||`https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80`,r=e.author?.avatar||`../images/dushyant_profile1.png`,i=e.author?.name||`WHATIN Team`;return`
+                `;return}function i(e){let t=String(e||``).replace(/[#*`>|_~-]/g,` `).trim().split(/\s+/).filter(Boolean).length;return`${Math.max(1,Math.round(t/200))} min read`}function a(e,t){let n=t===`DicH4ajJ075UeV1hgsxS`?`../images/aktu-sgpa-guide.jpg`:`../images/whatin_3d_emblem.png`;if(!e||typeof e!=`string`)return n;let r=e.trim();return r.startsWith(`data:image/`)||r.startsWith(`../images/`)||r.startsWith(`/images/`)?r:r.startsWith(`https://whatin.in/images/`)?r.replace(`https://whatin.in`,`..`):/\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(r)||/^https:\/\/(images\.unsplash\.com|firebasestorage\.googleapis\.com|res\.cloudinary\.com)\//i.test(r)?r:n}function c(e){return String(e||``).replace(/^#+\s*/gm,``).replace(/[*`]/g,``).replace(/\s+/g,` `).trim()}o.innerHTML=r.map(e=>{let t=e.createdAt?.seconds?new Date(e.createdAt.seconds*1e3).toLocaleDateString(`en-IN`,{day:`numeric`,month:`short`,year:`numeric`}):`Recent`,n=a(e.coverImage,e.id),r=e.author?.avatar||`../images/dushyant_profile1.png`,o=e.author?.name||`WHATIN Team`,s=i(e.content||e.summary||``),l=c(e.summary||``);return`
                     <a href="/article/${encodeURIComponent(e.id)}" class="blog-card">
                         <div class="blog-cover-wrapper">
-                            <img src="${n}" alt="${e.title}" class="blog-cover-img" onerror="this.src='https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80'">
+                            <img src="${n}" alt="${e.title}" class="blog-cover-img" onerror="this.src='../images/whatin_3d_emblem.png'">
                             <span class="blog-category-badge">${e.category||`Guide`}</span>
                         </div>
                         <div class="blog-body">
                             <div class="blog-meta-top">
                                 <span><i class="far fa-calendar-alt" style="color: #ec4899;"></i> ${t}</span>
                                 <span>•</span>
-                                <span><i class="far fa-clock" style="color: #a855f7;"></i> ${e.readTime||`5 min read`}</span>
+                                <span><i class="far fa-clock" style="color: #a855f7;"></i> ${s}</span>
                             </div>
                             <h3 class="blog-title">${e.title}</h3>
-                            <p class="blog-excerpt">${e.summary||``}</p>
+                            <p class="blog-excerpt">${l}</p>
                             <div class="blog-footer">
                                 <div class="author-box">
-                                    <img src="${r}" alt="${i}" class="author-avatar" onerror="this.src='../images/user_w_logo.png'">
-                                    <span class="author-name">${i}</span>
+                                    <img src="${r}" alt="${o}" class="author-avatar" onerror="this.src='../images/user_w_logo.png'">
+                                    <span class="author-name">${o}</span>
                                 </div>
                                 <span class="read-more-link">
                                     Read Article <i class="fas fa-arrow-right"></i>

@@ -1,88 +1,29 @@
 const {
   fetchAllBlogs,
   fetchBlogByIdOrSlug,
+  calculateReadTime,
+  sanitizeCoverImage,
   renderArticleContent,
   escapeHtml,
   toIsoDate
 } = require('./_blogs-lib');
+const { getEnhancedArticle } = require('./_article-enhancements');
 
 const FALLBACK_ARTICLES = {
-  'aktu-exam-guide-8-5-sgpa': {
-    id: 'aktu-exam-guide-8-5-sgpa',
-    title: 'How to Score 8.5+ SGPA in AKTU B.Tech Examinations: Step-by-Step Blueprint',
-    category: 'AKTU Exam Guides',
-    readTime: '6 min read',
-    coverImage: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=80',
-    summary: 'AKTU semester evaluation demands a smart strategy rather than endless reading. Learn how heading structure, diagrams, Quantum coverage, and PYP analysis guarantee 85%+ score.',
-    createdAt: '2026-11-28T10:00:00Z',
-    author: { name: 'Dushyant Saini', role: 'Founder & Lead Architect', avatar: '/images/dushyant_profile1.png' },
-    content: `## Why Most Students Struggle with AKTU Evaluation
-In Dr. A.P.J. Abdul Kalam Technical University (AKTU), scoring above 8.5 SGPA is not solely about how many hours you study. It is primarily about **how effectively you present your answers** on the 32-page evaluation sheet.
-
-## 1. Master the AKTU 3-Tier Answer Structure
-1. **Definitions & Keywords:** Start directly with a crisp, bold definition. Highlight technical keywords.
-2. **Diagram or Flowchart:** Always draw a neat box diagram or architecture chart. Evaluators reward visual clarity.
-3. **Point-wise Breakdown:** Break explanations into numbered points with bold sub-headings.
-
-## 2. Quantum Series vs Previous Year Question Papers (PYP)
-AKTU examination patterns repeat **60% to 70% of questions** over a 5-year rolling cycle. Solve at least the last 3 years of ST-1, ST-2, and End-Semester question papers.
-
-## Conclusion
-With structured presentation, diagram-first answers, and targeted PYP practice, scoring 8.5+ SGPA in AKTU is completely achievable.`
-  },
-  'btech-cse-placement-roadmap-2026': {
-    id: 'btech-cse-placement-roadmap-2026',
-    title: 'Complete 4-Year B.Tech CSE Placement Roadmap (Tier-3 to Product-Based Company)',
-    category: 'Placement Roadmap',
-    readTime: '8 min read',
-    coverImage: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
-    summary: 'Step-by-step master plan covering Data Structures & Algorithms, System Design, Core Subjects (OS, DBMS, CN), and modern Full-Stack projects to secure 12+ LPA off-campus offers.',
-    createdAt: '2026-11-27T10:00:00Z',
-    author: { name: 'WHATIN Team', role: 'Placement Cell', avatar: '/images/user_w_logo.png' },
-    content: `## The Reality of Tech Placements in 2026
-Cracking high-paying product-based company roles from Tier-2 and Tier-3 engineering colleges requires strategic execution across DSA, core CS fundamentals, and real-world projects.
-
-### Year 1: Programming Foundation & Logic
-• Choose C++ or Java as your primary language for DSA.
-• Master OOPs, pointers/references, and recursion.
-
-### Year 2: Data Structures, Algorithms & Web Basics
-• Master Arrays, Strings, Linked Lists, Trees, and Graphs.
-• Learn HTML, CSS, JavaScript, and React.
-
-### Year 3: Core Subjects & Full-Stack Projects
-• Master Operating Systems, DBMS (SQL & ACID), and Computer Networks.
-• Build 2 production-deployed full-stack web apps.
-
-### Year 4: Mock Interviews & Off-Campus Applications
-• Revise Low-Level Design (LLD) and practice mock interviews consistently.`
-  },
-  'aktu-quantum-vs-handwritten-notes': {
-    id: 'aktu-quantum-vs-handwritten-notes',
-    title: 'AKTU Quantum Series vs Handwritten Notes: Which One Should You Study?',
-    category: 'College Life & Tips',
-    readTime: '5 min read',
-    coverImage: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80',
-    summary: 'Should you rely solely on Quantums in the last 15 days or study professor notes? Here is an honest comparative analysis of question repeat frequency and concept clarity.',
-    createdAt: '2026-11-26T10:00:00Z',
-    author: { name: 'Neelesh Tiwari', role: 'Co-Architect & Manager', avatar: '/images/neelesh_image.jpeg' },
-    content: `## Quantum Series vs Handwritten Notes
-Both Quantum books and handwritten class notes serve different purposes during your AKTU B.Tech semester.
-
-• **Handwritten Topper Notes:** Best for deep conceptual understanding, clean diagrams, and derivations during the semester.
-• **AKTU Quantum Series:** Best for last-minute revision of previous year university questions and 2-mark Section A definitions.
-
-## Best Combination Strategy
-Prepare Unit 1 to Unit 3 from topper notes early, then cross-check repeated questions using Quantum and PYP archives before exams.`
-  }
+  'aktu-exam-guide-8-5-sgpa': getEnhancedArticle({ id: 'DicH4ajJ075UeV1hgsxS', category: 'AKTU Exam Guides', createdAt: '2026-11-28T10:00:00Z', author: { name: 'Dushyant Saini', role: 'Founder & Lead Architect', avatar: '/images/dushyant_profile1.png' } }),
+  'btech-cse-placement-roadmap-2026': getEnhancedArticle({ id: '4m3I4CZnUijewBWLhIQQ', category: 'Placement Roadmap', createdAt: '2026-11-27T10:00:00Z', author: { name: 'Dushyant Saini', role: 'Founder & Lead Architect', avatar: '/images/dushyant_profile1.png' } }),
+  'sql-vs-nosql-guide': getEnhancedArticle({ id: 'Iv0zooPtExi1I3Q8158m', category: 'Coding & Tech', createdAt: '2026-11-26T10:00:00Z', author: { name: 'Dushyant Saini', role: 'Founder & Lead Architect', avatar: '/images/dushyant_profile1.png' } })
 };
 
-function normalizePublicImageUrl(src) {
-  if (!src || src.startsWith('data:')) {
-    return 'https://whatin.in/images/whatin_3d_emblem.png';
+function normalizePublicImageUrl(src, blogId) {
+  const safe = sanitizeCoverImage(src, blogId);
+  if (!safe || safe.startsWith('data:')) {
+    return blogId === 'DicH4ajJ075UeV1hgsxS'
+      ? 'https://whatin.in/images/aktu-sgpa-guide.jpg'
+      : 'https://whatin.in/images/whatin_3d_emblem.png';
   }
-  if (src.startsWith('http://') || src.startsWith('https://')) return src;
-  return `https://whatin.in/${src.replace(/^\/+/, '')}`;
+  if (safe.startsWith('http://') || safe.startsWith('https://')) return safe;
+  return `https://whatin.in/${safe.replace(/^\/+/, '')}`;
 }
 
 function normalizeDisplayPath(src, fallback) {
@@ -129,16 +70,20 @@ module.exports = async function handler(req, res) {
 </html>`);
   }
 
+  // Apply 2000+ word curated enhancements if Firestore copy is still short
+  blog = getEnhancedArticle(blog);
+
   const canonicalUrl = `https://whatin.in/article/${encodeURIComponent(blog.id)}`;
   const title = blog.title || 'WHATIN Engineering Blog';
   const summary = (blog.summary || title).replace(/\s+/g, ' ').trim().slice(0, 300);
   const category = blog.category || 'Engineering Guide';
-  const readTime = blog.readTime || '5 min read';
+  const readTime = calculateReadTime(blog.content || blog.summary || '');
   const authorName = (blog.author && blog.author.name) || 'Dushyant Saini';
   const authorRole = (blog.author && blog.author.role) || 'Founder & Lead Architect';
   const authorAvatar = normalizeDisplayPath(blog.author && blog.author.avatar, '/images/dushyant_profile1.png');
-  const coverImageDisplay = blog.coverImage ? normalizeDisplayPath(blog.coverImage, '') : '';
-  const ogImage = normalizePublicImageUrl(blog.coverImage);
+  const safeCover = sanitizeCoverImage(blog.coverImage, blog.id);
+  const coverImageDisplay = normalizeDisplayPath(safeCover, '/images/whatin_3d_emblem.png');
+  const ogImage = normalizePublicImageUrl(safeCover, blog.id);
   const publishedIso = toIsoDate(blog.createdAt);
   const modifiedIso = toIsoDate(blog.updatedAt || blog.createdAt);
   const formattedDate = blog.createdAt
@@ -147,6 +92,15 @@ module.exports = async function handler(req, res) {
   const keywords = Array.isArray(blog.tags) && blog.tags.length
     ? blog.tags.join(', ')
     : `${category}, AKTU, B.Tech CSE, WHATIN`;
+
+  const isTimeSensitiveNews = /(date\s*sheet|exam\s*cent(re|er)|time\s*table|circular|schedule)/i.test(`${title} ${category}`);
+  const officialNoticeHtml = isTimeSensitiveNews
+    ? `<div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.35);border-radius:14px;padding:1rem 1.25rem;margin:1.5rem 0;font-size:0.92rem;color:#e2e8f0;line-height:1.6;">
+        <strong style="color:#38bdf8;display:block;margin-bottom:0.35rem;"><i class="fas fa-university"></i> Official AKTU Verification &amp; Source Notice (Last Verified: ${escapeHtml(modifiedIso)})</strong>
+        University schedules and examination centre lists are subject to revision. Always cross-verify final PDF notifications on the official AKTU portal:
+        <a href="https://aktu.ac.in/circulars.html" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700;text-decoration:underline;">aktu.ac.in/circulars.html</a>.
+      </div>`
+    : '';
 
   const bodyHtml = renderArticleContent(blog.content || blog.summary || '');
 
@@ -261,6 +215,11 @@ module.exports = async function handler(req, res) {
     .article-content code { background: rgba(255,255,255,0.08); color: #f472b6; padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.9em; font-family: monospace; }
     .article-content pre { background: #0d131f; border: 1px solid rgba(255,255,255,0.1); padding: 1.4rem; border-radius: 12px; overflow-x: auto; margin: 1.6rem 0; }
     .article-content pre code { background: transparent; padding: 0; color: #e2e8f0; }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 1.8rem 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); background: rgba(15,23,42,0.75); }
+    .article-content table { width: 100%; border-collapse: collapse; font-size: 0.94rem; text-align: left; }
+    .article-content th { background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; padding: 0.85rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .article-content td { padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); color: #e2e8f0; }
+    .article-content tr:last-child td { border-bottom: none; }
     .author-box-bottom { background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 1.8rem; margin: 3rem 0; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
     .author-bio-avatar { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid #ec4899; }
     .share-bar-container { display: flex; align-items: center; justify-content: space-between; padding: 1.3rem 1.5rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; margin: 2.5rem 0; flex-wrap: wrap; gap: 1rem; }
@@ -321,6 +280,8 @@ module.exports = async function handler(req, res) {
           </div>
         </div>
       </header>
+
+      ${officialNoticeHtml}
 
       ${coverImageDisplay ? `<div class="featured-cover-container"><img src="${escapeHtml(coverImageDisplay)}" alt="${escapeHtml(title)}" class="featured-cover-img"></div>` : ''}
 

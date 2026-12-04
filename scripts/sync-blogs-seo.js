@@ -3,13 +3,26 @@ const path = require('path');
 const {
   STATIC_SITE_URLS,
   fetchAllBlogs,
+  calculateReadTime,
+  sanitizeCoverImage,
   escapeHtml,
   escapeXml,
   toIsoDate
 } = require('../api/_blogs-lib');
+const { getEnhancedArticle } = require('../api/_article-enhancements');
+
+function cleanExcerptText(str) {
+  return String(str || '')
+    .replace(/^#+\s*/gm, '')
+    .replace(/[*`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 210);
+}
 
 async function main() {
-  const blogs = await fetchAllBlogs();
+  const rawBlogs = await fetchAllBlogs();
+  const blogs = rawBlogs.map(getEnhancedArticle);
   console.log(`Fetched ${blogs.length} live blogs from Firestore.`);
 
   // 1. Pre-populate static HTML blog cards in pages/blogs.html for zero-JS crawler discovery
@@ -25,10 +38,12 @@ async function main() {
         const authorName = (b.author && b.author.name) || 'WHATIN Team';
         const rawAvatar = (b.author && b.author.avatar) || '../images/dushyant_profile1.png';
         const avatar = rawAvatar.startsWith('/images/') ? `..${rawAvatar}` : rawAvatar;
-        const cover =
-          b.coverImage && !b.coverImage.startsWith('data:')
-            ? (b.coverImage.startsWith('/images/') ? `..${b.coverImage}` : b.coverImage)
-            : '../images/whatin_3d_emblem.png';
+        const safeCover = sanitizeCoverImage(b.coverImage, b.id);
+        const cover = safeCover.startsWith('data:')
+          ? '../images/whatin_3d_emblem.png'
+          : (safeCover.startsWith('/images/') ? `..${safeCover}` : safeCover);
+        const readTime = calculateReadTime(b.content || b.summary || '');
+        const excerpt = cleanExcerptText(b.summary || '');
 
         return `                <a href="/article/${encodeURIComponent(b.id)}" class="blog-card">
                     <div class="blog-cover-wrapper">
@@ -39,10 +54,10 @@ async function main() {
                         <div class="blog-meta-top">
                             <span><i class="far fa-calendar-alt" style="color: #ec4899;"></i> ${escapeHtml(dateStr)}</span>
                             <span>•</span>
-                            <span><i class="far fa-clock" style="color: #a855f7;"></i> ${escapeHtml(b.readTime || '5 min read')}</span>
+                            <span><i class="far fa-clock" style="color: #a855f7;"></i> ${escapeHtml(readTime)}</span>
                         </div>
                         <h3 class="blog-title">${escapeHtml(b.title)}</h3>
-                        <p class="blog-excerpt">${escapeHtml((b.summary || '').slice(0, 220))}</p>
+                        <p class="blog-excerpt">${escapeHtml(excerpt)}</p>
                         <div class="blog-footer">
                             <div class="author-box">
                                 <img src="${escapeHtml(avatar)}" alt="${escapeHtml(authorName)}" class="author-avatar">

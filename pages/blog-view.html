@@ -238,6 +238,40 @@
             color: #e2e8f0;
         }
 
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 1.8rem 0;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.75);
+        }
+
+        .article-content table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+            text-align: left;
+        }
+
+        .article-content th {
+            background: rgba(56, 189, 248, 0.12);
+            color: #38bdf8;
+            font-weight: 700;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .article-content td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+        }
+
+        .article-content tr:last-child td {
+            border-bottom: none;
+        }
+
         /* Social Share Strip */
         .share-bar-container {
             display: flex;
@@ -585,15 +619,38 @@ Consistency beats cramming. Build things that real users use, practice DSA every
             }
         };
 
-        // Convert markdown and structured plain text into clean HTML
+        // Convert markdown and structured plain text (headings, tables, continuous ordered/unordered lists) into clean HTML
         function renderMarkdown(md) {
             if (!md) return '';
             const escape = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-            const formatInline = (s) => s
-                .replace(/`([^`]+)`/g, '<code>$1</code>')
-                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\*(.+?)\*/g, '<em>$1</em>')
-                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color: #ec4899; text-decoration: underline;" target="_blank" rel="noopener noreferrer">$1</a>');
+            const formatInline = (s) => {
+                let out = s
+                    .replace(/`([^`]+)`/g, '<code>$1</code>')
+                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*([^*]+?)\*/g, '<em>$1</em>')
+                    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+                        const cleanHref = String(href || '').replace(/\*+$/, '').trim();
+                        return `<a href="${cleanHref}" style="color: #ec4899; text-decoration: underline;" target="_blank" rel="noopener noreferrer">${label}</a>`;
+                    });
+                out = out.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+)/g, (full, prefix, url) => {
+                    const cleanUrl = url.replace(/[.,;:*]+$/, '');
+                    const trailing = url.slice(cleanUrl.length);
+                    return `${prefix}<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: underline;">${cleanUrl}</a>${trailing}`;
+                });
+                return out;
+            };
+            const cleanHeading = (rawLine) => {
+                let cleaned = rawLine.trim().replace(/^#+\s*\*#+\s*/, '').replace(/^#+\s*/, '').replace(/^\*+#*\s*/, '');
+                if ((cleaned.match(/\*/g) || []).length === 1) cleaned = cleaned.replace('*', '');
+                return cleaned.trim();
+            };
+            const parseRow = (line) => {
+                let inner = line.trim();
+                if (inner.startsWith('|')) inner = inner.slice(1);
+                if (inner.endsWith('|')) inner = inner.slice(0, -1);
+                return inner.split('|').map(c => c.trim());
+            };
+            const isSep = (line) => line.includes('|') && line.includes('-') && parseRow(line).every(c => /^:?-{2,}:?$/.test(c));
 
             const text = String(md).replace(/\r\n/g, '\n');
             const codeBlocks = [];
@@ -612,14 +669,28 @@ Consistency beats cramming. Build things that real users use, practice DSA every
                 if (inOl) { out.push('</ol>'); inOl = false; }
             };
 
-            for (const line of lines) {
-                const t = line.trim();
+            for (let i = 0; i < lines.length; i++) {
+                const t = lines[i].trim();
                 if (!t) { closeLists(); continue; }
                 const cm = t.match(/^__CODE_BLOCK_(\d+)__$/);
                 if (cm) { closeLists(); out.push(codeBlocks[Number(cm[1])]); continue; }
+                if (t.includes('|') && i + 1 < lines.length && isSep(lines[i + 1])) {
+                    closeLists();
+                    const headers = parseRow(t);
+                    i += 1;
+                    const rows = [];
+                    while (i + 1 < lines.length && lines[i + 1].trim().includes('|')) {
+                        i += 1;
+                        rows.push(parseRow(lines[i]));
+                    }
+                    const thead = '<thead><tr>' + headers.map(h => '<th>' + formatInline(escape(h)) + '</th>').join('') + '</tr></thead>';
+                    const tbody = '<tbody>' + rows.map(r => '<tr>' + r.map(c => '<td>' + formatInline(escape(c)) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+                    out.push('<div class="table-wrap"><table>' + thead + tbody + '</table></div>');
+                    continue;
+                }
                 if (/^---+$/.test(t)) { closeLists(); out.push('<hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:2rem 0;">'); continue; }
-                if (t.startsWith('### ')) { closeLists(); out.push('<h3>' + formatInline(escape(t.slice(4).trim())) + '</h3>'); continue; }
-                if (t.startsWith('## ') || t.startsWith('# ')) { closeLists(); out.push('<h2>' + formatInline(escape(t.replace(/^#+\s*/, ''))) + '</h2>'); continue; }
+                if (t.startsWith('### ')) { closeLists(); out.push('<h3>' + formatInline(escape(cleanHeading(t))) + '</h3>'); continue; }
+                if (t.startsWith('## ') || t.startsWith('# ')) { closeLists(); out.push('<h2>' + formatInline(escape(cleanHeading(t))) + '</h2>'); continue; }
                 if (t.startsWith('> ')) { closeLists(); out.push('<blockquote>' + formatInline(escape(t.slice(2).trim())) + '</blockquote>'); continue; }
                 if (/^(?:•|-|\*)\s+/.test(t)) {
                     if (inOl) { out.push('</ol>'); inOl = false; }
@@ -627,10 +698,15 @@ Consistency beats cramming. Build things that real users use, practice DSA every
                     out.push('<li>' + formatInline(escape(t.replace(/^(?:•|-|\*)\s+/, ''))) + '</li>');
                     continue;
                 }
-                if (/^\d+\.\s+/.test(t)) {
+                const olMatch = t.match(/^(\d+)\.\s+(.*)$/);
+                if (olMatch) {
                     if (inUl) { out.push('</ul>'); inUl = false; }
-                    if (!inOl) { out.push('<ol>'); inOl = true; }
-                    out.push('<li>' + formatInline(escape(t.replace(/^\d+\.\s+/, ''))) + '</li>');
+                    const itemNum = Number(olMatch[1]);
+                    if (!inOl) {
+                        out.push(itemNum > 1 ? `<ol start="${itemNum}">` : '<ol>');
+                        inOl = true;
+                    }
+                    out.push('<li>' + formatInline(escape(olMatch[2].trim())) + '</li>');
                     continue;
                 }
                 closeLists();
@@ -695,15 +771,15 @@ Consistency beats cramming. Build things that real users use, practice DSA every
                 ? new Date(blog.createdAt.seconds * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
                 : 'Recent';
             document.getElementById('articleDate').innerText = dateStr;
-            document.getElementById('articleReadTime').innerText = blog.readTime || '5 min read';
+            const rawWords = String(blog.content || blog.summary || '').replace(/[#*`>|_~-]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+            document.getElementById('articleReadTime').innerText = `${Math.max(1, Math.round(rawWords / 200))} min read`;
 
             const coverImg = document.getElementById('articleCoverImg');
-            if (blog.coverImage) {
-                coverImg.src = blog.coverImage;
-                document.getElementById('coverContainer').style.display = 'block';
-            } else {
-                document.getElementById('coverContainer').style.display = 'none';
-            }
+            const rawCover = (blog.coverImage || '').trim();
+            const isValidImg = rawCover.startsWith('data:image/') || rawCover.startsWith('../images/') || rawCover.startsWith('/images/') || /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(rawCover) || /^https:\/\/(images\.unsplash\.com|firebasestorage\.googleapis\.com|res\.cloudinary\.com)\//i.test(rawCover);
+            const finalCover = isValidImg ? (rawCover.startsWith('/images/') ? '..' + rawCover : rawCover) : (blog.id === 'DicH4ajJ075UeV1hgsxS' ? '../images/aktu-sgpa-guide.jpg' : '../images/whatin_3d_emblem.png');
+            coverImg.src = finalCover;
+            document.getElementById('coverContainer').style.display = 'block';
 
             // Render Body
             document.getElementById('articleBody').innerHTML = renderMarkdown(blog.content || blog.summary || '');

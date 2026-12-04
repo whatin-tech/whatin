@@ -135,6 +135,40 @@ async function fetchBlogByIdOrSlug(idOrSlug) {
   return all.find((b) => b.id === clean || b.slug === clean) || null;
 }
 
+function countWords(text) {
+  return String(text || '')
+    .replace(/[#*`>|_~-]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+function calculateReadTime(text) {
+  const words = countWords(text);
+  const mins = Math.max(1, Math.round(words / 200));
+  return `${mins} min read`;
+}
+
+function sanitizeCoverImage(url, blogId) {
+  const fallback = blogId === 'DicH4ajJ075UeV1hgsxS'
+    ? '/images/aktu-sgpa-guide.jpg'
+    : '/images/whatin_3d_emblem.png';
+
+  if (!url || typeof url !== 'string') return fallback;
+  const trimmed = url.trim();
+  if (!trimmed) return fallback;
+  if (trimmed.startsWith('data:image/')) return trimmed;
+  if (trimmed.startsWith('/images/') || trimmed.startsWith('../images/')) return trimmed;
+  if (trimmed.startsWith('https://whatin.in/images/')) return trimmed.replace('https://whatin.in', '');
+
+  // Allow direct image URLs or trusted image CDNs only; reject third-party HTML article URLs
+  const isImageExt = /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(trimmed);
+  const isTrustedImageHost = /^https:\/\/(images\.unsplash\.com|firebasestorage\.googleapis\.com|res\.cloudinary\.com)\//i.test(trimmed);
+  if (isImageExt || isTrustedImageHost) return trimmed;
+
+  return fallback;
+}
+
 function escapeHtml(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
@@ -153,16 +187,60 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;');
 }
 
+function sanitizeHref(rawHref) {
+  return String(rawHref || '').replace(/\*+$/, '').trim();
+}
+
 function formatInlineMarkdown(escapedLine) {
-  return escapedLine
+  let formatted = escapedLine
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: #ec4899; text-decoration: underline;">$1</a>');
+    .replace(/\*([^*]+?)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)/g, (_, label, href) => {
+      const cleanHref = sanitizeHref(href);
+      return `<a href="${cleanHref}" target="_blank" rel="noopener noreferrer" style="color: #ec4899; text-decoration: underline;">${label}</a>`;
+    });
+
+  // Auto-link bare URLs that are not already inside an anchor tag
+  formatted = formatted.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+)/g, (full, prefix, url) => {
+    const cleanUrl = url.replace(/[.,;:*]+$/, '');
+    const trailing = url.slice(cleanUrl.length);
+    return `${prefix}<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: underline;">${cleanUrl}</a>${trailing}`;
+  });
+
+  return formatted;
+}
+
+function parseTableRow(line) {
+  let inner = line.trim();
+  if (inner.startsWith('|')) inner = inner.slice(1);
+  if (inner.endsWith('|')) inner = inner.slice(0, -1);
+  return inner.split('|').map((c) => c.trim());
+}
+
+function isTableSeparator(line) {
+  const trimmed = line.trim();
+  if (!trimmed.includes('|') || !trimmed.includes('-')) return false;
+  const cells = parseTableRow(trimmed);
+  return cells.length > 0 && cells.every((c) => /^:?-{2,}:?$/.test(c));
+}
+
+function cleanHeadingSyntax(rawLine) {
+  // Fix malformed headings like "## *## Title:* Subtitle" or "**## Title**"
+  let cleaned = rawLine.trim();
+  cleaned = cleaned.replace(/^#+\s*\*#+\s*/, '');
+  cleaned = cleaned.replace(/^#+\s*/, '');
+  cleaned = cleaned.replace(/^\*+#*\s*/, '');
+  // Balance unmatched leading/trailing single asterisk left over from "*## Heading:* Rest"
+  const asteriskCount = (cleaned.match(/\*/g) || []).length;
+  if (asteriskCount === 1) {
+    cleaned = cleaned.replace('*', '');
+  }
+  return cleaned.trim();
 }
 
 /**
- * Converts Markdown and structured plain text (headings, bullet lists, numbered steps) into semantic HTML.
+ * Converts Markdown and structured plain text (headings, tables, ordered/unordered lists) into clean semantic HTML.
  */
 function renderArticleContent(raw) {
   if (!raw) return '';
@@ -180,6 +258,7 @@ function renderArticleContent(raw) {
   const out = [];
   let inUl = false;
   let inOl = false;
+  let expectedNextOl = 1;
 
   const closeLists = () => {
     if (inUl) { out.push('</ul>'); inUl = false; }
@@ -201,6 +280,22 @@ function renderArticleContent(raw) {
       continue;
     }
 
+    // Markdown Table block
+    if (trimmed.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      closeLists();
+      const headers = parseTableRow(trimmed);
+      i += 1; // skip separator line
+      const rows = [];
+      while (i + 1 < lines.length && lines[i + 1].trim().includes('|')) {
+        i += 1;
+        rows.push(parseTableRow(lines[i]));
+      }
+      const thead = `<thead><tr>${headers.map((h) => `<th>${formatInlineMarkdown(escapeHtml(h))}</th>`).join('')}</tr></thead>`;
+      const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${formatInlineMarkdown(escapeHtml(c))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      out.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
+      continue;
+    }
+
     if (/^---+$/.test(trimmed)) {
       closeLists();
       out.push('<hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin: 2rem 0;">');
@@ -209,14 +304,15 @@ function renderArticleContent(raw) {
 
     if (trimmed.startsWith('### ')) {
       closeLists();
-      out.push(`<h3>${formatInlineMarkdown(escapeHtml(trimmed.slice(4).trim()))}</h3>`);
+      expectedNextOl = 1;
+      out.push(`<h3>${formatInlineMarkdown(escapeHtml(cleanHeadingSyntax(trimmed)))}</h3>`);
       continue;
     }
 
     if (trimmed.startsWith('## ') || trimmed.startsWith('# ')) {
       closeLists();
-      const body = trimmed.replace(/^#+\s*/, '');
-      out.push(`<h2>${formatInlineMarkdown(escapeHtml(body))}</h2>`);
+      expectedNextOl = 1;
+      out.push(`<h2>${formatInlineMarkdown(escapeHtml(cleanHeadingSyntax(trimmed)))}</h2>`);
       continue;
     }
 
@@ -234,22 +330,29 @@ function renderArticleContent(raw) {
       continue;
     }
 
-    if (/^\d+\.\s+/.test(trimmed)) {
+    const olMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
+    if (olMatch) {
       if (inUl) { out.push('</ul>'); inUl = false; }
-      if (!inOl) { out.push('<ol>'); inOl = true; }
-      const item = trimmed.replace(/^\d+\.\s+/, '');
-      out.push(`<li>${formatInlineMarkdown(escapeHtml(item))}</li>`);
+      const itemNum = Number(olMatch[1]);
+      if (!inOl) {
+        const startAttr = itemNum > 1 ? ` start="${itemNum}"` : '';
+        out.push(`<ol${startAttr}>`);
+        inOl = true;
+      }
+      expectedNextOl = itemNum + 1;
+      out.push(`<li>${formatInlineMarkdown(escapeHtml(olMatch[2].trim()))}</li>`);
       continue;
     }
 
     closeLists();
 
-    // Detect standalone short step/section headings like "Step 1: ..." or "Common Mistakes to Avoid" or "Conclusion"
+    // Detect standalone short step/section headings
     const isPlainHeading =
       /^(Step\s+\d+:|Phase\s+\d+:|Conclusion|Introduction|Common Mistakes to Avoid|Useful Practice Platforms|Frequently Asked Questions)/i.test(trimmed) &&
       trimmed.length <= 90;
 
     if (isPlainHeading) {
+      expectedNextOl = 1;
       out.push(`<h2>${formatInlineMarkdown(escapeHtml(trimmed))}</h2>`);
     } else {
       out.push(`<p>${formatInlineMarkdown(escapeHtml(trimmed))}</p>`);
@@ -271,6 +374,9 @@ module.exports = {
   STATIC_SITE_URLS,
   fetchAllBlogs,
   fetchBlogByIdOrSlug,
+  countWords,
+  calculateReadTime,
+  sanitizeCoverImage,
   renderArticleContent,
   escapeHtml,
   escapeXml,

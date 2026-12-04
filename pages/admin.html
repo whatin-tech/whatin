@@ -701,8 +701,8 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label>Estimated Read Time</label>
-                                    <input type="text" id="blogReadTimeInput" class="form-control" placeholder="e.g. 5 min read" value="5 min read">
+                                    <label>Estimated Read Time <span id="blogWordCountBadge" style="font-size: 0.75rem; color: #38bdf8; font-weight: 600;">(0 words • Auto ~200 WPM)</span></label>
+                                    <input type="text" id="blogReadTimeInput" class="form-control" placeholder="Auto-calculated from word count" value="5 min read" readonly style="opacity: 0.85; cursor: not-allowed;">
                                 </div>
                             </div>
 
@@ -2079,7 +2079,9 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
             document.getElementById('editingBlogId').value = blog.id;
             document.getElementById('blogTitleInput').value = blog.title || '';
             document.getElementById('blogCategorySelect').value = blog.category || 'AKTU Exam Guides';
-            document.getElementById('blogReadTimeInput').value = blog.readTime || '5 min read';
+            const { words: editWords, readTime: editReadTime } = computeAccurateReadTime(blog.content || '');
+            document.getElementById('blogReadTimeInput').value = editReadTime;
+            if (blogWordCountBadge) blogWordCountBadge.textContent = `(${editWords} words • Auto ~200 WPM)`;
             document.getElementById('blogSummaryInput').value = blog.summary || '';
             document.getElementById('blogTagsInput').value = Array.isArray(blog.tags) ? blog.tags.join(', ') : (blog.tags || '');
             document.getElementById('blogContentInput').value = blog.content || '';
@@ -2134,17 +2136,44 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
             }
         };
 
+        const blogContentEl = document.getElementById('blogContentInput');
+        const blogWordCountBadge = document.getElementById('blogWordCountBadge');
+        function computeAccurateReadTime(text) {
+            const words = String(text || '').replace(/[#*`>|_~-]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+            const mins = Math.max(1, Math.round(words / 200));
+            return { words, readTime: `${mins} min read` };
+        }
+        function isValidCoverImageInput(url) {
+            if (!url) return true;
+            if (url.startsWith('data:image/') || url.startsWith('/images/') || url.startsWith('https://whatin.in/images/')) return true;
+            if (/\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(url)) return true;
+            if (/^https:\/\/(images\.unsplash\.com|firebasestorage\.googleapis\.com|res\.cloudinary\.com)\//i.test(url)) return true;
+            return false;
+        }
+        if (blogContentEl) {
+            blogContentEl.addEventListener('input', () => {
+                const { words, readTime } = computeAccurateReadTime(blogContentEl.value);
+                const rtInput = document.getElementById('blogReadTimeInput');
+                if (rtInput) rtInput.value = readTime;
+                if (blogWordCountBadge) blogWordCountBadge.textContent = `(${words} words • Auto ~200 WPM)`;
+            });
+        }
+
         if (blogComposerForm) {
             blogComposerForm.onsubmit = async (e) => {
                 e.preventDefault();
                 const editingId = document.getElementById('editingBlogId').value;
                 const title = document.getElementById('blogTitleInput').value.trim();
                 const category = document.getElementById('blogCategorySelect').value;
-                const readTime = document.getElementById('blogReadTimeInput').value.trim() || '5 min read';
-                const coverImage = uploadedPosterBase64 || document.getElementById('blogCoverImageInput').value.trim() || '/images/hero-1.png';
+                const rawUrl = document.getElementById('blogCoverImageInput').value.trim();
+                if (!uploadedPosterBase64 && rawUrl && !isValidCoverImageInput(rawUrl)) {
+                    return alert("Cover Image URL must be a direct image file (.jpg, .png, .webp) or /images/... path — external webpage links are not allowed!");
+                }
+                const coverImage = uploadedPosterBase64 || rawUrl || '/images/whatin_3d_emblem.png';
                 const summary = document.getElementById('blogSummaryInput').value.trim();
                 const tagsRaw = document.getElementById('blogTagsInput').value.trim();
                 const content = document.getElementById('blogContentInput').value.trim();
+                const { readTime } = computeAccurateReadTime(content);
                 const btn = document.getElementById('btnPublishBlog');
 
                 if (!title || !content || !summary) {
