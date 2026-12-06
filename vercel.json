@@ -5,6 +5,14 @@
       "destination": "/api/sitemap"
     },
     {
+      "source": "/pages/blogs.html",
+      "destination": "/api/blogs"
+    },
+    {
+      "source": "/blogs",
+      "destination": "/api/blogs"
+    },
+    {
       "source": "/article/:id",
       "destination": "/api/article?id=:id"
     }

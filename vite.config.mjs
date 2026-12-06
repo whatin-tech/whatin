@@ -43,6 +43,16 @@ export default defineConfig({
             return;
           }
 
+          if (url === '/pages/blogs.html' || url === '/blogs' || url.startsWith('/api/blogs')) {
+            try {
+              const blogsHandler = (await import('./api/blogs.js')).default || require('./api/blogs.js');
+              await blogsHandler(req, res);
+            } catch (err) {
+              next(err);
+            }
+            return;
+          }
+
           if (url.startsWith('/article/') || url.startsWith('/api/article')) {
             try {
               const qIdx = url.indexOf('?');
@@ -93,7 +103,6 @@ export default defineConfig({
         terms: 'pages/terms-conditions.html',
         topper: 'pages/topper.html',
         unitwise: 'pages/unitwise.html',
-        blogs: 'pages/blogs.html',
         blogview: 'pages/blog-view.html',
       }
     }
