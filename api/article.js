@@ -215,6 +215,9 @@ module.exports = async function handler(req, res) {
     .article-content code { background: rgba(255,255,255,0.08); color: #f472b6; padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.9em; font-family: monospace; }
     .article-content pre { background: #0d131f; border: 1px solid rgba(255,255,255,0.1); padding: 1.4rem; border-radius: 12px; overflow-x: auto; margin: 1.6rem 0; }
     .article-content pre code { background: transparent; padding: 0; color: #e2e8f0; }
+    .article-inline-figure { margin: 2rem 0; text-align: center; background: rgba(15,23,42,0.65); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; padding: 0.75rem; }
+    .article-inline-figure img { width: 100%; max-height: 460px; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto; }
+    .article-inline-figure figcaption { font-size: 0.84rem; color: #94a3b8; margin-top: 0.6rem; font-style: italic; }
     .table-wrap { width: 100%; overflow-x: auto; margin: 1.8rem 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); background: rgba(15,23,42,0.75); }
     .article-content table { width: 100%; border-collapse: collapse; font-size: 0.94rem; text-align: left; }
     .article-content th { background: rgba(56,189,248,0.12); color: #38bdf8; font-weight: 700; padding: 0.85rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.12); }

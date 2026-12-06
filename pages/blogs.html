@@ -390,6 +390,50 @@
             <!-- Articles Grid -->
             <div class="blogs-grid" id="blogsGrid">
                 <!-- SEO_BLOG_CARDS_START -->
+                <a href="/article/4xPSbCLSs8lyEDMLHuya" class="blog-card">
+                    <div class="blog-cover-wrapper">
+                        <img src="../images/whatin_3d_emblem.png" alt="Chaumuhan, Mathura: History, Geography, Temples, Higher Education Hub &amp; Complete Guide" class="blog-cover-img">
+                        <span class="blog-category-badge">GL Bajaj Updates</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta-top">
+                            <span><i class="far fa-calendar-alt" style="color: #ec4899;"></i> 5 Dec 2026</span>
+                            <span>•</span>
+                            <span><i class="far fa-clock" style="color: #a855f7;"></i> 7 min read</span>
+                        </div>
+                        <h3 class="blog-title">Chaumuhan, Mathura: History, Geography, Temples, Higher Education Hub &amp; Complete Guide</h3>
+                        <p class="blog-excerpt">Chaumuhan is a historic town and Nagar Panchayat in Mathura district, Uttar Pradesh. Known for its connection with Lord Krishna&#39;s Brahma Vimohan Leela, Brahma Ji Mandir, and Chandra Sarovar, the town holds an i</p>
+                        <div class="blog-footer">
+                            <div class="author-box">
+                                <img src="../images/dushyant_profile1.png" alt="dushyantsaini" class="author-avatar">
+                                <span class="author-name">dushyantsaini</span>
+                            </div>
+                            <span class="read-more-link">Read Article <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </a>
+                <a href="/article/UhyvzMN9YAxOzbN5khSG" class="blog-card">
+                    <div class="blog-cover-wrapper">
+                        <img src="../images/whatin_3d_emblem.png" alt="GL BAJAJ GROUP OF INSTITUTIONS, MATHURA  The Gateway to Knowledge | Citadel of Countless Opportunities" class="blog-cover-img">
+                        <span class="blog-category-badge">GL Bajaj Updates</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta-top">
+                            <span><i class="far fa-calendar-alt" style="color: #ec4899;"></i> 5 Dec 2026</span>
+                            <span>•</span>
+                            <span><i class="far fa-clock" style="color: #a855f7;"></i> 6 min read</span>
+                        </div>
+                        <h3 class="blog-title">GL BAJAJ GROUP OF INSTITUTIONS, MATHURA  The Gateway to Knowledge | Citadel of Countless Opportunities</h3>
+                        <p class="blog-excerpt">GL Bajaj Group of Institutions, Mathura, established in 2009, is a reputed educational institution approved by AICTE and affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow. The institut</p>
+                        <div class="blog-footer">
+                            <div class="author-box">
+                                <img src="../images/dushyant_profile1.png" alt="dushyantsaini" class="author-avatar">
+                                <span class="author-name">dushyantsaini</span>
+                            </div>
+                            <span class="read-more-link">Read Article <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </a>
                 <a href="/article/PCLoKd8u4xno3EzS3tTq" class="blog-card">
                     <div class="blog-cover-wrapper">
                         <img src="../images/whatin_3d_emblem.png" alt="AKTU Date Sheet 2026-27: When Will the Odd Semester Tentative Time Table Be Released? Latest Update" class="blog-cover-img">
@@ -743,7 +787,7 @@
             }
 
             function cleanExcerpt(text) {
-                return String(text || '').replace(/^#+\s*/gm, '').replace(/[*`]/g, '').replace(/\s+/g, ' ').trim();
+                return String(text || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/^#+\s*/gm, '').replace(/[*`]/g, '').replace(/\s+/g, ' ').trim();
             }
 
             blogsGrid.innerHTML = filtered.map(b => {
@@ -783,6 +827,23 @@
             }).join('');
         }
 
+        function syncCategoryPills() {
+            const container = document.getElementById('categoryFilterContainer');
+            if (!container) return;
+            const existing = new Set(Array.from(container.querySelectorAll('.cat-pill')).map(p => (p.getAttribute('data-category') || '').toLowerCase()));
+            for (const b of blogs) {
+                const cat = (b.category || '').trim();
+                if (cat && !existing.has(cat.toLowerCase())) {
+                    existing.add(cat.toLowerCase());
+                    const btn = document.createElement('button');
+                    btn.className = 'cat-pill';
+                    btn.setAttribute('data-category', cat);
+                    btn.textContent = cat;
+                    container.appendChild(btn);
+                }
+            }
+        }
+
         // Real-time Firestore sync
         try {
             onSnapshot(collection(db, "blogs"), (snap) => {
@@ -792,14 +853,17 @@
                 } else {
                     blogs = fallbackArticles;
                 }
+                syncCategoryPills();
                 renderBlogs();
             }, (err) => {
                 console.warn("Firestore blogs offline, using fallback:", err);
                 blogs = fallbackArticles;
+                syncCategoryPills();
                 renderBlogs();
             });
         } catch (_) {
             blogs = fallbackArticles;
+            syncCategoryPills();
             renderBlogs();
         }
 
@@ -808,15 +872,18 @@
             blogSearchInput.addEventListener('input', renderBlogs);
         }
 
-        // Category Filter Listener
-        categoryPills.forEach(pill => {
-            pill.addEventListener('click', () => {
-                categoryPills.forEach(p => p.classList.remove('active'));
+        // Category Filter Listener (delegated so dynamically added custom categories work too)
+        const catContainer = document.getElementById('categoryFilterContainer');
+        if (catContainer) {
+            catContainer.addEventListener('click', (e) => {
+                const pill = e.target.closest('.cat-pill');
+                if (!pill) return;
+                catContainer.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
                 pill.classList.add('active');
                 currentCategory = pill.getAttribute('data-category');
                 renderBlogs();
             });
-        });
+        }
     </script>
 </body>
 

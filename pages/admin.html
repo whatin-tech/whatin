@@ -698,7 +698,11 @@
                                         <option value="College Life & Tips">College Life & Tips</option>
                                         <option value="GL Bajaj Updates">GL Bajaj Updates</option>
                                         <option value="Career Guidance">Career Guidance</option>
+                                        <option value="__custom__">+ Create Custom Category...</option>
                                     </select>
+                                    <div id="customCategoryGroup" style="display: none; margin-top: 0.55rem;">
+                                        <input type="text" id="blogCustomCategoryInput" class="form-control" placeholder="Enter custom category (e.g. Mathura & Campus Guides)">
+                                    </div>
                                 </div>
                                 <div class="form-group">
                                     <label>Estimated Read Time <span id="blogWordCountBadge" style="font-size: 0.75rem; color: #38bdf8; font-weight: 600;">(0 words • Auto ~200 WPM)</span></label>
@@ -760,27 +764,38 @@
                                 <input type="text" id="blogTagsInput" class="form-control" placeholder="aktu, exam tips, btech, cse, sgpa">
                             </div>
 
-                            <div class="form-group">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                                    <label style="margin: 0;">Article Content (Markdown Supported) *</label>
-                                    <div style="display: flex; gap: 4px;">
-                                        <button type="button" onclick="insertBlogMarkdown('## ')" title="Heading 2" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;">H2</button>
-                                        <button type="button" onclick="insertBlogMarkdown('### ')" title="Heading 3" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;">H3</button>
-                                        <button type="button" onclick="insertBlogMarkdown('**', '**')" title="Bold" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-bold"></i></button>
-                                        <button type="button" onclick="insertBlogMarkdown('- ')" title="List" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-list-ul"></i></button>
-                                        <button type="button" onclick="insertBlogMarkdown('> ')" title="Quote" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-quote-right"></i></button>
-                                        <button type="button" onclick="insertBlogMarkdown('```\n', '\n```')" title="Code" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-code"></i></button>
+                            <div class="form-group" id="blogEditorContainer">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                                    <label style="margin: 0;">Article Content (Markdown &amp; Multi-Image Supported) *</label>
+                                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                                        <button type="button" onclick="insertBlogMarkdown('## ')" title="Heading 2" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;">H2</button>
+                                        <button type="button" onclick="insertBlogMarkdown('### ')" title="Heading 3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;">H3</button>
+                                        <button type="button" onclick="insertBlogMarkdown('**', '**')" title="Bold" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-bold"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('*', '*')" title="Italic" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-italic"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('- ')" title="Bullet List" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-list-ul"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('1. ')" title="Numbered List" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-list-ol"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('| Column 1 | Column 2 |\n| :--- | :--- |\n| Data 1 | Data 2 |\n')" title="Insert Table" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-table"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('[Link Text](https://', ')')" title="Insert Link" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-link"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('> ')" title="Quote" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-quote-right"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('```\n', '\n```')" title="Code Block" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-code"></i></button>
+                                        <button type="button" onclick="openInlineImageModal()" title="Insert Image Inside Article" style="background: rgba(236, 72, 153, 0.2); border: 1px solid rgba(236, 72, 153, 0.45); color: #f472b6; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;"><i class="fas fa-image"></i> Add Image</button>
+                                        <button type="button" id="btnToggleFullscreenEditor" onclick="toggleBlogEditorFullscreen()" title="Fullscreen Writing Mode" style="background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;"><i class="fas fa-expand"></i> Expand</button>
                                     </div>
                                 </div>
-                                <textarea id="blogContentInput" class="form-control" rows="12" placeholder="Write your full article here... 
+                                <textarea id="blogContentInput" class="form-control" rows="22" placeholder="Write your full article here... 
 
-Tip: Use ## for Headings, - for bullet points, **text** for bold, > for quotes.
-Google AdSense loves detailed, step-by-step guides with 800+ words!" required style="resize: vertical; font-family: monospace; font-size: 0.88rem; line-height: 1.6;"></textarea>
+Tip: Use ## for Headings, - or 1. for lists, **text** for bold, > for quotes.
+Click 'Add Image' above to insert multiple photos anywhere inside your article!" required style="min-height: 460px; resize: vertical; font-family: 'Inter', monospace; font-size: 0.92rem; line-height: 1.7; padding: 1rem;"></textarea>
                             </div>
 
-                            <button type="submit" id="btnPublishBlog" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #db2777, #ec4899); border: none; padding: 0.85rem; font-weight: 600;">
-                                <i class="fas fa-paper-plane"></i> <span id="publishBtnText">Publish Article to Website</span>
-                            </button>
+                            <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.75rem;">
+                                <button type="button" id="btnPreviewBlog" onclick="openBlogPreviewModal()" class="btn" style="background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #38bdf8; padding: 0.85rem; font-weight: 600; border-radius: 10px; cursor: pointer;">
+                                    <i class="fas fa-eye"></i> Preview Article
+                                </button>
+                                <button type="submit" id="btnPublishBlog" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #db2777, #ec4899); border: none; padding: 0.85rem; font-weight: 600;">
+                                    <i class="fas fa-paper-plane"></i> <span id="publishBtnText">Publish Article to Website</span>
+                                </button>
+                            </div>
                         </form>
                     </div>
 
@@ -802,6 +817,81 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
 
         </div> <!-- End of Container -->
     </main>
+
+    <style>
+        .blog-editor-fullscreen {
+            position: fixed !important;
+            inset: 0;
+            z-index: 99990;
+            background: #090d16;
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            margin: 0 !important;
+        }
+        .blog-editor-fullscreen textarea {
+            flex: 1;
+            min-height: 0 !important;
+            height: 100% !important;
+            font-size: 1rem !important;
+        }
+        .admin-preview-body h2 { font-size: 1.6rem; color: #fff; margin: 1.8rem 0 0.85rem; padding-bottom: 0.4rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .admin-preview-body h3 { font-size: 1.3rem; color: #38bdf8; margin: 1.4rem 0 0.7rem; }
+        .admin-preview-body p { margin-bottom: 1.15rem; color: #cbd5e1; line-height: 1.8; }
+        .admin-preview-body ul, .admin-preview-body ol { margin: 0.8rem 0 1.2rem 1.6rem; color: #cbd5e1; }
+        .admin-preview-body li { margin-bottom: 0.45rem; }
+        .admin-preview-body blockquote { background: rgba(236,72,153,0.08); border-left: 4px solid #ec4899; padding: 0.9rem 1.2rem; margin: 1.2rem 0; border-radius: 0 10px 10px 0; color: #f8fafc; font-style: italic; }
+        .admin-preview-body code { background: rgba(255,255,255,0.08); color: #f472b6; padding: 0.15rem 0.45rem; border-radius: 5px; font-family: monospace; }
+        .admin-preview-body pre { background: #0d131f; border: 1px solid rgba(255,255,255,0.1); padding: 1.1rem; border-radius: 10px; overflow-x: auto; margin: 1.2rem 0; }
+        .admin-preview-body pre code { background: transparent; color: #e2e8f0; padding: 0; }
+        .admin-preview-body .table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; }
+        .admin-preview-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .admin-preview-body th { background: rgba(56,189,248,0.14); color: #38bdf8; padding: 0.7rem 0.9rem; text-align: left; }
+        .admin-preview-body td { padding: 0.65rem 0.9rem; border-top: 1px solid rgba(255,255,255,0.06); color: #e2e8f0; }
+        .admin-preview-body .article-inline-figure { margin: 1.6rem 0; text-align: center; background: rgba(15,23,42,0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 0.75rem; }
+        .admin-preview-body .article-inline-figure img { width: 100%; max-height: 420px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto; }
+        .admin-preview-body .article-inline-figure figcaption { font-size: 0.82rem; color: #94a3b8; margin-top: 0.5rem; font-style: italic; }
+    </style>
+
+    <!-- Inline Multi-Image Insert Modal -->
+    <div id="inlineImageModal" style="display: none; position: fixed; inset: 0; z-index: 99995; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: #141926; border: 1px solid rgba(236,72,153,0.4); border-radius: 20px; max-width: 480px; width: 100%; padding: 1.8rem; position: relative; color: #fff;">
+            <button type="button" onclick="closeInlineImageModal()" style="position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.08); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"><i class="fas fa-times"></i></button>
+            <h3 style="margin: 0 0 0.4rem 0; font-size: 1.2rem;"><i class="fas fa-images" style="color: #ec4899;"></i> Insert Image Inside Article</h3>
+            <p style="margin: 0 0 1.2rem 0; font-size: 0.82rem; color: #94a3b8;">Upload from your PC/Laptop or paste an image URL. You can insert multiple images at different sections.</p>
+
+            <div class="form-group">
+                <label>Upload Image (Auto-Compressed)</label>
+                <input type="file" id="inlineImgFileInput" accept="image/png, image/jpeg, image/jpg, image/webp" class="form-control" style="padding: 0.5rem;">
+                <span id="inlineImgStatus" style="font-size: 0.75rem; color: #38bdf8; display: block; margin-top: 0.3rem;"></span>
+            </div>
+
+            <div class="form-group">
+                <label>OR Paste Direct Image URL</label>
+                <input type="url" id="inlineImgUrlInput" class="form-control" placeholder="https://whatin.in/images/...jpg or /images/...">
+            </div>
+
+            <div class="form-group">
+                <label>Image Caption / Alt Text (Optional)</label>
+                <input type="text" id="inlineImgCaptionInput" class="form-control" placeholder="e.g. AKTU Exam Hall Strategy Diagram">
+            </div>
+
+            <button type="button" onclick="confirmInsertInlineImage()" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #db2777, #ec4899); border: none; padding: 0.8rem; font-weight: 600;">
+                <i class="fas fa-plus-circle"></i> Insert Image at Cursor
+            </button>
+        </div>
+    </div>
+
+    <!-- Live Article Preview Modal -->
+    <div id="blogPreviewModal" style="display: none; position: fixed; inset: 0; z-index: 99996; background: rgba(4,7,14,0.92); backdrop-filter: blur(12px); overflow-y: auto; padding: 2rem 1rem;">
+        <div style="max-width: 860px; margin: 0 auto; background: #090d16; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 2.2rem; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.7);">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <span style="font-size: 0.85rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.8px;"><i class="fas fa-eye"></i> Live Website Preview</span>
+                <button type="button" onclick="closeBlogPreviewModal()" style="background: rgba(248,113,113,0.15); border: 1px solid rgba(248,113,113,0.4); color: #fca5a5; padding: 6px 14px; border-radius: 50px; cursor: pointer; font-weight: 600;"><i class="fas fa-times"></i> Close Preview</button>
+            </div>
+            <div id="blogPreviewContent"></div>
+        </div>
+    </div>
 
     <script type="module" src="../js/script.js"></script>
     <script>
@@ -1964,6 +2054,48 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
             if (blogPosterPreviewImg) blogPosterPreviewImg.src = '';
         };
 
+        const DEFAULT_BLOG_CATEGORIES = [
+            'AKTU Exam Guides',
+            'Placement Roadmap',
+            'Coding & Tech',
+            'College Life & Tips',
+            'GL Bajaj Updates',
+            'Career Guidance'
+        ];
+        const blogCategorySelect = document.getElementById('blogCategorySelect');
+        const customCategoryGroup = document.getElementById('customCategoryGroup');
+        const blogCustomCategoryInput = document.getElementById('blogCustomCategoryInput');
+
+        if (blogCategorySelect) {
+            blogCategorySelect.addEventListener('change', () => {
+                if (blogCategorySelect.value === '__custom__') {
+                    if (customCategoryGroup) customCategoryGroup.style.display = 'block';
+                    if (blogCustomCategoryInput) blogCustomCategoryInput.focus();
+                } else {
+                    if (customCategoryGroup) customCategoryGroup.style.display = 'none';
+                }
+            });
+        }
+
+        function syncAdminBlogCategories() {
+            if (!blogCategorySelect) return;
+            const prevVal = blogCategorySelect.value;
+            const customOption = blogCategorySelect.querySelector('option[value="__custom__"]');
+            const existing = new Set(Array.from(blogCategorySelect.options).map(o => o.value));
+            for (const b of allBlogsList) {
+                const cat = (b.category || '').trim();
+                if (cat && !existing.has(cat)) {
+                    existing.add(cat);
+                    const opt = document.createElement('option');
+                    opt.value = cat;
+                    opt.textContent = cat;
+                    if (customOption) blogCategorySelect.insertBefore(opt, customOption);
+                    else blogCategorySelect.appendChild(opt);
+                }
+            }
+            if (prevVal && existing.has(prevVal)) blogCategorySelect.value = prevVal;
+        }
+
         function initBlogsListener() {
             onSnapshot(collection(db, "blogs"), (snap) => {
                 allBlogsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1973,6 +2105,7 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
                     return timeB - timeA;
                 });
                 if (totalBlogsCount) totalBlogsCount.innerText = allBlogsList.length;
+                syncAdminBlogCategories();
                 renderBlogsList();
             }, (err) => {
                 console.error("Blogs snapshot error:", err);
@@ -2026,7 +2159,7 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
                         </div>
 
                         <div style="display: flex; gap: 0.45rem; align-items: center;">
-                            <a href="blog-view.html?id=${blog.id}" target="_blank" title="View Live Article" 
+                            <a href="/article/${blog.id}" target="_blank" title="View Live Article" 
                                 style="background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
                                 <i class="fas fa-external-link-alt"></i> View
                             </a>
@@ -2066,6 +2199,8 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
             const form = document.getElementById('blogComposerForm');
             if (form) form.reset();
             removeBlogPoster();
+            if (customCategoryGroup) customCategoryGroup.style.display = 'none';
+            if (blogCustomCategoryInput) blogCustomCategoryInput.value = '';
             document.getElementById('editingBlogId').value = '';
             document.getElementById('blogFormTitle').innerText = 'Write New Article';
             document.getElementById('publishBtnText').innerText = 'Publish Article to Website';
@@ -2078,7 +2213,20 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
 
             document.getElementById('editingBlogId').value = blog.id;
             document.getElementById('blogTitleInput').value = blog.title || '';
-            document.getElementById('blogCategorySelect').value = blog.category || 'AKTU Exam Guides';
+            const cat = (blog.category || 'AKTU Exam Guides').trim();
+            if (blogCategorySelect) {
+                const hasOpt = Array.from(blogCategorySelect.options).some(o => o.value === cat);
+                if (!hasOpt) {
+                    const opt = document.createElement('option');
+                    opt.value = cat;
+                    opt.textContent = cat;
+                    const customOpt = blogCategorySelect.querySelector('option[value="__custom__"]');
+                    if (customOpt) blogCategorySelect.insertBefore(opt, customOpt);
+                    else blogCategorySelect.appendChild(opt);
+                }
+                blogCategorySelect.value = cat;
+                if (customCategoryGroup) customCategoryGroup.style.display = 'none';
+            }
             const { words: editWords, readTime: editReadTime } = computeAccurateReadTime(blog.content || '');
             document.getElementById('blogReadTimeInput').value = editReadTime;
             if (blogWordCountBadge) blogWordCountBadge.textContent = `(${editWords} words • Auto ~200 WPM)`;
@@ -2159,12 +2307,193 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
             });
         }
 
+        function getResolvedBlogCategory() {
+            const val = blogCategorySelect ? blogCategorySelect.value : 'AKTU Exam Guides';
+            if (val === '__custom__') {
+                return blogCustomCategoryInput ? blogCustomCategoryInput.value.trim() : '';
+            }
+            return val;
+        }
+
+        // Fullscreen Focus Mode Toggle
+        window.toggleBlogEditorFullscreen = () => {
+            const container = document.getElementById('blogEditorContainer');
+            const btn = document.getElementById('btnToggleFullscreenEditor');
+            if (!container) return;
+            const isFs = container.classList.toggle('blog-editor-fullscreen');
+            if (btn) {
+                btn.innerHTML = isFs ? '<i class="fas fa-compress"></i> Exit Fullscreen' : '<i class="fas fa-expand"></i> Expand';
+            }
+        };
+
+        // Multi-Image Insert Modal Logic
+        let pendingInlineImageData = '';
+        const inlineImgFileInput = document.getElementById('inlineImgFileInput');
+        const inlineImgUrlInput = document.getElementById('inlineImgUrlInput');
+        const inlineImgCaptionInput = document.getElementById('inlineImgCaptionInput');
+        const inlineImgStatus = document.getElementById('inlineImgStatus');
+
+        if (inlineImgFileInput) {
+            inlineImgFileInput.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                try {
+                    if (inlineImgStatus) inlineImgStatus.textContent = 'Compressing image...';
+                    const compressed = await compressImageFile(file, 850, 600, 0.72);
+                    pendingInlineImageData = compressed;
+                    if (inlineImgUrlInput) inlineImgUrlInput.value = '';
+                    const kb = Math.round((compressed.length * 3 / 4) / 1024);
+                    if (inlineImgStatus) inlineImgStatus.textContent = `Ready: ${file.name} (${kb} KB)`;
+                } catch (err) {
+                    if (inlineImgStatus) inlineImgStatus.textContent = '';
+                    alert(`Image compression failed: ${err.message}`);
+                }
+            });
+        }
+
+        window.openInlineImageModal = () => {
+            pendingInlineImageData = '';
+            if (inlineImgFileInput) inlineImgFileInput.value = '';
+            if (inlineImgUrlInput) inlineImgUrlInput.value = '';
+            if (inlineImgCaptionInput) inlineImgCaptionInput.value = '';
+            if (inlineImgStatus) inlineImgStatus.textContent = '';
+            const m = document.getElementById('inlineImageModal');
+            if (m) m.style.display = 'flex';
+        };
+
+        window.closeInlineImageModal = () => {
+            const m = document.getElementById('inlineImageModal');
+            if (m) m.style.display = 'none';
+        };
+
+        window.confirmInsertInlineImage = () => {
+            const url = inlineImgUrlInput ? inlineImgUrlInput.value.trim() : '';
+            const src = pendingInlineImageData || url;
+            if (!src) return alert('Please upload an image file or paste an image URL first.');
+            if (!pendingInlineImageData && !isValidCoverImageInput(url)) {
+                return alert('Please enter a valid direct image URL (.jpg, .png, .webp) or /images/... path.');
+            }
+            const caption = (inlineImgCaptionInput ? inlineImgCaptionInput.value.trim() : '') || 'WHATIN Article Image';
+            const snippet = `\n\n![${caption}](${src})\n\n`;
+            if (blogContentEl) {
+                const start = blogContentEl.selectionStart || blogContentEl.value.length;
+                const end = blogContentEl.selectionEnd || blogContentEl.value.length;
+                const val = blogContentEl.value;
+                blogContentEl.value = val.slice(0, start) + snippet + val.slice(end);
+                blogContentEl.selectionStart = blogContentEl.selectionEnd = start + snippet.length;
+                blogContentEl.focus();
+                blogContentEl.dispatchEvent(new Event('input'));
+            }
+            closeInlineImageModal();
+        };
+
+        // Live Article Preview Renderer
+        function renderPreviewMarkdown(md) {
+            if (!md) return '<p style="color:#94a3b8;">No content written yet.</p>';
+            const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const fmtInline = (s) => {
+                let out = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => {
+                    const cleanSrc = String(src || '').replace(/&amp;/g, '&').trim();
+                    const cleanAlt = (alt || '').trim();
+                    const cap = cleanAlt && cleanAlt.toLowerCase() !== 'image' ? `<figcaption>${cleanAlt}</figcaption>` : '';
+                    return `<figure class="article-inline-figure"><img src="${cleanSrc}" alt="${cleanAlt || 'Article image'}">${cap}</figure>`;
+                });
+                out = out
+                    .replace(/`([^`]+)`/g, '<code>$1</code>')
+                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*([^*]+?)\*/g, '<em>$1</em>')
+                    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => `<a href="${href}" target="_blank" style="color:#ec4899;text-decoration:underline;">${label}</a>`);
+                return out;
+            };
+            const parseRow = (l) => {
+                let inner = l.trim();
+                if (inner.startsWith('|')) inner = inner.slice(1);
+                if (inner.endsWith('|')) inner = inner.slice(0, -1);
+                return inner.split('|').map(c => c.trim());
+            };
+            const isSep = (l) => l.includes('|') && l.includes('-') && parseRow(l).every(c => /^:?-{2,}:?$/.test(c));
+            const codeBlocks = [];
+            const cleaned = String(md).replace(/\r\n/g, '\n').replace(/```([\s\S]*?)```/g, (_, code) => {
+                const idx = codeBlocks.length;
+                codeBlocks.push(`<pre><code>${esc(code.trim())}</code></pre>`);
+                return `\n__CODE_BLOCK_${idx}__\n`;
+            });
+            const lines = cleaned.split('\n');
+            const out = [];
+            let inUl = false, inOl = false;
+            const closeLists = () => { if (inUl) { out.push('</ul>'); inUl = false; } if (inOl) { out.push('</ol>'); inOl = false; } };
+            for (let i = 0; i < lines.length; i++) {
+                const t = lines[i].trim();
+                if (!t) { closeLists(); continue; }
+                const cm = t.match(/^__CODE_BLOCK_(\d+)__$/);
+                if (cm) { closeLists(); out.push(codeBlocks[Number(cm[1])]); continue; }
+                if (t.includes('|') && i + 1 < lines.length && isSep(lines[i + 1])) {
+                    closeLists();
+                    const headers = parseRow(t);
+                    i += 1;
+                    const rows = [];
+                    while (i + 1 < lines.length && lines[i + 1].trim().includes('|')) { i += 1; rows.push(parseRow(lines[i])); }
+                    out.push(`<div class="table-wrap"><table><thead><tr>${headers.map(h => `<th>${fmtInline(esc(h))}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${fmtInline(esc(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+                    continue;
+                }
+                if (/^!\[([^\]]*)\]\(([^)\s]+)\)$/.test(t)) { closeLists(); out.push(fmtInline(esc(t))); continue; }
+                if (/^---+$/.test(t)) { closeLists(); out.push('<hr style="border:0;border-top:1px solid rgba(255,255,255,0.08);margin:1.5rem 0;">'); continue; }
+                if (t.startsWith('### ')) { closeLists(); out.push(`<h3>${fmtInline(esc(t.slice(4).trim()))}</h3>`); continue; }
+                if (t.startsWith('## ') || t.startsWith('# ')) { closeLists(); out.push(`<h2>${fmtInline(esc(t.replace(/^#+\s*/, '')))}</h2>`); continue; }
+                if (t.startsWith('> ')) { closeLists(); out.push(`<blockquote>${fmtInline(esc(t.slice(2).trim()))}</blockquote>`); continue; }
+                if (/^(?:•|-|\*)\s+/.test(t)) { if (inOl) { out.push('</ol>'); inOl = false; } if (!inUl) { out.push('<ul>'); inUl = true; } out.push(`<li>${fmtInline(esc(t.replace(/^(?:•|-|\*)\s+/, '')))}</li>`); continue; }
+                const olMatch = t.match(/^(\d+)\.\s+(.*)$/);
+                if (olMatch) { if (inUl) { out.push('</ul>'); inUl = false; } const n = Number(olMatch[1]); if (!inOl) { out.push(n > 1 ? `<ol start="${n}">` : '<ol>'); inOl = true; } out.push(`<li>${fmtInline(esc(olMatch[2].trim()))}</li>`); continue; }
+                closeLists();
+                out.push(`<p>${fmtInline(esc(t))}</p>`);
+            }
+            closeLists();
+            return out.join('\n');
+        }
+
+        window.openBlogPreviewModal = () => {
+            const title = (document.getElementById('blogTitleInput')?.value || '').trim() || 'Untitled Article';
+            const category = getResolvedBlogCategory() || 'Uncategorized';
+            const rawUrl = document.getElementById('blogCoverImageInput')?.value.trim() || '';
+            const cover = uploadedPosterBase64 || rawUrl || '/images/whatin_3d_emblem.png';
+            const content = blogContentEl ? blogContentEl.value : '';
+            const { words, readTime } = computeAccurateReadTime(content);
+            const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            const previewHtml = `
+                <span style="display:inline-block;background:rgba(236,72,153,0.15);border:1px solid rgba(236,72,153,0.4);color:#f472b6;padding:0.3rem 0.9rem;border-radius:50px;font-size:0.78rem;font-weight:700;text-transform:uppercase;margin-bottom:1rem;">${esc(category)}</span>
+                <h1 style="font-size:clamp(1.7rem,3.5vw,2.4rem);color:#fff;margin:0 0 1rem 0;line-height:1.3;">${esc(title)}</h1>
+                <div style="font-size:0.82rem;color:#94a3b8;padding:0.75rem 0;border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:1.5rem;display:flex;gap:14px;flex-wrap:wrap;">
+                    <span><i class="far fa-clock" style="color:#a855f7;"></i> ${esc(readTime)}</span>
+                    <span>•</span>
+                    <span>${words} words</span>
+                </div>
+                <div style="margin-bottom:1.8rem;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);">
+                    <img src="${esc(cover)}" alt="Cover Preview" style="width:100%;max-height:380px;object-fit:cover;display:block;">
+                </div>
+                <div class="admin-preview-body">${renderPreviewMarkdown(content)}</div>
+            `;
+            const target = document.getElementById('blogPreviewContent');
+            if (target) target.innerHTML = previewHtml;
+            const m = document.getElementById('blogPreviewModal');
+            if (m) m.style.display = 'block';
+        };
+
+        window.closeBlogPreviewModal = () => {
+            const m = document.getElementById('blogPreviewModal');
+            if (m) m.style.display = 'none';
+        };
+
         if (blogComposerForm) {
             blogComposerForm.onsubmit = async (e) => {
                 e.preventDefault();
                 const editingId = document.getElementById('editingBlogId').value;
                 const title = document.getElementById('blogTitleInput').value.trim();
-                const category = document.getElementById('blogCategorySelect').value;
+                const category = getResolvedBlogCategory();
+                if (!category) {
+                    if (blogCustomCategoryInput) blogCustomCategoryInput.focus();
+                    return alert("Please enter a custom category name!");
+                }
                 const rawUrl = document.getElementById('blogCoverImageInput').value.trim();
                 if (!uploadedPosterBase64 && rawUrl && !isValidCoverImageInput(rawUrl)) {
                     return alert("Cover Image URL must be a direct image file (.jpg, .png, .webp) or /images/... path — external webpage links are not allowed!");

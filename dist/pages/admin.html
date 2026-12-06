@@ -175,7 +175,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3102790655622814"
      crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-3102790655622814">
-  <script type="module" crossorigin src="/assets/admin-BJWFP1ps.js"></script>
+  <script type="module" crossorigin src="/assets/admin-_kcED4Or.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/script-DKuQtaCG.js">
   <link rel="modulepreload" crossorigin href="/assets/admin-firebase-config-whKQrvxe.js">
   <link rel="stylesheet" crossorigin href="/assets/main-bsquem6Q.css">
@@ -701,7 +701,11 @@
                                         <option value="College Life & Tips">College Life & Tips</option>
                                         <option value="GL Bajaj Updates">GL Bajaj Updates</option>
                                         <option value="Career Guidance">Career Guidance</option>
+                                        <option value="__custom__">+ Create Custom Category...</option>
                                     </select>
+                                    <div id="customCategoryGroup" style="display: none; margin-top: 0.55rem;">
+                                        <input type="text" id="blogCustomCategoryInput" class="form-control" placeholder="Enter custom category (e.g. Mathura & Campus Guides)">
+                                    </div>
                                 </div>
                                 <div class="form-group">
                                     <label>Estimated Read Time <span id="blogWordCountBadge" style="font-size: 0.75rem; color: #38bdf8; font-weight: 600;">(0 words • Auto ~200 WPM)</span></label>
@@ -763,27 +767,38 @@
                                 <input type="text" id="blogTagsInput" class="form-control" placeholder="aktu, exam tips, btech, cse, sgpa">
                             </div>
 
-                            <div class="form-group">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                                    <label style="margin: 0;">Article Content (Markdown Supported) *</label>
-                                    <div style="display: flex; gap: 4px;">
-                                        <button type="button" onclick="insertBlogMarkdown('## ')" title="Heading 2" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;">H2</button>
-                                        <button type="button" onclick="insertBlogMarkdown('### ')" title="Heading 3" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;">H3</button>
-                                        <button type="button" onclick="insertBlogMarkdown('**', '**')" title="Bold" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-bold"></i></button>
-                                        <button type="button" onclick="insertBlogMarkdown('- ')" title="List" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-list-ul"></i></button>
-                                        <button type="button" onclick="insertBlogMarkdown('> ')" title="Quote" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-quote-right"></i></button>
-                                        <button type="button" onclick="insertBlogMarkdown('```\n', '\n```')" title="Code" style="background: rgba(255,255,255,0.08); border: none; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-code"></i></button>
+                            <div class="form-group" id="blogEditorContainer">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
+                                    <label style="margin: 0;">Article Content (Markdown &amp; Multi-Image Supported) *</label>
+                                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                                        <button type="button" onclick="insertBlogMarkdown('## ')" title="Heading 2" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;">H2</button>
+                                        <button type="button" onclick="insertBlogMarkdown('### ')" title="Heading 3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;">H3</button>
+                                        <button type="button" onclick="insertBlogMarkdown('**', '**')" title="Bold" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-bold"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('*', '*')" title="Italic" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-italic"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('- ')" title="Bullet List" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-list-ul"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('1. ')" title="Numbered List" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-list-ol"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('| Column 1 | Column 2 |\n| :--- | :--- |\n| Data 1 | Data 2 |\n')" title="Insert Table" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-table"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('[Link Text](https://', ')')" title="Insert Link" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-link"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('> ')" title="Quote" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-quote-right"></i></button>
+                                        <button type="button" onclick="insertBlogMarkdown('```\n', '\n```')" title="Code Block" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; cursor: pointer;"><i class="fas fa-code"></i></button>
+                                        <button type="button" onclick="openInlineImageModal()" title="Insert Image Inside Article" style="background: rgba(236, 72, 153, 0.2); border: 1px solid rgba(236, 72, 153, 0.45); color: #f472b6; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;"><i class="fas fa-image"></i> Add Image</button>
+                                        <button type="button" id="btnToggleFullscreenEditor" onclick="toggleBlogEditorFullscreen()" title="Fullscreen Writing Mode" style="background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;"><i class="fas fa-expand"></i> Expand</button>
                                     </div>
                                 </div>
-                                <textarea id="blogContentInput" class="form-control" rows="12" placeholder="Write your full article here... 
+                                <textarea id="blogContentInput" class="form-control" rows="22" placeholder="Write your full article here... 
 
-Tip: Use ## for Headings, - for bullet points, **text** for bold, > for quotes.
-Google AdSense loves detailed, step-by-step guides with 800+ words!" required style="resize: vertical; font-family: monospace; font-size: 0.88rem; line-height: 1.6;"></textarea>
+Tip: Use ## for Headings, - or 1. for lists, **text** for bold, > for quotes.
+Click 'Add Image' above to insert multiple photos anywhere inside your article!" required style="min-height: 460px; resize: vertical; font-family: 'Inter', monospace; font-size: 0.92rem; line-height: 1.7; padding: 1rem;"></textarea>
                             </div>
 
-                            <button type="submit" id="btnPublishBlog" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #db2777, #ec4899); border: none; padding: 0.85rem; font-weight: 600;">
-                                <i class="fas fa-paper-plane"></i> <span id="publishBtnText">Publish Article to Website</span>
-                            </button>
+                            <div style="display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.75rem;">
+                                <button type="button" id="btnPreviewBlog" onclick="openBlogPreviewModal()" class="btn" style="background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); color: #38bdf8; padding: 0.85rem; font-weight: 600; border-radius: 10px; cursor: pointer;">
+                                    <i class="fas fa-eye"></i> Preview Article
+                                </button>
+                                <button type="submit" id="btnPublishBlog" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #db2777, #ec4899); border: none; padding: 0.85rem; font-weight: 600;">
+                                    <i class="fas fa-paper-plane"></i> <span id="publishBtnText">Publish Article to Website</span>
+                                </button>
+                            </div>
                         </form>
                     </div>
 
@@ -805,6 +820,81 @@ Google AdSense loves detailed, step-by-step guides with 800+ words!" required st
 
         </div> <!-- End of Container -->
     </main>
+
+    <style>
+        .blog-editor-fullscreen {
+            position: fixed !important;
+            inset: 0;
+            z-index: 99990;
+            background: #090d16;
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            margin: 0 !important;
+        }
+        .blog-editor-fullscreen textarea {
+            flex: 1;
+            min-height: 0 !important;
+            height: 100% !important;
+            font-size: 1rem !important;
+        }
+        .admin-preview-body h2 { font-size: 1.6rem; color: #fff; margin: 1.8rem 0 0.85rem; padding-bottom: 0.4rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .admin-preview-body h3 { font-size: 1.3rem; color: #38bdf8; margin: 1.4rem 0 0.7rem; }
+        .admin-preview-body p { margin-bottom: 1.15rem; color: #cbd5e1; line-height: 1.8; }
+        .admin-preview-body ul, .admin-preview-body ol { margin: 0.8rem 0 1.2rem 1.6rem; color: #cbd5e1; }
+        .admin-preview-body li { margin-bottom: 0.45rem; }
+        .admin-preview-body blockquote { background: rgba(236,72,153,0.08); border-left: 4px solid #ec4899; padding: 0.9rem 1.2rem; margin: 1.2rem 0; border-radius: 0 10px 10px 0; color: #f8fafc; font-style: italic; }
+        .admin-preview-body code { background: rgba(255,255,255,0.08); color: #f472b6; padding: 0.15rem 0.45rem; border-radius: 5px; font-family: monospace; }
+        .admin-preview-body pre { background: #0d131f; border: 1px solid rgba(255,255,255,0.1); padding: 1.1rem; border-radius: 10px; overflow-x: auto; margin: 1.2rem 0; }
+        .admin-preview-body pre code { background: transparent; color: #e2e8f0; padding: 0; }
+        .admin-preview-body .table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; }
+        .admin-preview-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .admin-preview-body th { background: rgba(56,189,248,0.14); color: #38bdf8; padding: 0.7rem 0.9rem; text-align: left; }
+        .admin-preview-body td { padding: 0.65rem 0.9rem; border-top: 1px solid rgba(255,255,255,0.06); color: #e2e8f0; }
+        .admin-preview-body .article-inline-figure { margin: 1.6rem 0; text-align: center; background: rgba(15,23,42,0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 0.75rem; }
+        .admin-preview-body .article-inline-figure img { width: 100%; max-height: 420px; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto; }
+        .admin-preview-body .article-inline-figure figcaption { font-size: 0.82rem; color: #94a3b8; margin-top: 0.5rem; font-style: italic; }
+    </style>
+
+    <!-- Inline Multi-Image Insert Modal -->
+    <div id="inlineImageModal" style="display: none; position: fixed; inset: 0; z-index: 99995; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: #141926; border: 1px solid rgba(236,72,153,0.4); border-radius: 20px; max-width: 480px; width: 100%; padding: 1.8rem; position: relative; color: #fff;">
+            <button type="button" onclick="closeInlineImageModal()" style="position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.08); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"><i class="fas fa-times"></i></button>
+            <h3 style="margin: 0 0 0.4rem 0; font-size: 1.2rem;"><i class="fas fa-images" style="color: #ec4899;"></i> Insert Image Inside Article</h3>
+            <p style="margin: 0 0 1.2rem 0; font-size: 0.82rem; color: #94a3b8;">Upload from your PC/Laptop or paste an image URL. You can insert multiple images at different sections.</p>
+
+            <div class="form-group">
+                <label>Upload Image (Auto-Compressed)</label>
+                <input type="file" id="inlineImgFileInput" accept="image/png, image/jpeg, image/jpg, image/webp" class="form-control" style="padding: 0.5rem;">
+                <span id="inlineImgStatus" style="font-size: 0.75rem; color: #38bdf8; display: block; margin-top: 0.3rem;"></span>
+            </div>
+
+            <div class="form-group">
+                <label>OR Paste Direct Image URL</label>
+                <input type="url" id="inlineImgUrlInput" class="form-control" placeholder="https://whatin.in/images/...jpg or /images/...">
+            </div>
+
+            <div class="form-group">
+                <label>Image Caption / Alt Text (Optional)</label>
+                <input type="text" id="inlineImgCaptionInput" class="form-control" placeholder="e.g. AKTU Exam Hall Strategy Diagram">
+            </div>
+
+            <button type="button" onclick="confirmInsertInlineImage()" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #db2777, #ec4899); border: none; padding: 0.8rem; font-weight: 600;">
+                <i class="fas fa-plus-circle"></i> Insert Image at Cursor
+            </button>
+        </div>
+    </div>
+
+    <!-- Live Article Preview Modal -->
+    <div id="blogPreviewModal" style="display: none; position: fixed; inset: 0; z-index: 99996; background: rgba(4,7,14,0.92); backdrop-filter: blur(12px); overflow-y: auto; padding: 2rem 1rem;">
+        <div style="max-width: 860px; margin: 0 auto; background: #090d16; border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 2.2rem; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.7);">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <span style="font-size: 0.85rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.8px;"><i class="fas fa-eye"></i> Live Website Preview</span>
+                <button type="button" onclick="closeBlogPreviewModal()" style="background: rgba(248,113,113,0.15); border: 1px solid rgba(248,113,113,0.4); color: #fca5a5; padding: 6px 14px; border-radius: 50px; cursor: pointer; font-weight: 600;"><i class="fas fa-times"></i> Close Preview</button>
+            </div>
+            <div id="blogPreviewContent"></div>
+        </div>
+    </div>
 
     <script>
         // Predefined Subjects for GL Bajaj

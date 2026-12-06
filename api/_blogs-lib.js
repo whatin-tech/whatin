@@ -16,10 +16,8 @@ const STATIC_SITE_URLS = [
   { loc: 'https://whatin.in/pages/collegepyp.html', changefreq: 'weekly', priority: '0.80', lastmod: '2026-12-05' },
   { loc: 'https://whatin.in/pages/placement.html', changefreq: 'weekly', priority: '0.85', lastmod: '2026-12-05' },
   { loc: 'https://whatin.in/pages/scholarship.html', changefreq: 'weekly', priority: '0.85', lastmod: '2026-12-05' },
-  { loc: 'https://whatin.in/pages/jobs.html', changefreq: 'daily', priority: '0.80', lastmod: '2026-12-05' },
   { loc: 'https://whatin.in/pages/hiring.html', changefreq: 'weekly', priority: '0.80', lastmod: '2026-12-05' },
   { loc: 'https://whatin.in/pages/quizz.html', changefreq: 'weekly', priority: '0.80', lastmod: '2026-12-05' },
-  { loc: 'https://whatin.in/pages/game.html', changefreq: 'monthly', priority: '0.75', lastmod: '2026-12-05' },
   { loc: 'https://whatin.in/pages/certificates.html', changefreq: 'monthly', priority: '0.80', lastmod: '2026-12-05' },
   { loc: 'https://whatin.in/pages/assistance.html', changefreq: 'monthly', priority: '0.75', lastmod: '2026-12-05' },
   { loc: 'https://whatin.in/pages/caste.html', changefreq: 'monthly', priority: '0.75', lastmod: '2026-12-05' },
@@ -191,8 +189,31 @@ function sanitizeHref(rawHref) {
   return String(rawHref || '').replace(/\*+$/, '').trim();
 }
 
+function sanitizeInlineImageSrc(rawSrc, blogId) {
+  if (!rawSrc) return '';
+  const t = String(rawSrc).trim();
+  if (t.startsWith('data:image/')) return t;
+  if (t.startsWith('/images/') || t.startsWith('../images/')) return t;
+  if (t.startsWith('https://whatin.in/images/')) return t.replace('https://whatin.in', '');
+  const isImageExt = /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(t);
+  const isTrustedHost = /^https:\/\/(images\.unsplash\.com|firebasestorage\.googleapis\.com|res\.cloudinary\.com)\//i.test(t);
+  if (isImageExt || isTrustedHost) return t;
+  return blogId === 'DicH4ajJ075UeV1hgsxS' ? '/images/aktu-sgpa-guide.jpg' : '';
+}
+
 function formatInlineMarkdown(escapedLine) {
-  let formatted = escapedLine
+  // Handle inline Markdown images ![alt](src) before links
+  let formatted = escapedLine.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => {
+    const cleanSrc = sanitizeInlineImageSrc(src.replace(/&amp;/g, '&'));
+    if (!cleanSrc) return '';
+    const cleanAlt = (alt || '').trim();
+    const captionHtml = cleanAlt && cleanAlt.toLowerCase() !== 'image'
+      ? `<figcaption>${cleanAlt}</figcaption>`
+      : '';
+    return `<figure class="article-inline-figure"><img src="${escapeHtml(cleanSrc)}" alt="${escapeHtml(cleanAlt || 'Article illustration')}" loading="lazy">${captionHtml}</figure>`;
+  });
+
+  formatted = formatted
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+?)\*/g, '<em>$1</em>')
@@ -201,8 +222,8 @@ function formatInlineMarkdown(escapedLine) {
       return `<a href="${cleanHref}" target="_blank" rel="noopener noreferrer" style="color: #ec4899; text-decoration: underline;">${label}</a>`;
     });
 
-  // Auto-link bare URLs that are not already inside an anchor tag
-  formatted = formatted.replace(/(^|[\s(>])(https?:\/\/[^\s<)]+)/g, (full, prefix, url) => {
+  // Auto-link bare URLs that are not already inside an anchor/img tag
+  formatted = formatted.replace(/(^|[\s(>])(https?:\/\/[^\s<)"]+)/g, (full, prefix, url) => {
     const cleanUrl = url.replace(/[.,;:*]+$/, '');
     const trailing = url.slice(cleanUrl.length);
     return `${prefix}<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: underline;">${cleanUrl}</a>${trailing}`;
@@ -293,6 +314,12 @@ function renderArticleContent(raw) {
       const thead = `<thead><tr>${headers.map((h) => `<th>${formatInlineMarkdown(escapeHtml(h))}</th>`).join('')}</tr></thead>`;
       const tbody = `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${formatInlineMarkdown(escapeHtml(c))}</td>`).join('')}</tr>`).join('')}</tbody>`;
       out.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
+      continue;
+    }
+
+    if (/^!\[([^\]]*)\]\(([^)\s]+)\)$/.test(trimmed)) {
+      closeLists();
+      out.push(formatInlineMarkdown(escapeHtml(trimmed)));
       continue;
     }
 
