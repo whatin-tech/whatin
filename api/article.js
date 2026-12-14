@@ -81,6 +81,8 @@ module.exports = async function handler(req, res) {
   const authorName = (blog.author && blog.author.name) || 'Dushyant Saini';
   const authorRole = (blog.author && blog.author.role) || 'Founder & Lead Architect';
   const authorAvatar = normalizeDisplayPath(blog.author && blog.author.avatar, '/images/dushyant_profile1.png');
+  const defaultReviewer = /neelesh/i.test(authorName) ? 'Dushyant Saini' : 'Neelesh Tiwari';
+  const reviewerName = (blog.reviewer && blog.reviewer.name) || blog.reviewerName || defaultReviewer;
   const safeCover = sanitizeCoverImage(blog.coverImage, blog.id);
   const coverImageDisplay = normalizeDisplayPath(safeCover, '/images/whatin_3d_emblem.png');
   const ogImage = normalizePublicImageUrl(safeCover, blog.id);
@@ -89,6 +91,9 @@ module.exports = async function handler(req, res) {
   const formattedDate = blog.createdAt
     ? new Date(blog.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
     : 'December 2026';
+  const formattedUpdatedDate = (blog.updatedAt || blog.createdAt)
+    ? new Date(blog.updatedAt || blog.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+    : 'Dec 2026';
   const keywords = Array.isArray(blog.tags) && blog.tags.length
     ? blog.tags.join(', ')
     : `${category}, AKTU, B.Tech CSE, WHATIN`;
@@ -124,28 +129,65 @@ module.exports = async function handler(req, res) {
 
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
-    description: summary,
-    image: ogImage,
-    datePublished: publishedIso,
-    dateModified: modifiedIso,
-    author: {
-      '@type': 'Person',
-      name: authorName
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'WHATIN',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://whatin.in/images/favicon.png'
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': `${canonicalUrl}#author`,
+        name: authorName,
+        jobTitle: authorRole,
+        worksFor: {
+          '@type': 'Organization',
+          name: 'WHATIN',
+          url: 'https://whatin.in/'
+        }
+      },
+      {
+        '@type': 'Person',
+        '@id': `${canonicalUrl}#reviewer`,
+        name: reviewerName,
+        jobTitle: 'Editorial & Academic Reviewer',
+        worksFor: {
+          '@type': 'Organization',
+          name: 'WHATIN',
+          url: 'https://whatin.in/'
+        }
+      },
+      {
+        '@type': 'Article',
+        headline: title,
+        description: summary,
+        image: ogImage,
+        datePublished: publishedIso,
+        dateModified: modifiedIso,
+        author: {
+          '@id': `${canonicalUrl}#author`
+        },
+        reviewedBy: {
+          '@id': `${canonicalUrl}#reviewer`
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'WHATIN',
+          url: 'https://whatin.in/',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://whatin.in/images/favicon.png'
+          }
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://whatin.in/' },
+          { '@type': 'ListItem', position: 2, name: 'Blogs', item: 'https://whatin.in/pages/blogs.html' },
+          { '@type': 'ListItem', position: 3, name: title, item: canonicalUrl }
+        ]
       }
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': canonicalUrl
-    }
+    ]
   });
 
   const html = `<!DOCTYPE html>
@@ -181,6 +223,15 @@ module.exports = async function handler(req, res) {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E97CV891FV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-E97CV891FV');
+  </script>
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3102790655622814" crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-3102790655622814">
@@ -276,10 +327,14 @@ module.exports = async function handler(req, res) {
               <p>${escapeHtml(authorRole)}</p>
             </div>
           </div>
-          <div class="reading-meta">
-            <span><i class="far fa-calendar-alt" style="color: #ec4899;"></i> ${escapeHtml(formattedDate)}</span>
+          <div class="reading-meta" style="flex-wrap:wrap;">
+            <span><i class="far fa-calendar-alt" style="color: #ec4899;"></i> Published: ${escapeHtml(formattedDate)}</span>
+            <span>•</span>
+            <span><i class="fas fa-history" style="color: #38bdf8;"></i> Updated: ${escapeHtml(formattedUpdatedDate)}</span>
             <span>•</span>
             <span><i class="far fa-clock" style="color: #a855f7;"></i> ${escapeHtml(readTime)}</span>
+            <span>•</span>
+            <span><i class="fas fa-user-check" style="color: #4ade80;"></i> Reviewed by <strong style="color:#e2e8f0;">${escapeHtml(reviewerName)}</strong></span>
           </div>
         </div>
       </header>

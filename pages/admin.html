@@ -759,9 +759,15 @@
                                 <textarea id="blogSummaryInput" class="form-control" rows="2" placeholder="1-2 sentences summarizing the article for Google search snippets..." required style="resize: vertical;"></textarea>
                             </div>
 
-                            <div class="form-group">
-                                <label>Tags (Comma separated)</label>
-                                <input type="text" id="blogTagsInput" class="form-control" placeholder="aktu, exam tips, btech, cse, sgpa">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group">
+                                    <label>Tags (Comma separated)</label>
+                                    <input type="text" id="blogTagsInput" class="form-control" placeholder="aktu, exam tips, btech, cse, sgpa">
+                                </div>
+                                <div class="form-group">
+                                    <label>Reviewed By (Optional E-E-A-T Reviewer)</label>
+                                    <input type="text" id="blogReviewerInput" class="form-control" placeholder="e.g. Neelesh Tiwari">
+                                </div>
                             </div>
 
                             <div class="form-group" id="blogEditorContainer">
@@ -2144,7 +2150,7 @@ Click 'Add Image' above to insert multiple photos anywhere inside your article!"
                 html += `
                     <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;">
                         <div style="display: flex; gap: 0.9rem; align-items: center; min-width: 240px; flex: 1;">
-                            <img src="${cover}" alt="${blog.title}" style="width: 58px; height: 58px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" onerror="this.src='/images/hero-1.png'">
+                            <img src="${cover}" alt="${blog.title}" style="width: 58px; height: 58px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);" onerror="this.src='/images/hero-1.png'" loading="lazy" decoding="async">
                             <div>
                                 <span style="background: rgba(236, 72, 153, 0.15); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.3); padding: 1px 8px; border-radius: 20px; font-size: 0.7rem; font-weight: 600;">
                                     ${blog.category || 'General'}
@@ -2396,7 +2402,7 @@ Click 'Add Image' above to insert multiple photos anywhere inside your article!"
                     const cleanSrc = String(src || '').replace(/&amp;/g, '&').trim();
                     const cleanAlt = (alt || '').trim();
                     const cap = cleanAlt && cleanAlt.toLowerCase() !== 'image' ? `<figcaption>${cleanAlt}</figcaption>` : '';
-                    return `<figure class="article-inline-figure"><img src="${cleanSrc}" alt="${cleanAlt || 'Article image'}">${cap}</figure>`;
+                    return `<figure class="article-inline-figure"><img src="${cleanSrc}" alt="${cleanAlt || 'Article image'}" loading="lazy" decoding="async">${cap}</figure>`;
                 });
                 out = out
                     .replace(/`([^`]+)`/g, '<code>$1</code>')
@@ -2469,7 +2475,7 @@ Click 'Add Image' above to insert multiple photos anywhere inside your article!"
                     <span>${words} words</span>
                 </div>
                 <div style="margin-bottom:1.8rem;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);">
-                    <img src="${esc(cover)}" alt="Cover Preview" style="width:100%;max-height:380px;object-fit:cover;display:block;">
+                    <img src="${esc(cover)}" alt="Cover Preview" style="width:100%;max-height:380px;object-fit:cover;display:block;" loading="lazy" decoding="async">
                 </div>
                 <div class="admin-preview-body">${renderPreviewMarkdown(content)}</div>
             `;
@@ -2501,6 +2507,7 @@ Click 'Add Image' above to insert multiple photos anywhere inside your article!"
                 const coverImage = uploadedPosterBase64 || rawUrl || '/images/whatin_3d_emblem.png';
                 const summary = document.getElementById('blogSummaryInput').value.trim();
                 const tagsRaw = document.getElementById('blogTagsInput').value.trim();
+                const reviewerName = (document.getElementById('blogReviewerInput')?.value || '').trim();
                 const content = document.getElementById('blogContentInput').value.trim();
                 const { readTime } = computeAccurateReadTime(content);
                 const btn = document.getElementById('btnPublishBlog');
@@ -2531,6 +2538,7 @@ Click 'Add Image' above to insert multiple photos anywhere inside your article!"
                             role: isUserSuperAdmin ? 'Founder & Lead Architect' : 'Editor',
                             avatar: '/images/dushyant_profile1.png'
                         },
+                        ...(reviewerName ? { reviewer: { name: reviewerName } } : {}),
                         updatedAt: new Date(),
                         published: true
                     };

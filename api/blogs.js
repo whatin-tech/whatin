@@ -110,6 +110,27 @@ module.exports = async function handler(req, res) {
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://whatin.in/pages/blogs.html">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "WHATIN Engineering Blogs",
+        "url": "https://whatin.in/pages/blogs.html",
+        "description": "Curated AKTU semester guides, B.Tech CSE roadmaps, and engineering study articles."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://whatin.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Engineering Blogs", "item": "https://whatin.in/pages/blogs.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://whatin.in/pages/blogs.html">
   <meta property="og:title" content="WHATIN Engineering Blogs | Study Guides &amp; Placement Prep">
@@ -123,6 +144,15 @@ module.exports = async function handler(req, res) {
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E97CV891FV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-E97CV891FV');
+  </script>
 
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3102790655622814" crossorigin="anonymous"></script>
   <meta name="google-adsense-account" content="ca-pub-3102790655622814">

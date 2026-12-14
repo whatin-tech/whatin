@@ -43,6 +43,16 @@ export default defineConfig({
             return;
           }
 
+          if (url === '/llms.txt' || url.startsWith('/api/llms')) {
+            try {
+              const llmsHandler = (await import('./api/llms.js')).default || require('./api/llms.js');
+              await llmsHandler(req, res);
+            } catch (err) {
+              next(err);
+            }
+            return;
+          }
+
           if (url === '/pages/blogs.html' || url === '/blogs' || url.startsWith('/api/blogs')) {
             try {
               const blogsHandler = (await import('./api/blogs.js')).default || require('./api/blogs.js');

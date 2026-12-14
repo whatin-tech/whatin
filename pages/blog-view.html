@@ -475,7 +475,7 @@
 
             <!-- Featured Cover Image -->
             <div class="featured-cover-container" id="coverContainer">
-                <img src="" alt="Cover" class="featured-cover-img" id="articleCoverImg">
+                <img src="" alt="Cover" class="featured-cover-img" id="articleCoverImg" loading="lazy" decoding="async">
             </div>
 
             <!-- Article Body Content -->
@@ -506,7 +506,7 @@
 
             <!-- Author Bio Section -->
             <div class="author-box-bottom">
-                <img src="../images/dushyant_profile1.png" alt="Author Bio" class="author-bio-avatar" id="authorBioAvatar">
+                <img src="../images/dushyant_profile1.png" alt="Author Bio" class="author-bio-avatar" id="authorBioAvatar" loading="lazy" decoding="async">
                 <div class="author-bio-details">
                     <h3 id="authorBioName">Dushyant Saini</h3>
                     <p id="authorBioDesc">
@@ -656,7 +656,7 @@ Consistency beats cramming. Build things that real users use, practice DSA every
                     if (!isValid) return '';
                     const cleanAlt = (alt || '').trim();
                     const cap = cleanAlt && cleanAlt.toLowerCase() !== 'image' ? `<figcaption>${cleanAlt}</figcaption>` : '';
-                    return `<figure class="article-inline-figure"><img src="${cleanSrc}" alt="${cleanAlt || 'Article illustration'}" loading="lazy">${cap}</figure>`;
+                    return `<figure class="article-inline-figure"><img src="${cleanSrc}" alt="${cleanAlt || 'Article illustration'}" loading="lazy" decoding="async">${cap}</figure>`;
                 });
                 out = out
                     .replace(/`([^`]+)`/g, '<code>$1</code>')
